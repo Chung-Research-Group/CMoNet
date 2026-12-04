@@ -64,6 +64,9 @@ This guide runs the whole workflow on the 20 example structures in `examples/`, 
 command from the repository folder. To use your own MOFs, replace the example files with yours (Step 1) and run the same
 commands.
 
+To only look at predictions without the command line, use the browser app: drop CIF files, get the predictions,
+and see the pore potential (`streamlit run app/app.py`; see `app/README.md`).
+
 ### Step 1. Prepare the input files
 
 CMoNet needs two kinds of files.
@@ -410,6 +413,7 @@ Model and training:
 | `results/runs/` | Every run: `config.json`, `results.json`, `test_predictions.csv`, `history.json`; `best.pt` of the final CMoNet (GCCA) runs (5 splits × 3 seeds) |
 | `environment/` | Conda environments and package versions |
 | `examples/` | Example structures and a step-by-step guide |
+| `app/` | Streamlit app: CIF drag and drop, prediction, potential view |
 | `assets/` | Banner and architecture figure of this README |
 
 The CIF files are not included (they are available from the CoRE MOF 2024 database). The graph, grid, and benchmark
