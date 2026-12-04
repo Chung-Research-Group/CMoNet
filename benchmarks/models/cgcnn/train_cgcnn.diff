@@ -1,0 +1,12 @@
+--- cv5/code/train_cgcnn.py	2026-11-09 21:33:21.000000000 +0900
++++ cv5_new/code/train_cgcnn.py	2026-11-11 20:02:55.456203460 +0900
+@@ -433,6 +433,9 @@
+         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+     (outdir / "history.json").write_text(
+         json.dumps(history, indent=2), encoding="utf-8")
++    # cv5_new copy: keep the selected (best val) weights; training and evaluation are unchanged.
++    if best_state is not None:
++        torch.save(best_state, outdir / "best.pt")
+ 
+     import csv as _csv
+     with open(outdir / "test_predictions.csv", "w", newline="",

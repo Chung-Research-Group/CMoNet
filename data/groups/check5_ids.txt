@@ -1,0 +1,5 @@
+2019[Ni][sra]3[ASR]1
+0000[Co][ins]3[ASR]1
+2015[Co][nan]3[ASR]15
+2020[Al][nan]3[ASR]2
+2010[Cd][nan]3[ASR]11

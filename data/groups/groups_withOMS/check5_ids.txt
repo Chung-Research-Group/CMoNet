@@ -1,0 +1,5 @@
+0000[Cd][nan]3[ASR]13
+2012[Zn][nan]3[ASR]36
+2016[Yb][lcy]3[ASR]1
+2017[AlSi][nan]3[ASR]2
+2021[Hf][sqc]3[ASR]1

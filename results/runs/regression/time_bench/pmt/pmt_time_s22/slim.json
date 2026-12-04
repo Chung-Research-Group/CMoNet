@@ -1,0 +1,12 @@
+{
+  "run": "pmt_time_s22",
+  "best_ckpt": "configs/regression/bench_other_jobs/pmt_checkpoints/time/pmt_time_s22/pmt_time_s22_seed22_from_pmtransformer/version_0/checkpoints/best.ckpt",
+  "weights": "results/runs/regression/time_bench/pmt/pmt_time_s22/best_weights.ckpt",
+  "weights_bytes": 344277211,
+  "deleted": [
+    "configs/regression/bench_other_jobs/pmt_checkpoints/time/pmt_time_s22/pmt_time_s22_seed22_from_pmtransformer/version_0/checkpoints/epoch=7-step=448.ckpt",
+    "configs/regression/bench_other_jobs/pmt_checkpoints/time/pmt_time_s22/pmt_time_s22_seed22_from_pmtransformer/version_0/checkpoints/last.ckpt",
+    "configs/regression/bench_other_jobs/pmt_checkpoints/time/pmt_time_s22/pmt_time_s22_seed22_from_pmtransformer/version_0/checkpoints/best.ckpt"
+  ],
+  "free_gb_after": 123.84
+}

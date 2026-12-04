@@ -1,0 +1,66 @@
+coreid,label,cn_group,n_mates,n_common_mates,n_added_mates,n_removed_mates,cls,paper_test_folds_of_mates,paper_811_of_mates,v3_mofid_group,rule,conflict_811,conflict_testfold,split_8_1_1,cv5_test_fold,fold0,fold1,fold2,fold3,fold4
+0000[Cd][nan]3[ASR]13,0,1571,0,0,0,0,(c) singleton,,,824,"(c) singleton, class-balanced",False,False,test,1,train,test,train,train,train
+0000[Co][stp]3[ASR]1,0,1572,0,0,0,0,(c) singleton,,,363,"(c) singleton, class-balanced",False,False,train,1,train,test,train,train,train
+0000[Mn][tfz]3[ASR]1,0,1573,0,0,0,0,(c) singleton,,,858,"(c) singleton, class-balanced",False,False,train,4,train,train,train,train,test
+2001[Co][dia]3[ASR]5,0,1574,0,0,0,0,(c) singleton,,,875,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2001[Ni][dia]3[ASR]1,0,1575,0,0,0,0,(c) singleton,,,877,"(c) singleton, class-balanced",False,False,train,2,train,train,test,train,train
+2007[Cd][bcu]3[ASR]1,0,1576,0,0,0,0,(c) singleton,,,927,"(c) singleton, class-balanced",False,False,test,2,train,train,test,train,train
+2007[Co][bcg]3[ASR]1,0,1577,0,0,0,0,(c) singleton,,,930,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2009[Cd][gpu]3[ASR]1,0,1578,0,0,0,0,(c) singleton,,,981,"(c) singleton, class-balanced",False,False,train,4,train,train,train,train,test
+2009[Zn][dmd]3[ASR]1,1,1579,0,0,0,0,(c) singleton,,,156,"(c) singleton, class-balanced",False,False,test,1,train,test,train,train,train
+2010[Cu][hxg]3[ASR]1,0,1580,0,0,0,0,(c) singleton,,,1011,"(c) singleton, class-balanced",False,False,train,1,val,test,train,train,train
+2010[Mn][nan]3[ASR]3,0,1581,0,0,0,0,(c) singleton,,,1018,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2011[Mn][flu]3[ASR]1,0,1582,1,0,1,0,(b) added-only group,,,563,"(b) added-only CN group, class-balanced",False,False,train,0,test,train,train,train,train
+2012[Cd][hex]3[ASR]1,0,1583,0,0,0,0,(c) singleton,,,1116,"(c) singleton, class-balanced",False,False,test,1,train,test,train,train,train
+2012[Mn][flu]3[ASR]1,0,1582,1,0,1,0,(b) added-only group,,,563,"(b) added-only CN group, class-balanced",False,False,train,0,test,train,train,train,train
+2012[Zn][muo]3[ASR]1,0,1584,0,0,0,0,(c) singleton,,,155,"(c) singleton, class-balanced",False,False,train,4,train,train,train,train,test
+2012[Zn][nan]3[ASR]36,1,1585,0,0,0,0,(c) singleton,,,1173,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2013[Ni][bct]3[ASR]1,0,1586,0,0,0,0,(c) singleton,,,115,"(c) singleton, class-balanced",False,False,train,2,train,train,test,train,train
+2013[Ni][xmz]3[ASR]5,0,95,7,7,0,0,(a) existing CN group,4,train,602,(a) paper assignment of the CN group,False,False,train,4,train,train,train,train,test
+2014[Co][pcu]3[ASR]3,0,1587,0,0,0,0,(c) singleton,,,1299,"(c) singleton, class-balanced",False,False,val,3,train,train,train,test,train
+2014[Mn][gfy]3[ASR]1,0,1588,1,0,1,0,(b) added-only group,,,556,"(b) added-only CN group, class-balanced",False,False,train,2,train,train,test,train,train
+2014[Mn][gfy]3[ASR]2,0,1588,1,0,1,0,(b) added-only group,,,556,"(b) added-only CN group, class-balanced",False,False,train,2,train,train,test,train,train
+2014[Mn][pcu]3[ASR]2,0,1589,0,0,0,0,(c) singleton,,,1321,"(c) singleton, class-balanced",False,False,train,1,val,test,val,val,val
+2014[Zn][fsc]3[ASR]1,1,1590,0,0,0,0,(c) singleton,,,1343,"(c) singleton, class-balanced",False,False,train,2,val,train,test,train,train
+2014[Zn][fsc]3[ASR]2,0,1591,0,0,0,0,(c) singleton,,,1344,"(c) singleton, class-balanced",False,False,train,4,train,val,train,train,test
+2015[Cd][bnn]3[ASR]1,1,1592,0,0,0,0,(c) singleton,,,1352,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2015[Cu][nan]3[ASR]25,0,1593,0,0,0,0,(c) singleton,,,1383,"(c) singleton, class-balanced",False,False,train,0,test,train,train,train,train
+2015[Eu][nan]3[ASR]3,1,1594,0,0,0,0,(c) singleton,,,85,"(c) singleton, class-balanced",False,False,train,4,train,train,train,train,test
+2015[Mn][dia]3[ASR]3,0,1595,0,0,0,0,(c) singleton,,,105,"(c) singleton, class-balanced",False,False,test,1,train,test,train,train,train
+2015[Mn][nan]3[ASR]14,1,1596,0,0,0,0,(c) singleton,,,1396,"(c) singleton, class-balanced",False,False,val,1,train,test,train,train,train
+2015[Ni][ncb]3[ASR]1,0,1597,0,0,0,0,(c) singleton,,,593,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2015[Tb][nan]3[ASR]4,1,1598,0,0,0,0,(c) singleton,,,1415,"(c) singleton, class-balanced",False,False,train,2,train,train,test,train,train
+2015[Zn][pcu]3[ASR]13,0,1599,1,0,1,0,(b) added-only group,,,759,"(b) added-only CN group, class-balanced",False,False,train,4,train,train,train,train,test
+2015[Zn][pcu]3[ASR]7,0,1599,1,0,1,0,(b) added-only group,,,759,"(b) added-only CN group, class-balanced",False,False,train,4,train,train,train,train,test
+2016[Co][wys]3[ASR]1,1,1600,0,0,0,0,(c) singleton,,,395,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2016[Co][wys]3[ASR]2,0,1601,0,0,0,0,(c) singleton,,,396,"(c) singleton, class-balanced",False,False,val,2,train,train,test,train,train
+2016[Eu][nan]3[ASR]5,0,1602,0,0,0,0,(c) singleton,,,1490,"(c) singleton, class-balanced",False,False,train,1,val,test,train,val,train
+2016[Yb][lcy]3[ASR]1,1,1603,0,0,0,0,(c) singleton,,,633,"(c) singleton, class-balanced",False,False,test,4,train,train,train,train,test
+2016[ZnCo][pcu]3[ASR]1,0,1604,0,0,0,0,(c) singleton,,,23,"(c) singleton, class-balanced",False,False,train,3,train,val,val,test,train
+2016[Zn][crb]3[ASR]2,0,1605,0,0,0,0,(c) singleton,,,757,"(c) singleton, class-balanced",False,False,train,0,test,train,train,train,val
+2016[Zn][ths]3[ASR]11,0,1606,0,0,0,0,(c) singleton,,,1549,"(c) singleton, class-balanced",False,False,train,1,train,test,train,train,train
+2017[AlSi][nan]3[ASR]2,1,1607,0,0,0,0,(c) singleton,,,1550,"(c) singleton, class-balanced",False,False,train,1,train,test,train,train,train
+2017[Cd][eci]3[ASR]2,1,1608,0,0,0,0,(c) singleton,,,1554,"(c) singleton, class-balanced",False,False,train,0,test,train,val,train,train
+2017[Cd][sqc]3[ASR]1,0,1609,0,0,0,0,(c) singleton,,,1560,"(c) singleton, class-balanced",False,False,train,0,test,train,train,train,train
+2017[Co][sql]2[ASR]5,1,1610,0,0,0,0,(c) singleton,,,1584,"(c) singleton, class-balanced",False,False,train,2,val,val,test,val,val
+2017[Mn][hxl]2[ASR]1,1,1611,2,0,2,0,(b) added-only group,,,559,"(b) added-only CN group, class-balanced",False,False,train,2,train,train,test,train,train
+2017[Mn][hxl]2[ASR]2,1,1611,2,0,2,0,(b) added-only group,,,559,"(b) added-only CN group, class-balanced",False,False,train,2,train,train,test,train,train
+2017[Mn][hxl]2[ASR]4,1,1611,2,0,2,0,(b) added-only group,,,559,"(b) added-only CN group, class-balanced",False,False,train,2,train,train,test,train,train
+2017[Mn][nan]3[ASR]7,0,1612,0,0,0,0,(c) singleton,,,1602,"(c) singleton, class-balanced",False,False,val,3,train,train,train,test,train
+2017[Ni][nan]3[ASR]2,1,1613,0,0,0,0,(c) singleton,,,1604,"(c) singleton, class-balanced",False,False,test,4,train,train,train,train,test
+2017[Zn][sql]2[ASR]8,1,1614,0,0,0,0,(c) singleton,,,1636,"(c) singleton, class-balanced",False,False,train,0,test,train,train,train,train
+2017[Zn][sql]3[ASR]2,0,363,1,1,0,0,(a) existing CN group,3,train,166,(a) paper assignment of the CN group,False,False,train,3,val,train,train,test,train
+2018[Cd][nan]3[ASR]3,0,1615,0,0,0,0,(c) singleton,,,1643,"(c) singleton, class-balanced",False,False,train,2,train,train,test,train,train
+2018[Eu][nan]3[ASR]1,1,1616,0,0,0,0,(c) singleton,,,1657,"(c) singleton, class-balanced",False,False,train,3,train,train,train,test,train
+2019[Fe][nan]3[ASR]1,0,1617,0,0,0,0,(c) singleton,,,1704,"(c) singleton, class-balanced",False,False,test,0,test,train,train,train,train
+2019[Zn][sqp]3[ASR]1,1,1618,0,0,0,0,(c) singleton,,,675,"(c) singleton, class-balanced",False,False,val,1,train,test,train,train,train
+2020[Co][nan]3[ASR]21,0,1619,0,0,0,0,(c) singleton,,,1774,"(c) singleton, class-balanced",False,False,train,4,train,train,train,train,test
+2020[Co][nan]3[ASR]3,0,1620,0,0,0,0,(c) singleton,,,1775,"(c) singleton, class-balanced",False,False,train,2,train,val,test,train,train
+2020[Co][nan]3[ASR]6,0,1621,1,0,1,0,(b) added-only group,,,1777,"(b) added-only CN group, class-balanced",False,False,train,1,train,test,train,train,train
+2020[Co][nan]3[ASR]7,0,1621,1,0,1,0,(b) added-only group,,,1778,"(b) added-only CN group, class-balanced",False,False,train,1,train,test,train,train,train
+2021[Co][nan]3[ASR]7,0,1622,0,0,0,0,(c) singleton,,,366,"(c) singleton, class-balanced",False,False,train,2,train,train,test,val,val
+2021[Hf][sqc]3[ASR]1,1,1623,0,0,0,0,(c) singleton,,,1894,"(c) singleton, class-balanced",False,False,train,0,test,train,train,train,train
+2021[Zn][pcu]3[ASR]8,0,1624,0,0,0,0,(c) singleton,,,1924,"(c) singleton, class-balanced",False,False,train,4,train,train,val,train,test
+2022[Co][hxl]2[ASR]1,1,1625,0,0,0,0,(c) singleton,,,377,"(c) singleton, class-balanced",False,False,train,3,train,val,train,test,val
+2023[Co][nan]3[ASR]10,0,1626,0,0,0,0,(c) singleton,,,1976,"(c) singleton, class-balanced",False,False,test,3,train,train,train,test,train
+2024[Zn][nia]3[ASR]1,0,1627,0,0,0,0,(c) singleton,,,161,"(c) singleton, class-balanced",False,False,train,0,test,train,train,train,train

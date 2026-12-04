@@ -1,0 +1,47 @@
+{
+  "run_name": "abl_graphonly_nochg_f2_s42",
+  "seed": 42,
+  "auc_material": 0.8209,
+  "accuracy_material": 0.7553,
+  "f1_weighted_material": 0.7514,
+  "f1_macro_material": 0.721,
+  "n_materials": 331,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.7957,
+      "recall": 0.8433,
+      "f1": 0.8188,
+      "support": 217
+    },
+    "strong": {
+      "precision": 0.6634,
+      "recall": 0.5877,
+      "f1": 0.6233,
+      "support": 114
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.8653,
+      "recall": 0.8542,
+      "f1": 0.8597,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.62,
+      "recall": 0.6414,
+      "f1": 0.6305,
+      "support": 145
+    }
+  },
+  "auc_structure": 0.8464,
+  "accuracy_structure": 0.7966,
+  "f1_weighted_structure": 0.7977,
+  "n_structures": 536,
+  "n_params": 1363074,
+  "n_params_by_branch": {
+    "graph_encoder": 1230336,
+    "fusion_mlp": 66432,
+    "heads": 66306
+  }
+}

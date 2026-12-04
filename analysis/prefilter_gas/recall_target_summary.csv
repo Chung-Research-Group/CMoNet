@@ -1,0 +1,5 @@
+,t,t,test_hydrophobic_recall,test_hydrophobic_recall,test_skip_fraction,test_skip_fraction,test_hydrophilic_in_skipped,test_hydrophilic_in_skipped,test_hydrophilic_removed_share,test_hydrophilic_removed_share
+,mean,std,mean,std,mean,std,mean,std,mean,std
+target,,,,,,,,,,
+0.9,-3.0031,0.1208,0.8965,0.0173,0.2919,0.024,0.771,0.025,0.6484,0.0486
+0.95,-2.5488,0.1602,0.9438,0.0115,0.2071,0.0155,0.8261,0.0268,0.4922,0.0238

@@ -1,0 +1,3 @@
+set,key,n,n_known,found,share_of_known
+post-2019 (R49 test),mofid-v1 SMILES,591,503,4,0.007952286282306162
+old held-out,mofid-v1 SMILES,401,356,42,0.11797752808988764

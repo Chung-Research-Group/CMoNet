@@ -1,0 +1,7 @@
+split,test_units,unhandled_units,unhandled_structures,checkable_units,same_full,same_smiles,unknown_v2_units,same_full_frac_of_checkable,same_full_frac_of_unhandled,same_smiles_frac_of_checkable,same_smiles_frac_of_unhandled
+0,331,48,53,30,0,2,18,0.0,0.0,0.0667,0.0417
+1,332,42,43,23,0,0,19,0.0,0.0,0.0,0.0
+2,331,48,60,27,2,2,21,0.0741,0.0417,0.0741,0.0417
+3,332,38,39,28,0,1,10,0.0,0.0,0.0357,0.0263
+4,333,46,47,30,1,1,16,0.0333,0.0217,0.0333,0.0217
+total,1659,222,242,138,3,6,84,0.0217,0.0135,0.0435,0.027

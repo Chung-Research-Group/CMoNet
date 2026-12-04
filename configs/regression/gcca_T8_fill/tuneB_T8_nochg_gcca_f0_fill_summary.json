@@ -1,0 +1,71 @@
+{
+ "study": "tuneB_T8_nochg_gcca_f0",
+ "after": {
+  "n_trials": 100,
+  "complete": 100,
+  "fail": 0,
+  "accum_complete": 25,
+  "micro_batch_counts": {
+   "none": 75,
+   "128": 25
+  },
+  "best_val_auc": 0.9250162654521796,
+  "best_trial": 83,
+  "best_params": {
+   "lr": 0.0004512748795214646,
+   "weight_decay": 0.6339947226732571,
+   "batch_size": 128,
+   "dropout": 0.2,
+   "embed_dim": 128,
+   "fusion_hidden_dim": 256,
+   "atom_fea_len": 64,
+   "n_conv": 3,
+   "graph_hidden_dim": 128,
+   "grid_hidden_dim": 512,
+   "n_attn_heads": 4
+  },
+  "best_grad_accum": 1
+ },
+ "r28_flags": [
+  "weight_decay:high"
+ ],
+ "r28": {
+  "n_trials": 50,
+  "complete": 50,
+  "fail": 0,
+  "accum_complete": 6,
+  "micro_batch_counts": {
+   "none": 44,
+   "128": 4,
+   "64": 2
+  },
+  "best_val_auc": 0.9243656473649967,
+  "best_trial": 42,
+  "best_params": {
+   "lr": 0.00023920697207861517,
+   "weight_decay": 0.4604226463164207,
+   "batch_size": 32,
+   "dropout": 0.1,
+   "embed_dim": 128,
+   "fusion_hidden_dim": 256,
+   "atom_fea_len": 64,
+   "n_conv": 5,
+   "graph_hidden_dim": 512,
+   "grid_hidden_dim": 512,
+   "n_attn_heads": 4
+  },
+  "best_grad_accum": 1,
+  "rc": 0,
+  "ranges": [
+   "--wd_range",
+   "0.0001",
+   "10.0"
+  ]
+ },
+ "final": {
+  "best_val_auc": 0.9250162654521796,
+  "source": "tuning/regression_studies/tuneB_T8_nochg_gcca_f0/study.db trial 83",
+  "decision": "study best",
+  "grad_accum": 1
+ }
+}

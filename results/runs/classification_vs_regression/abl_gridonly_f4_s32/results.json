@@ -1,0 +1,47 @@
+{
+  "run_name": "abl_gridonly_f4_s32",
+  "seed": 32,
+  "auc_material": 0.7561,
+  "accuracy_material": 0.7027,
+  "f1_weighted_material": 0.7094,
+  "f1_macro_material": 0.6947,
+  "n_materials": 333,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8421,
+      "recall": 0.6667,
+      "f1": 0.7442,
+      "support": 216
+    },
+    "strong": {
+      "precision": 0.5556,
+      "recall": 0.7692,
+      "f1": 0.6452,
+      "support": 117
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.8696,
+      "recall": 0.665,
+      "f1": 0.7536,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.4426,
+      "recall": 0.7273,
+      "f1": 0.5503,
+      "support": 143
+    }
+  },
+  "auc_structure": 0.7424,
+  "accuracy_structure": 0.6816,
+  "f1_weighted_structure": 0.6992,
+  "n_structures": 534,
+  "n_params": 263814,
+  "n_params_by_branch": {
+    "grid_encoder": 97664,
+    "fusion_mlp": 99328,
+    "heads": 66822
+  }
+}

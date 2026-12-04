@@ -1,0 +1,9 @@
+model,subset,delta,ci_lo,ci_hi
+CMoNet (GCCA),without_duplicate,-0.001,-0.011,0.010
+PMTransformer,without_duplicate,-0.004,-0.016,0.007
+CGCNN,without_duplicate,-0.006,-0.024,0.012
+MOFormer,without_duplicate,-0.009,-0.026,0.008
+CMoNet (GCCA),with_duplicate,0.053,0.030,0.082
+PMTransformer,with_duplicate,0.106,0.066,0.150
+CGCNN,with_duplicate,0.052,0.012,0.093
+MOFormer,with_duplicate,0.119,0.080,0.161

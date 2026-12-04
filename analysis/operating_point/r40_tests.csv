@@ -1,0 +1,10 @@
+comparison,metric,n_splits,cmonet,pmt,diff,p_nb,ci_lo,ci_hi,splits_cmonet_higher,target_spec
+CMoNet (GCCA) - PMTransformer,pr_auc_hydrophilic,5,0.7945,0.763,0.0316,0.0891,-0.0076,0.0708,5/5,
+CMoNet (GCCA) - PMTransformer,pr_auc_hydrophobic,5,0.9327,0.8995,0.0332,0.0108,0.0128,0.0537,5/5,
+CMoNet (GCCA) - PMTransformer,balanced_acc,5,0.7705,0.742,0.0285,0.1147,-0.0109,0.0679,4/5,
+CMoNet (GCCA) - PMTransformer,spec_at_thr,5,0.8974,0.8811,0.0163,0.3721,-0.0287,0.0613,3/5,
+CMoNet (GCCA) - PMTransformer,rec_at_thr,5,0.6436,0.6029,0.0408,0.3594,-0.0687,0.1502,4/5,
+CMoNet (GCCA) - PMTransformer,rec_at_spec80,5,0.8173,0.7173,0.0999,0.0031,0.0565,0.1434,5/5,
+CMoNet (GCCA) - PMTransformer,rec_at_spec90,5,0.6552,0.5645,0.0907,0.0011,0.0605,0.1208,5/5,
+recall at PMT specificity (-3): CMoNet - PMT,recall,5,0.7035,0.6029,0.1006,0.0227,0.0231,0.1781,5/5,0.8811
+recall at CMoNet specificity (-3): CMoNet - PMT,recall,5,0.6436,0.576,0.0676,0.0407,0.0046,0.1306,5/5,0.8974

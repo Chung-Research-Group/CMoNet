@@ -1,0 +1,12 @@
+row,model,auc,acc,mcc,rec1,metric,mean_diff,splits_R72_higher,nb_p,boot_ci95,nb_ci95
+summary,R72 (mask-only grid),0.811 (0.029),0.755 (0.017),0.440 (0.043),0.534 (0.079),,,,,,
+summary,w/o charge (GCCA),0.884 (0.006),0.816 (0.008),0.585 (0.019),0.654 (0.034),,,,,,
+summary,Graph only w/o charge,0.849 (0.015),0.778 (0.018),0.495 (0.051),0.567 (0.119),,,,,,
+comparison,R72 - w/o charge (GCCA),,,,,auc,-0.0729,0/5,0.0113,-0.099 to -0.049,-0.119 to -0.027
+comparison,R72 - w/o charge (GCCA),,,,,acc,-0.0615,0/5,0.0083,-0.083 to -0.041,-0.097 to -0.026
+comparison,R72 - w/o charge (GCCA),,,,,mcc,-0.1454,0/5,0.0109,-0.199 to -0.096,-0.235 to -0.055
+comparison,R72 - w/o charge (GCCA),,,,,rec1,-0.1195,0/5,0.0942,-0.191 to -0.054,-0.271 to +0.032
+comparison,R72 - Graph only w/o charge,,,,,auc,-0.0377,0/5,0.0304,-0.058 to -0.018,-0.070 to -0.006
+comparison,R72 - Graph only w/o charge,,,,,acc,-0.0227,0/5,0.0501,-0.040 to -0.005,-0.045 to +0.000
+comparison,R72 - Graph only w/o charge,,,,,mcc,-0.0555,0/5,0.0717,-0.100 to -0.011,-0.119 to +0.008
+comparison,R72 - Graph only w/o charge,,,,,rec1,-0.0327,1/5,0.6751,-0.121 to +0.055,-0.234 to +0.168

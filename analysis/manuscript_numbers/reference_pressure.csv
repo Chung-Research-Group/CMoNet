@@ -1,0 +1,3 @@
+dataset,n,n_hydrophilic,max_pKH_hydrophilic_Pa,n_hydrophobic_pKH_ge_1000,n_hydrophobic,n_simulated_1Pa,agreement_1Pa_pct,n_simulated_10Pa,agreement_10Pa_pct,n_simulated_100Pa,agreement_100Pa_pct,n_near_threshold_both_10_100Pa,class_change_10_vs_100Pa_pct
+"paper v1 (2,611 structures)",2611,698,100.0,1199,1913,2484,98.71,2440,99.75,2279,98.6,363,9.4
+"stage B v3 (2,674 structures)",2674,719,100.0,1221,1955,2543,98.66,2498,99.76,2332,98.63,378,9.0

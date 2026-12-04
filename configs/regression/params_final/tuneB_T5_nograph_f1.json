@@ -1,0 +1,15 @@
+{
+  "best_params": {
+    "lr": 0.00018938438483858644,
+    "weight_decay": 0.000503868376248478,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 256,
+    "grid_hidden_dim": 512,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.8752436647173489,
+  "source": "tuning/regression_studies/tuneB_T5_nograph_f1/best_params.json",
+  "decision": "stored best (no OOM FAIL, no R28 boundary flag)"
+}

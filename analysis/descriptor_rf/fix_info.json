@@ -1,0 +1,18 @@
+{
+ "n_unknown_mofid_v1": 404,
+ "n_rows_changed": 404,
+ "unknown_string_counts_before": {
+  "L_N": 3,
+  "L_O": 1,
+  "L_S": 0,
+  "L_F": 0,
+  "L_Cl": 0,
+  "L_Br": 0,
+  "L_Oneg": 0,
+  "L_OH": 0,
+  "L_NH": 0,
+  "L_arom_n": 3,
+  "L_C": 0,
+  "L_frag": 0
+ }
+}

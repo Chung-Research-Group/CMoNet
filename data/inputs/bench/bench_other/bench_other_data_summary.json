@@ -1,0 +1,137 @@
+{
+ "ungrouped_fold0": {
+  "split_file": "data/splits/split_other/ungrouped/split_fold0.json",
+  "train": {
+   "n": 1871,
+   "pmt": 1871,
+   "pmt_missing": [],
+   "moformer": 1588
+  },
+  "val": {
+   "n": 267,
+   "pmt": 267,
+   "pmt_missing": [],
+   "moformer": 234
+  },
+  "test": {
+   "n": 536,
+   "pmt": 535,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 448
+  }
+ },
+ "ungrouped_fold1": {
+  "split_file": "data/splits/split_other/ungrouped/split_fold1.json",
+  "train": {
+   "n": 1872,
+   "pmt": 1871,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 1587
+  },
+  "val": {
+   "n": 268,
+   "pmt": 268,
+   "pmt_missing": [],
+   "moformer": 221
+  },
+  "test": {
+   "n": 534,
+   "pmt": 534,
+   "pmt_missing": [],
+   "moformer": 462
+  }
+ },
+ "ungrouped_fold2": {
+  "split_file": "data/splits/split_other/ungrouped/split_fold2.json",
+  "train": {
+   "n": 1872,
+   "pmt": 1871,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 1577
+  },
+  "val": {
+   "n": 268,
+   "pmt": 268,
+   "pmt_missing": [],
+   "moformer": 233
+  },
+  "test": {
+   "n": 534,
+   "pmt": 534,
+   "pmt_missing": [],
+   "moformer": 460
+  }
+ },
+ "ungrouped_fold3": {
+  "split_file": "data/splits/split_other/ungrouped/split_fold3.json",
+  "train": {
+   "n": 1871,
+   "pmt": 1871,
+   "pmt_missing": [],
+   "moformer": 1590
+  },
+  "val": {
+   "n": 268,
+   "pmt": 267,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 230
+  },
+  "test": {
+   "n": 535,
+   "pmt": 535,
+   "pmt_missing": [],
+   "moformer": 450
+  }
+ },
+ "ungrouped_fold4": {
+  "split_file": "data/splits/split_other/ungrouped/split_fold4.json",
+  "train": {
+   "n": 1871,
+   "pmt": 1870,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 1598
+  },
+  "val": {
+   "n": 268,
+   "pmt": 268,
+   "pmt_missing": [],
+   "moformer": 222
+  },
+  "test": {
+   "n": 535,
+   "pmt": 535,
+   "pmt_missing": [],
+   "moformer": 450
+  }
+ },
+ "time": {
+  "split_file": "data/splits/split_other/time/split_time.json",
+  "train": {
+   "n": 1771,
+   "pmt": 1770,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ]
+  },
+  "val": {
+   "n": 251,
+   "pmt": 251,
+   "pmt_missing": []
+  },
+  "test": {
+   "n": 591,
+   "pmt": 591,
+   "pmt_missing": []
+  }
+ }
+}

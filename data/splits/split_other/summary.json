@@ -1,0 +1,191 @@
+{
+ "ungrouped": {
+  "fold0": {
+   "train": [
+    1871,
+    0.2688
+   ],
+   "val": [
+    267,
+    0.2697
+   ],
+   "test": [
+    536,
+    0.2687
+   ]
+  },
+  "fold1": {
+   "train": [
+    1872,
+    0.2687
+   ],
+   "val": [
+    268,
+    0.2687
+   ],
+   "test": [
+    534,
+    0.2697
+   ]
+  },
+  "fold2": {
+   "train": [
+    1872,
+    0.2692
+   ],
+   "val": [
+    268,
+    0.2687
+   ],
+   "test": [
+    534,
+    0.2678
+   ]
+  },
+  "fold3": {
+   "train": [
+    1871,
+    0.2688
+   ],
+   "val": [
+    268,
+    0.2687
+   ],
+   "test": [
+    535,
+    0.2692
+   ]
+  },
+  "fold4": {
+   "train": [
+    1871,
+    0.2688
+   ],
+   "val": [
+    268,
+    0.2687
+   ],
+   "test": [
+    535,
+    0.2692
+   ]
+  }
+ },
+ "ungrouped_paper": {
+  "fold0": {
+   "train": [
+    1827,
+    null
+   ],
+   "val": [
+    261,
+    null
+   ],
+   "test": [
+    523,
+    null
+   ]
+  },
+  "fold1": {
+   "train": [
+    1827,
+    null
+   ],
+   "val": [
+    262,
+    null
+   ],
+   "test": [
+    522,
+    null
+   ]
+  },
+  "fold2": {
+   "train": [
+    1827,
+    null
+   ],
+   "val": [
+    262,
+    null
+   ],
+   "test": [
+    522,
+    null
+   ]
+  },
+  "fold3": {
+   "train": [
+    1827,
+    null
+   ],
+   "val": [
+    262,
+    null
+   ],
+   "test": [
+    522,
+    null
+   ]
+  },
+  "fold4": {
+   "train": [
+    1827,
+    null
+   ],
+   "val": [
+    262,
+    null
+   ],
+   "test": [
+    522,
+    null
+   ]
+  }
+ },
+ "time": {
+  "train": [
+   1771,
+   0.258
+  ],
+  "val": [
+   251,
+   0.259
+  ],
+  "test": [
+   591,
+   0.3012
+  ],
+  "excluded": 61
+ },
+ "time_paper": {
+  "train": [
+   1727,
+   0.2554
+  ],
+  "val": [
+   246,
+   0.2561
+  ],
+  "test": [
+   581,
+   0.3012
+  ],
+  "excluded": 57
+ },
+ "time_added65": {
+  "train": 44,
+  "test": 12,
+  "val": 5,
+  "excluded": 4
+ },
+ "time_added65_rules": {
+  "own group year < 2019": 48,
+  "own group year >= 2019": 12,
+  "own group year unknown (0000)": 3,
+  "(a) paper CN group part": 1,
+  "(a) excluded: added structure would change the paper group year": 1
+ },
+ "time_group_year_would_change": 1,
+ "time_cn_groups_in_trainval_and_test": 0
+}

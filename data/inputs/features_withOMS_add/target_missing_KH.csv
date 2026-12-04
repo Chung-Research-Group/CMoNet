@@ -1,0 +1,7 @@
+coreid,refcode,Has_OMS,KH_Classes_internal,label,in_ASR_water,note
+2012[Co][scu]3[ASR]1,FEQSIF_ASR_pacman,Yes,superstrong_high_loading,1,True,no finite K_H in MEFNet_package/data/raw/ASR_water.csv (or any copy found); label from the internal KH_Classes only
+2013[Ni][ant]3[ASR]1,LIDSAU_ASR_pacman,Yes,superstrong_high_loading,1,True,no finite K_H in MEFNet_package/data/raw/ASR_water.csv (or any copy found); label from the internal KH_Classes only
+2014[Zn][pts]3[ASR]1,GITPIK_ASR_pacman,Yes,superstrong_high_loading,1,True,no finite K_H in MEFNet_package/data/raw/ASR_water.csv (or any copy found); label from the internal KH_Classes only
+2016[Zn][ins]3[ASR]1,IQOJEF_ASR_pacman,Yes,weak_KH,0,False,no finite K_H in MEFNet_package/data/raw/ASR_water.csv (or any copy found); label from the internal KH_Classes only
+2018[Zn][nan]3[ASR]10,SIQTEU_ASR_pacman,Yes,strong,1,False,no finite K_H in MEFNet_package/data/raw/ASR_water.csv (or any copy found); label from the internal KH_Classes only
+2019[Cd][cem]2[ASR]1,c8ce00505b2_1_ASR_pacman,Yes,superstrong_high_loading,1,True,no finite K_H in MEFNet_package/data/raw/ASR_water.csv (or any copy found); label from the internal KH_Classes only

@@ -1,0 +1,1 @@
+python 3.11.14 torch 2.2.2+cu121 moftransformer 2.2.0 pytorch_lightning 1.7.0

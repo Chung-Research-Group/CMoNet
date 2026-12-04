@@ -1,0 +1,30 @@
+{
+  "run_name": "pmt_f1_s32",
+  "model": "PMTransformer",
+  "seed": 32,
+  "auc_material": 0.7957,
+  "accuracy_material": 0.7349,
+  "f1_weighted_material": 0.7355,
+  "f1_macro_material": 0.7061,
+  "n_materials": 332,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8018,
+      "recall": 0.7945,
+      "f1": 0.7982,
+      "support": 219
+    },
+    "strong": {
+      "precision": 0.6087,
+      "recall": 0.6195,
+      "f1": 0.614,
+      "support": 113
+    }
+  },
+  "auc_structure": 0.835,
+  "accuracy_structure": 0.7846,
+  "f1_weighted_structure": 0.7858,
+  "n_structures": 534,
+  "n_params": 86050887,
+  "checkpoint": "results/runs/classification_vs_regression_pmt_checkpoints/pmt_f1_s32/pmt_f1_s32_seed32_from_pmtransformer/version_0/checkpoints/best.ckpt"
+}

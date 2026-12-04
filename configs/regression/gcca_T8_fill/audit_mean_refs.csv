@@ -1,0 +1,162 @@
+file,line,text,handling,item
+stageB/analysis/moformer_subset/r07_subset_B.py,6,"CMoNet (Mean) vs MOFormer on the MOFs MOFormer handled, group-based nested CV.",GCCA 사본: GCCA vs MOFormer,4 (추가 항목: R07)
+stageB/analysis/moformer_subset/r07_subset_B.py,26,"ok = {k for k in range(5) if all(P[(P.model == m) & (P.split == k)].seed.nunique() == 3 for m in ('CMoNet (Mean)', 'MOFormer'))}",GCCA 사본: GCCA vs MOFormer,4 (추가 항목: R07)
+stageB/analysis/moformer_subset/r07_subset_B.py,28,print(f'[skip] split {k}: CMoNet (Mean) or MOFormer not finished (3 seeds)'),GCCA 사본: GCCA vs MOFormer,4 (추가 항목: R07)
+stageB/analysis/moformer_subset/r07_subset_B.py,41,"for m in ('CMoNet (Mean)', 'MOFormer'):",GCCA 사본: GCCA vs MOFormer,4 (추가 항목: R07)
+stageB/analysis/moformer_subset/r07_subset_B.py,54,"a, b = fm.loc['CMoNet (Mean)', c].values, fm.loc['MOFormer', c].values; d = a - b; J = len(d)",GCCA 사본: GCCA vs MOFormer,4 (추가 항목: R07)
+stageB/analysis/leakage/r15_leakage_B.py,5,"* models: those with stage B ungrouped runs (CMoNet (Mean); instruction 25: + PMTransformer, CGCNN, MOFormer)",GCCA 사본: GCCA (ungrouped GCCA run),3 R15/R26/R53
+stageB/analysis/leakage/r15_leakage_B.py,27,"MODELS = [m for m in ['CMoNet (Mean)', 'PMTransformer', 'CGCNN', 'MOFormer'] if (U.model == m).any() and (G.model == m).any()]",GCCA 사본: GCCA (ungrouped GCCA run),3 R15/R26/R53
+stageB/analysis/leakage/r15_leakage_B.py,28,"for m in ['CMoNet (Mean)', 'PMTransformer', 'CGCNN', 'MOFormer']:",GCCA 사본: GCCA (ungrouped GCCA run),3 R15/R26/R53
+stageB/analysis/mixed_label_groups/r21_mixed_excluded_B.py,50,if 'CMoNet (Mean)' in W.index:,GCCA 사본,3 R21
+stageB/analysis/mixed_label_groups/r21_mixed_excluded_B.py,51,"print('materials per split (mean) full vs excluded:', W.loc['CMoNet (Mean)', ['n_mean_full', 'n_mean']].values)",GCCA 사본,3 R21
+stageB/analysis/R33_lnysc/r33_lnysc_B.py,3,"(a) stage B group runs runs/group/{best_none,abl_graphonly}_f<k>_s<seed> with the Ln/Y/Sc structures removed from the",registry(OMS_MODELS)로 GCCA (a)/(b),3 R33 Ln/Y/Sc
+stageB/analysis/R33_lnysc/r33_lnysc_B.py,5,"(b) runs runs/R33_lnysc/{best_none,abl_graphonly}_lnysc_f<k>_s<seed>: Ln/Y/Sc removed from train, val and test",registry(OMS_MODELS)로 GCCA (a)/(b),3 R33 Ln/Y/Sc
+stageB/analysis/main_comparison/aggregate_cv_B.py,21,"MODELS = {'MEFNet (Mean)': ('group', 'best_none'), 'MEFNet (Gate)': ('group', 'best_gate'), 'MEFNet (GCCA)': ('group', 'best_gcca'),","GCCA 사본: reference = MEFNet (GCCA), GCCA ablation 추가",3 R36
+stageB/analysis/main_comparison/aggregate_cv_B.py,22,"'abl_novol_mean': ('group', 'abl_novol_mean'), 'abl_nochg_mean': ('group', 'abl_nochg_mean'), 'abl_nogrid': ('group', 'abl_nogrid'),","GCCA 사본: reference = MEFNet (GCCA), GCCA ablation 추가",3 R36
+stageB/analysis/main_comparison/aggregate_cv_B.py,49,"ap.add_argument('--out', type=Path, default=_O / 'main_comparison/analysis/aggregate_cv'); ap.add_argument('--reference', default='MEFNet (Mean)')","GCCA 사본: reference = MEFNet (GCCA), GCCA ablation 추가",3 R36
+stageB/analysis/main_comparison/aggregate_ungrouped_B.py,3,"* models: CMoNet (Mean) (runs/ungrouped/ungrouped_best_none_f<k>_s<seed>) and, instruction 25, CGCNN / MOFormer /",GCCA 사본: ungrouped_best_gcca 추가,2 ungrouped
+stageB/analysis/main_comparison/aggregate_ungrouped_B.py,20,"MODELS = {'MEFNet (Mean)': ('ungrouped', 'ungrouped_best_none'), 'CGCNN': ('ungrouped_bench/cgcnn', 'cgcnn'),",GCCA 사본: ungrouped_best_gcca 추가,2 ungrouped
+stageB/analysis/main_comparison/make_tables_B.py,21,"LAB = {'Mean': 'CMoNet (Mean)', 'GCCA': 'CMoNet (GCCA)', 'Gate': 'CMoNet (Gate)', 'PMT': 'PMTransformer'}","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB/analysis/main_comparison/make_tables_B.py,24,"T1 = ['Mean', 'GCCA', 'Gate', 'PMT', 'CGCNN', 'MOFormer', 'Descriptor RF']","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB/analysis/main_comparison/make_tables_B.py,26,"T2 = [('Mean', '✓✓✓✓'), ('w/o volume', '✓✓✓–'), ('w/o charge', '✓–✓✓'), ('w/o grid', '✓✓–✓'), ('Graph only', '✓✓––'),","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB/analysis/main_comparison/paper_extras_B.py,9,"(CMoNet (Mean); instruction 25: + CGCNN, PMTransformer, MOFormer from runs/ungrouped_bench)]",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,22,"LABEL = {'Mean': 'CMoNet (Mean)', 'Gate': 'CMoNet (Gate)', 'GCCA': 'CMoNet (GCCA)', 'PMT': 'PMTransformer'}",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,24,"ORDER = ['Mean', 'Gate', 'GCCA', 'CGCNN', 'PMT', 'MOFormer', 'w/o volume', 'w/o charge', 'w/o grid', 'Graph only',",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,54,"PAIRS = [('Mean', 'Gate'), ('Mean', 'GCCA'), ('Gate', 'GCCA'), ('Mean', 'CGCNN'), ('Mean', 'PMT'), ('Mean', 'MOFormer'),",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,55,"('Mean', 'w/o volume'), ('Mean', 'w/o charge'), ('Mean', 'w/o grid'), ('Mean', 'Graph only'),",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,56,"('Mean', 'Graph only w/o charge'), ('Graph only', 'Graph only w/o charge'), ('Graph only w/o charge', 'CGCNN'),",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,57,"('Mean', 'w/o graph'), ('Mean', 'Grid only'), ('w/o graph', 'Grid only')]",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,87,# ---------- Figure 3b and Section 3.4 (CMoNet (Mean) only) ----------,GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,90,"for m in ['Mean', 'CGCNN', 'PMT', 'MOFormer']:",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,109,if m == 'Mean':,GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/paper_extras_B.py,119,"for m in ['Mean', 'PMT', 'CGCNN', 'MOFormer']:",GCCA 사본: ORDER·쌍·Figure 3b/3.4 = GCCA,3 R36
+stageB/analysis/main_comparison/r36_significance_B.py,45,"LAB = {'Mean': 'CMoNet (Mean)', 'Gate': 'CMoNet (Gate)', 'GCCA': 'CMoNet (GCCA)', 'PMT': 'PMTransformer'}",GCCA 사본: 쌍 기준 GCCA,3 R36
+stageB/analysis/main_comparison/r36_significance_B.py,46,"PAIRS = [('Mean', 'Gate'), ('Mean', 'GCCA'), ('Gate', 'GCCA'), ('Mean', 'CGCNN'), ('Mean', 'PMT'), ('Mean', 'MOFormer'),",GCCA 사본: 쌍 기준 GCCA,3 R36
+stageB/analysis/main_comparison/r36_significance_B.py,47,"('Mean', 'w/o volume'), ('Mean', 'w/o charge'), ('Mean', 'w/o grid'), ('Mean', 'Graph only'),",GCCA 사본: 쌍 기준 GCCA,3 R36
+stageB/analysis/main_comparison/r36_significance_B.py,48,"('Mean', 'Graph only w/o charge'), ('Graph only', 'Graph only w/o charge'), ('Graph only w/o charge', 'CGCNN'),",GCCA 사본: 쌍 기준 GCCA,3 R36
+stageB/analysis/main_comparison/r36_significance_B.py,49,"('Mean', 'w/o graph'), ('Mean', 'Grid only'), ('w/o graph', 'Grid only')]",GCCA 사본: 쌍 기준 GCCA,3 R36
+stageB/analysis/main_comparison/section_numbers_B.py,30,"for name, pat in [('CMoNet (Mean)', 'group/best_none_f{k}_s*'), ('CMoNet (Gate)', 'group/best_gate_f{k}_s*'),",GCCA 사본: GCCA 첫 줄,3 파라미터 수
+stageB/analysis/main_comparison/stats_cv5_B.py,145,"pairs = [('Mean', 'CGCNN'), ('Gate', 'CGCNN'), ('GCCA', 'CGCNN'), ('Mean', 'Gate'), ('Mean', 'GCCA'),",GCCA 사본: 비교 쌍의 기준을 GCCA로; 3.4 ungrouped = GCCA,3 R36
+stageB/analysis/main_comparison/stats_cv5_B.py,146,"('Mean', 'PMT'), ('Mean', 'MOFormer'), ('PMT', 'CGCNN'),",GCCA 사본: 비교 쌍의 기준을 GCCA로; 3.4 ungrouped = GCCA,3 R36
+stageB/analysis/main_comparison/stats_cv5_B.py,147,"('Mean', 'w/o charge'), ('Graph only', 'Graph only w/o charge'), ('Mean', 'Graph only w/o charge'),",GCCA 사본: 비교 쌍의 기준을 GCCA로; 3.4 ungrouped = GCCA,3 R36
+stageB/analysis/main_comparison/stats_cv5_B.py,149,"('Mean', 'w/o volume'), ('Mean', 'w/o grid'), ('Mean', 'Graph only'), ('Mean', 'w/o graph'), ('Mean', 'Grid only'),",GCCA 사본: 비교 쌍의 기준을 GCCA로; 3.4 ungrouped = GCCA,3 R36
+stageB/analysis/main_comparison/stats_cv5_B.py,162,"G = load(PR / 'predictions_group_cv.csv', unit, ' | group'); G = G[G.model.str.split(' | ', regex=False).str[0].isin(['Mean', 'CGCNN', 'PMT', 'MOFormer'])]",GCCA 사본: 비교 쌍의 기준을 GCCA로; 3.4 ungrouped = GCCA,3 R36
+stageB/analysis/main_comparison/stats_cv5_B.py,166,"for m in ['Mean', 'CGCNN', 'PMT', 'MOFormer']:",GCCA 사본: 비교 쌍의 기준을 GCCA로; 3.4 ungrouped = GCCA,3 R36
+stageB/analysis/operating_point/r40_operating_B.py,9,"specificity 0.80 / 0.90. Recall at the same specificity (CMoNet (Mean) vs PMTransformer, both directions): target =",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,43,both = 'CMoNet (Mean)' in MODELS and 'PMTransformer' in MODELS,GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,45,"for ref, oth in (('PMTransformer', 'CMoNet (Mean)'), ('CMoNet (Mean)', 'PMTransformer')):",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,55,print('[skip] matched-specificity comparison and tests: CMoNet (Mean) or PMTransformer has no finished run'),GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,69,if both and 'CMoNet (Mean)' in S.index and 'PMTransformer' in S.index:,GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,70,ks = sorted(set(fm.loc['CMoNet (Mean)'].index) & set(fm.loc['PMTransformer'].index)),GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,72,print('[skip] CMoNet (Mean) - PMTransformer tests: no common split with 3 seeds of both'),GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,74,"a, b = fm.loc['CMoNet (Mean)', c].loc[ks].values, fm.loc['PMTransformer', c].loc[ks].values",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,75,"d, p, lo, hi = nb(a - b); tests.append(dict(comparison='CMoNet (Mean) - PMTransformer', metric=c, n_splits=len(ks), cmonet=a.mean(), pmt=b.mean(), diff=d, p_nb=",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,76,if both and 'CMoNet (Mean)' in S.index and 'PMTransformer' in S.index and ks:,GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,77,"f2 = R.groupby(['model', 'split'])[['rec_at_spec_of_PMTransformer', 'target_spec_PMTransformer', 'rec_at_spec_of_CMoNet (Mean)', 'target_spec_CMoNet (Mean)', 'r",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,78,"a = f2.loc['CMoNet (Mean)', 'rec_at_spec_of_PMTransformer'].loc[ks].values; b = f2.loc['PMTransformer', 'rec_at_thr'].loc[ks].values",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,79,"d, p, lo, hi = nb(a - b); tests.append(dict(comparison='recall at PMT specificity (-3): CMoNet - PMT', metric='recall', n_splits=len(ks), cmonet=a.mean(), pmt=b",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,80,"a = f2.loc['CMoNet (Mean)', 'rec_at_thr'].loc[ks].values; b = f2.loc['PMTransformer', 'rec_at_spec_of_CMoNet (Mean)'].loc[ks].values",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/operating_point/r40_operating_B.py,81,"d, p, lo, hi = nb(a - b); tests.append(dict(comparison='recall at CMoNet specificity (-3): CMoNet - PMT', metric='recall', n_splits=len(ks), cmonet=a.mean(), pm",GCCA 사본: GCCA vs PMTransformer,3 R40
+stageB/analysis/shared_metal_linker/r43_polymorph_B.py,24,"MODELS = [m for m in ['CMoNet (Mean)', 'PMTransformer', 'CGCNN', 'MOFormer'] if (P.model == m).any()]",GCCA 사본,3 R43
+stageB/analysis/shared_metal_linker/r43_polymorph_B.py,25,"print('[skip] no finished run:', [m for m in ['CMoNet (Mean)', 'PMTransformer', 'CGCNN', 'MOFormer'] if m not in MODELS])",GCCA 사본,3 R43
+stageB/analysis/duplicate_label_effects/r47_mechanism_B.py,8,* models: those with stage B ungrouped runs (CMoNet (Mean); instruction 25: + the benchmarks),GCCA 사본,3 R47
+stageB/analysis/duplicate_label_effects/r47_mechanism_B.py,30,"for m in ['CMoNet (Mean)', 'PMTransformer', 'CGCNN', 'MOFormer']:",GCCA 사본,3 R47
+stageB/analysis/prefilter_gas/r50_analyze_B.py,3,"* runs: stage B CMoNet (Mean) regression runs (stageB/runs/group/best_none_*), val predictions from repredict_val_B.py",GCCA 사본,3 R50
+stageB/analysis/prefilter_gas/r50_analyze_B.py,33,print('[skip] R50: no re-predicted val set (no finished CMoNet (Mean) run)'); sys.exit(0),GCCA 사본,3 R50
+stageB/analysis/prefilter_gas/r50_analyze_B.py,118,"ax.plot(SR.values, SC['mean'].values, color='#2b6cb0', lw=2, label='CMoNet (Mean) stage B regression, test (val thresholds)')",GCCA 사본,3 R50
+stageB/analysis/prefilter_gas/repredict_val_B.py,3,predictions of the stage B CMoNet (Mean) regression runs (stageB/runs/group/best_none_f<k>_s<seed>) with the stored best.pt,GCCA 사본: best_gcca run의 val 재예측 (CPU),3 R50
+stageB/analysis/R60_grid_rule/r60_grid_rule.py,3,"Rule: CMoNet (Mean) (best_none) - w/o grid (abl_nogrid), material ROC-AUC (score = predicted log10 K_H), split values =",다시 적용하지 않음: 판정 파일 복사 + GCCA 참고 계산(r60_keep_and_gcca_ref.py),결정
+stageB/analysis/R60_grid_rule/r60_grid_rule.py,47,"mean, m1 = load('best_none', 'CMoNet (Mean)'); nogrid, m2 = load('abl_nogrid', 'w/o grid')",다시 적용하지 않음: 판정 파일 복사 + GCCA 참고 계산(r60_keep_and_gcca_ref.py),결정
+stageB/analysis/R60_grid_rule/r60_grid_rule.py,49,"msg = (f'R60 NOT APPLIED in a --partial run ({datetime.now():%F %T}); finished: {len(mean)}/15 CMoNet (Mean), '",다시 적용하지 않음: 판정 파일 복사 + GCCA 참고 계산(r60_keep_and_gcca_ref.py),결정
+stageB/analysis/R60_grid_rule/r60_grid_rule.py,53,msg = (f'R60 NOT APPLIED ({datetime.now():%F %T}): {len(mean)}/15 CMoNet (Mean) and {len(nogrid)}/15 w/o grid runs finished; ',다시 적용하지 않음: 판정 파일 복사 + GCCA 참고 계산(r60_keep_and_gcca_ref.py),결정
+stageB/analysis/R60_grid_rule/r60_grid_rule.py,56,"tg, pg = effect(mean, nogrid, 'CMoNet (Mean)', 'w/o grid')",다시 적용하지 않음: 판정 파일 복사 + GCCA 참고 계산(r60_keep_and_gcca_ref.py),결정
+stageB/analysis/R60_grid_rule/r60_grid_rule.py,60,'Rule (fixed in advance): CMoNet (Mean) - w/o grid ROC-AUC mean difference >= 0.01 AND Mean higher in >= 4 of 5 splits ',다시 적용하지 않음: 판정 파일 복사 + GCCA 참고 계산(r60_keep_and_gcca_ref.py),결정
+stageB/analysis/R60_grid_rule/r60_grid_rule.py,63,"f'- CMoNet (Mean) - w/o grid: {fmt(tg)}; rule conditions: difference >= 0.01 {""met"" if tg[""mean_diff""] >= 0.01 else ""not met""}, '",다시 적용하지 않음: 판정 파일 복사 + GCCA 참고 계산(r60_keep_and_gcca_ref.py),결정
+stageB/analysis/common_B.py,52,"'CMoNet (Mean)': ('group', 'best_none'), 'CMoNet (GCCA)': ('group', 'best_gcca'), 'CMoNet (Gate)': ('group', 'best_gate'),","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/common_B.py,54,"'w/o volume': ('group', 'abl_novol_mean'), 'w/o charge': ('group', 'abl_nochg_mean'), 'w/o grid': ('group', 'abl_nogrid'),","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/common_B.py,58,"SHORT = {'CMoNet (Mean)': 'Mean', 'CMoNet (Gate)': 'Gate', 'CMoNet (GCCA)': 'GCCA', 'PMTransformer': 'PMT'}   # stats_cv5 names","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/common_B.py,59,"T1 = ['CMoNet (Mean)', 'CMoNet (GCCA)', 'CMoNet (Gate)', 'PMTransformer', 'CGCNN', 'MOFormer']   # the 6 network models (R35, R40 as v3)","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/common_B.py,61,"T2 = [('CMoNet (Mean)', '✓✓✓✓'), ('w/o volume', '✓✓✓–'), ('w/o charge', '✓–✓✓'), ('w/o grid', '✓✓–✓'), ('Graph only', '✓✓––'),","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/common_B.py,63,"UNG_MODELS = {'CMoNet (Mean)': ('ungrouped', 'ungrouped_best_none'),     # instruction 25: + ungrouped benchmarks","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/common_B.py,71,"TIME_MODELS = {'CMoNet (Mean)': ('time', 'best_none'), 'Graph only (PACMAN)': ('time', 'abl_graphonly'),","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/common_B.py,74,"OMS_MODELS = {'CMoNet (Mean)': 'best_none', 'Graph only': 'abl_graphonly'}","GCCA 사본: 주 모델 GCCA, w/o volume·w/o charge = GCCA run, ungrouped/time/R33 = GCCA run; Mean은 비교·참고 행으로 남김","2, 3"
+stageB/analysis/compare_vs_incomplete/compare_B.py,8,* R59-4 threshold rows of CMoNet (Mean) at -5.3 / -4 / -3 / -2 (R59_4_thresholds/thr_<t>/summary_numeric.csv),지시 25 비교(07:04 대 채운 튜닝)라 GCCA 사본에서 뺌,해당 없음
+stageB/analysis/compare_vs_incomplete/compare_B.py,69,"x, vx = ms(a, 'CMoNet (Mean)', c); y, vy = ms(b, 'CMoNet (Mean)', c)",지시 25 비교(07:04 대 채운 튜닝)라 GCCA 사본에서 뺌,해당 없음
+stageB/analysis/compare_vs_incomplete/compare_B.py,76,"'## R60 rule: CMoNet (Mean) - w/o grid (>= 0.01 and >= 4/5 splits -> ""grid is a contributor"")', '', R60.to_markdown(index=False), '',",지시 25 비교(07:04 대 채운 튜닝)라 GCCA 사본에서 뺌,해당 없음
+stageB/analysis/compare_vs_incomplete/compare_B.py,78,"'## R59-4 thresholds, CMoNet (Mean)', '', TH.to_markdown(index=False), '',",지시 25 비교(07:04 대 채운 튜닝)라 GCCA 사본에서 뺌,해당 없음
+stageB/analysis/pooling_selection/instr27_main_model.py,16,"M = {'CMoNet (Mean)': ('best_none', 'tuneB_T1_none'), 'Gate': ('best_gate', 'tuneB_T3_gate'),",지시 27 표 그대로 다시 계산,근거
+stageB/analysis/pooling_selection/instr27_main_model.py,29,"main = ['CMoNet (Mean)', 'Gate', 'GCCA']; R3 = R[R.model.isin(main)].copy()",지시 27 표 그대로 다시 계산,근거
+stageB/analysis/pooling_selection/instr27_main_model.py,66,"T = [dict(metric='test', note='', **effect('GCCA', 'CMoNet (Mean)')),",지시 27 표 그대로 다시 계산,근거
+stageB/analysis/pooling_selection/instr27_main_model.py,68,"dict(metric='test', note='R60 (already applied; repeated for comparison)', **effect('CMoNet (Mean)', 'w/o grid')),",지시 27 표 그대로 다시 계산,근거
+stageB/analysis/pooling_selection/instr27_main_model.py,69,"dict(metric='test', note='', **effect('Gate', 'CMoNet (Mean)')),",지시 27 표 그대로 다시 계산,근거
+stageB/analysis/pooling_selection/instr27_main_model.py,71,"dict(metric='val (run best epoch)', note='NB only', **effect_val('GCCA', 'CMoNet (Mean)')),",지시 27 표 그대로 다시 계산,근거
+stageB/analysis/pooling_selection/instr27_main_model.py,72,"dict(metric='val (run best epoch)', note='NB only', **effect_val('Gate', 'CMoNet (Mean)')),",지시 27 표 그대로 다시 계산,근거
+stageB/analysis/inventory/inventory_B.py,17,"G = ['best_none', 'best_gate', 'best_gcca', 'abl_novol_mean', 'abl_nochg_mean', 'abl_nogrid', 'abl_graphonly', 'abl_graphonly_nochg',",GCCA 사본: 새 GCCA run 추가,4 (추가 항목)
+stageB/analysis/inventory/inventory_B.py,22,"design += [('ungrouped', f'ungrouped_best_none_f{k}_s{s}'), ('clip6_0', f'graphonly_clip_f{k}_s{s}')]",GCCA 사본: 새 GCCA run 추가,4 (추가 항목)
+stageB/analysis/inventory/inventory_B.py,24,"design += [('R33_withoms', f'{m}_withoms_f{k}_s{s}') for m in ('best_none', 'abl_graphonly')]",GCCA 사본: 새 GCCA run 추가,4 (추가 항목)
+stageB/analysis/inventory/inventory_B.py,26,"design += [('time', f'{m}_time_s{s}') for m in ('best_none', 'abl_graphonly', 'abl_graphonly_nochg') for s in SEEDS]",GCCA 사본: 새 GCCA run 추가,4 (추가 항목)
+stageB/analysis/summary_tables/main_tables_B.py,11,"Extra tables (thr = -3 only): ungrouped (CMoNet (Mean) + instruction 25 benchmarks), time split (R49: CMoNet, Graph only,","GCCA 사본: Table 1·2, ungrouped, time, R33, R48 표가 GCCA 기준 (registry)",5
+stageB/analysis/summary_tables/main_tables_B.py,92,# ---------------- ungrouped (CMoNet (Mean)); material = groups_2676 group (as aggregate_ungrouped.py --group_file),"GCCA 사본: Table 1·2, ungrouped, time, R33, R48 표가 GCCA 기준 (registry)",5
+stageB/analysis/summary_tables/main_tables_B.py,104,"txt += ['', '## Ungrouped split (CMoNet (Mean) and benchmarks)', '', md(TU) if len(TU) else 'no complete split yet']","GCCA 사본: Table 1·2, ungrouped, time, R33, R48 표가 GCCA 기준 (registry)",5
+stageB/analysis/summary_tables/main_tables_B.py,118,"ref = {'CMoNet (Mean)': 'CMoNet (Mean)', 'Graph only (PACMAN)': 'Graph only', 'Graph only w/o charge': 'Graph only w/o charge',","GCCA 사본: Table 1·2, ungrouped, time, R33, R48 표가 GCCA 기준 (registry)",5
+stageB/analysis/run_all_B.sh,59,"step prefilter_gas     repredict        repredict_val_B.py $(ls -d ""$SB""/runs/group/best_none_f?_s?? 2>/dev/null)","GCCA 사본: R50 재예측 대상 best_gcca, 관문 GCCA_TRAIN_END",4
+stageB/analysis/hyperparameter_tuning/tuning_fill_B.py,28,"GROUPS = {'best_none': 'T1_none', 'abl_novol_mean': 'T1_none', 'best_gcca': 'T2_gcca', 'best_gate': 'T3_gate',",변경 없음 (지시 25 튜닝 채우기 요약; T8 튜닝은 REPORT의 별도 표),"4 (추가 항목, 변경 불요)"
+stageB/analysis/hyperparameter_tuning/tuning_fill_B.py,30,"'abl_nochg_mean': 'T6_nochg_mean', 'abl_graphonly_nochg': 'T7_graphonly_nochg'}",변경 없음 (지시 25 튜닝 채우기 요약; T8 튜닝은 REPORT의 별도 표),"4 (추가 항목, 변경 불요)"
+stageB/analysis/hyperparameter_tuning/tuning_fill_B.py,42,"out += [('ungrouped', f'ungrouped_best_none_f{k}_s{s}'), ('R33_withoms', f'best_none_withoms_f{k}_s{s}')]",변경 없음 (지시 25 튜닝 채우기 요약; T8 튜닝은 REPORT의 별도 표),"4 (추가 항목, 변경 불요)"
+stageB/analysis/hyperparameter_tuning/tuning_fill_B.py,43,"out += [('time', f'best_none_time_s{s}')] if k == 0 else []",변경 없음 (지시 25 튜닝 채우기 요약; T8 튜닝은 REPORT의 별도 표),"4 (추가 항목, 변경 불요)"
+stageB_final/scripts/make_tables_B.py,74,"T1 = [('Mean', 'CMoNet (Mean)'), ('GCCA', 'CMoNet (GCCA)'), ('Gate', 'CMoNet (Gate)'), ('PMT', 'PMTransformer'),","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB_final/scripts/make_tables_B.py,76,"T2 = [('Mean', 'CMoNet (Mean)', '--'), ('w/o volume', 'w/o volume', 'Volume'), ('w/o charge', 'w/o charge', 'Charge embedding'),","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB_final/scripts/make_tables_B.py,260,"for i, (title, g) in enumerate((('CMoNet (Mean)', 'T1_none'), ('CMoNet (Gate)', 'T3_gate'), ('CMoNet (GCCA)', 'T2_gcca'))):","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB_final/scripts/make_tables_B.py,290,"RUNMAP = {'T1_none': ['best_none', 'abl_novol_mean'], 'T2_gcca': ['best_gcca'], 'T3_gate': ['best_gate'],","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB_final/scripts/make_tables_B.py,292,"'T6_nochg_mean': ['abl_nochg_mean'], 'T7_graphonly_nochg': ['abl_graphonly_nochg']}","GCCA 사본: 표 순서 GCCA 첫 줄, Table 2 기준 GCCA",5
+stageB_final/scripts/prep_figbuild_B.py,109,REN = {'MEFNet (Mean)': 'CMoNet (Mean)'},GCCA 사본: common set·leakage·S9 = GCCA,5 그림
+stageB_final/scripts/prep_figbuild_B.py,112,"c = c[c.model.isin(['CMoNet (Mean)', 'MOFormer'])][['model', 'fold', 'seed', 'roc_auc']].sort_values(['model', 'fold', 'seed'])",GCCA 사본: common set·leakage·S9 = GCCA,5 그림
+stageB_final/scripts/prep_figbuild_B.py,120,"L = {'Mean': 'CMoNet (Mean)', 'CGCNN': 'CGCNN', 'PMT': 'PMTransformer', 'MOFormer': 'MOFormer'}",GCCA 사본: common set·leakage·S9 = GCCA,5 그림
+stageB_final/scripts/prep_figbuild_B.py,129,"MODELS = {'CMoNet (Mean)': 'mean', 'PMTransformer': 'pmt', 'CGCNN': 'cgcnn', 'MOFormer': 'moformer'}",GCCA 사본: common set·leakage·S9 = GCCA,5 그림
+stageB_final/scripts/rev2_mapping.py,13,"M, GO, GOW = 'CMoNet (Mean)', 'Graph only', 'Graph only w/o charge'",GCCA 사본: rev2 문장의 Mean 값을 GCCA 값과 대조 (세 pooling 비교는 세 모델 그대로),5 rev2 대조
+stageB_final/scripts/rev2_mapping.py,150,"('For CMoNet (Mean), the split averages', '0.84', 1, f'SPLIT:{M}:auc:min', ''),",GCCA 사본: rev2 문장의 Mean 값을 GCCA 값과 대조 (세 pooling 비교는 세 모델 그대로),5 rev2 대조
+stageB_final/scripts/rev2_mapping.py,151,"('For CMoNet (Mean), the split averages', '0.87', 1, f'SPLIT:{M}:auc:max', ''),",GCCA 사본: rev2 문장의 Mean 값을 GCCA 값과 대조 (세 pooling 비교는 세 모델 그대로),5 rev2 대조
+stageB_final/scripts/rev2_mapping.py,152,"('For CMoNet (Mean), the split averages', '0.73', 1, f'SPLIT:{M}:acc:min', ''),",GCCA 사본: rev2 문장의 Mean 값을 GCCA 값과 대조 (세 pooling 비교는 세 모델 그대로),5 rev2 대조
+stageB_final/scripts/rev2_mapping.py,153,"('For CMoNet (Mean), the split averages', '0.80', 1, f'SPLIT:{M}:acc:max', ''),",GCCA 사본: rev2 문장의 Mean 값을 GCCA 값과 대조 (세 pooling 비교는 세 모델 그대로),5 rev2 대조
+stageB_final/scripts/rev2_mapping.py,365,"('CMoNet (Mean) and MOFormer are compared on the', '1,386', 1, 'R07:common set:auc:n_materials', ''),",GCCA 사본: rev2 문장의 Mean 값을 GCCA 값과 대조 (세 pooling 비교는 세 모델 그대로),5 rev2 대조
+stageB_final/scripts/run_figs_B.py,111,"run('FigureS5', 'make_si.py', 'cm_grid', fig(si, 'cm_grid', [""CMoNet (Mean)"", ""CMoNet (Gate)"", ""CMoNet (GCCA)"", ""PMTransformer"",",GCCA 사본: S5/S6/S9 = GCCA,5 그림
+stageB_final/scripts/run_figs_B.py,113,"run('FigureS6', 'make_si.py', 'cm_grid', fig(si, 'cm_grid', [""CMoNet (Mean)"", ""w/o volume"", ""w/o charge"", ""w/o grid"", ""Graph only"",",GCCA 사본: S5/S6/S9 = GCCA,5 그림
+stageB_final/scripts/run_figs_B.py,155,"for m in ['CMoNet (Mean)', 'PMTransformer', 'CGCNN', 'MOFormer']:",GCCA 사본: S5/S6/S9 = GCCA,5 그림
+stageB_final/scripts/values_B.py,17,PARAM:<model>:min|max    param_counts.csv (millions);  PRATIO:<bench>:min|max  bench / CMoNet (Mean) per split,GCCA 사본: 파라미터 비율·leakage 기준 GCCA,5 rev2 대조
+stageB_final/scripts/values_B.py,39,"SHORT = {'CMoNet (Mean)': 'Mean', 'CMoNet (Gate)': 'Gate', 'CMoNet (GCCA)': 'GCCA', 'PMTransformer': 'PMT'}",GCCA 사본: 파라미터 비율·leakage 기준 GCCA,5 rev2 대조
+stageB_final/scripts/values_B.py,196,if a[0] not in d.columns or 'CMoNet (Mean)' not in d.columns:,GCCA 사본: 파라미터 비율·leakage 기준 GCCA,5 rev2 대조
+stageB_final/scripts/values_B.py,198,v = d[a[0]] / d['CMoNet (Mean)'],GCCA 사본: 파라미터 비율·leakage 기준 GCCA,5 rev2 대조
+stageB_final/scripts/values_B.py,222,"ms = ['CMoNet (Mean)', 'PMTransformer', 'CGCNN', 'MOFormer']",GCCA 사본: 파라미터 비율·leakage 기준 GCCA,5 rev2 대조
+stageB_final/scripts/values_B.py,232,u = u.assign(model=u.model.replace({'MEFNet (Mean)': 'CMoNet (Mean)'})),GCCA 사본: 파라미터 비율·leakage 기준 GCCA,5 rev2 대조
+stageB_final/_rev2_src/scripts/fig_roc_threshold.py,8,"--model ""CMoNet (Mean)=results/nested/mefnet/best_none_f*_s*/test_predictions.csv"" \",GCCA 사본(_rev2_src): 색 키 추가,5 그림 S9
+stageB_final/_rev2_src/scripts/fig_roc_threshold.py,31,"COLORS = {""CMoNet (Mean)"": CMONET, ""PMTransformer"": ""#1B9E77"", ""CGCNN"": ""#555555"", ""MOFormer"": ""#D95F02""}",GCCA 사본(_rev2_src): 색 키 추가,5 그림 S9
+stageB_final/_rev2_src/scripts/make_main.py,170,"BENCH = [(""Mean"", ""CMoNet\n(Mean)""), (""Gate"", ""CMoNet\n(Gate)""), (""GCCA"", ""CMoNet\n(GCCA)""),",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,172,"CCNAME = {""Mean"": ""CMoNet (Mean)"", ""Gate"": ""CMoNet (Gate)"", ""GCCA"": ""CMoNet (GCCA)"", ""PMT"": ""PMTransformer"",",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,184,"col = CMONET if key in (""Mean"", ""Gate"", ""GCCA"") else ""#4D4D4D""",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,186,"if key != ""Mean"":",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,187,"a_, b_ = ((com.loc[""CMoNet (Mean)""].values, com.loc[""MOFormer""].values) if key == ""MOFormer""",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,188,"else (sv(""Mean""), v))",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,211,"bx.set_xticklabels([""CMoNet (Mean)"", ""CMoNet (Gate)"", ""CMoNet (GCCA)"", ""PMTransformer"", ""CGCNN"", ""MOFormer""],",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,224,"ABL = [(""Mean"", ""Full"", (1, 1, 1, 1)), (""w/o volume"", ""w/o\nvolume"", (1, 1, 1, 0)),",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,235,"full = sv(""Mean"").mean()",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,268,"LEAK = [""CMoNet (Mean)"", ""PMTransformer"", ""CGCNN"", ""MOFormer""]",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_main.py,269,"LEAKLAB = [""CMoNet\n(Mean)"", ""PMTrans-\nformer"", ""CGCNN"", ""MOFormer""]",GCCA 사본(_rev2_src): Figure 2 기준·Figure 3 Full·Figure 4 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_si.py,211,"rows = [(""Mean"", ""CMoNet (Mean)"", ""CMoNet\n(Mean)""), (""PMT"", ""PMTransformer"", ""PMTrans-\nformer""),",GCCA 사본(_rev2_src): S5/S6/S7 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_si.py,277,"cm_grid([""CMoNet (Mean)"", ""CMoNet (Gate)"", ""CMoNet (GCCA)"", ""PMTransformer"", ""CGCNN"", ""MOFormer""], 3, ""FigureS5"")",GCCA 사본(_rev2_src): S5/S6/S7 = GCCA,5 그림
+stageB_final/_rev2_src/scripts/make_si.py,278,"cm_grid([""CMoNet (Mean)"", ""w/o volume"", ""w/o charge"", ""w/o grid"", ""Graph only"", ""Graph only w/o charge"",",GCCA 사본(_rev2_src): S5/S6/S7 = GCCA,5 그림
+stageB/analysis/predictions/make_predictions_B.py,0,(no Mean reference),registry로 자동 (GCCA 예측 포함),3 R13
+stageB/analysis/leakage/lookup_pairs_B.py,0,(no Mean reference),registry로 자동,3 R15
+stageB/analysis/evaluation_units/r35_eval_units_B.py,0,(no Mean reference),registry(T1)로 자동,3 R35
+stageB/analysis/R59_4_thresholds/r59_4_thresholds.py,0,(no Mean reference),registry로 자동,3 R59-4
+stageB/analysis/R59_5_cls_vs_reg/r59_5_cls_vs_reg.py,0,(no Mean reference),"registry로 자동; GCCA 분류 run(runs_v3)은 있음, w/o volume·w/o charge GCCA 분류 run은 없음 → 계산 불가",4 (추가 항목: R59-5)
+stageB/analysis/clipping/step7_clip.py,0,(no Mean reference),Graph only만 사용 → 변경 없음,해당 없음
+stageB_final/_rev2_src/scripts/descriptor_baseline.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/_rev2_src/scripts/figstyle.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/_rev2_src/scripts/make_scheme.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/_rev2_src/scripts/make_toc.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/_rev2_src/scripts/render_irmof1.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/scripts/collect_figs_B.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/scripts/dataset_numbers_B.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/scripts/extract_rev2_numbers.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/scripts/make_comparison.py,0,(no Mean reference),Mean 참조 없음,-
+stageB_final/scripts/make_irmof1_grid.py,0,(no Mean reference),Mean 참조 없음,-

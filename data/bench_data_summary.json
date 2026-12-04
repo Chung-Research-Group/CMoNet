@@ -1,0 +1,112 @@
+{
+ "0": {
+  "train": {
+   "n": 1873,
+   "pmt": 1872,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 1595
+  },
+  "val": {
+   "n": 266,
+   "pmt": 266,
+   "pmt_missing": [],
+   "moformer": 220
+  },
+  "test": {
+   "n": 535,
+   "pmt": 535,
+   "pmt_missing": [],
+   "moformer": 455
+  }
+ },
+ "1": {
+  "train": {
+   "n": 1873,
+   "pmt": 1872,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 1595
+  },
+  "val": {
+   "n": 267,
+   "pmt": 267,
+   "pmt_missing": [],
+   "moformer": 231
+  },
+  "test": {
+   "n": 534,
+   "pmt": 534,
+   "pmt_missing": [],
+   "moformer": 444
+  }
+ },
+ "2": {
+  "train": {
+   "n": 1872,
+   "pmt": 1871,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 1596
+  },
+  "val": {
+   "n": 266,
+   "pmt": 266,
+   "pmt_missing": [],
+   "moformer": 233
+  },
+  "test": {
+   "n": 536,
+   "pmt": 536,
+   "pmt_missing": [],
+   "moformer": 441
+  }
+ },
+ "3": {
+  "train": {
+   "n": 1873,
+   "pmt": 1873,
+   "pmt_missing": [],
+   "moformer": 1584
+  },
+  "val": {
+   "n": 266,
+   "pmt": 266,
+   "pmt_missing": [],
+   "moformer": 218
+  },
+  "test": {
+   "n": 535,
+   "pmt": 534,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 468
+  }
+ },
+ "4": {
+  "train": {
+   "n": 1873,
+   "pmt": 1872,
+   "pmt_missing": [
+    "2017[Al][fon]3[ASR]7"
+   ],
+   "moformer": 1579
+  },
+  "val": {
+   "n": 267,
+   "pmt": 267,
+   "pmt_missing": [],
+   "moformer": 229
+  },
+  "test": {
+   "n": 534,
+   "pmt": 534,
+   "pmt_missing": [],
+   "moformer": 462
+  }
+ }
+}

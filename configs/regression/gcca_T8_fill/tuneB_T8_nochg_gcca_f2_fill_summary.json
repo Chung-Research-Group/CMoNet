@@ -1,0 +1,38 @@
+{
+ "study": "tuneB_T8_nochg_gcca_f2",
+ "after": {
+  "n_trials": 100,
+  "complete": 100,
+  "fail": 0,
+  "accum_complete": 8,
+  "micro_batch_counts": {
+   "none": 92,
+   "128": 6,
+   "64": 2
+  },
+  "best_val_auc": 0.9580896686159844,
+  "best_trial": 70,
+  "best_params": {
+   "lr": 0.00013655026308385989,
+   "weight_decay": 0.000737330343590594,
+   "batch_size": 128,
+   "dropout": 0.15,
+   "embed_dim": 128,
+   "fusion_hidden_dim": 256,
+   "atom_fea_len": 256,
+   "n_conv": 3,
+   "graph_hidden_dim": 128,
+   "grid_hidden_dim": 512,
+   "n_attn_heads": 4
+  },
+  "best_grad_accum": 1
+ },
+ "r28_flags": [],
+ "r28": null,
+ "final": {
+  "best_val_auc": 0.9580896686159844,
+  "source": "tuning/regression_studies/tuneB_T8_nochg_gcca_f2/study.db trial 70",
+  "decision": "study best",
+  "grad_accum": 1
+ }
+}

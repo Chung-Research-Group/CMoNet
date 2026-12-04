@@ -1,0 +1,19 @@
+{
+  "best_params": {
+    "lr": 4.993686649033133e-05,
+    "weight_decay": 0.00016959805142596602,
+    "batch_size": 32,
+    "dropout": 0.1,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 5,
+    "graph_hidden_dim": 512,
+    "grid_hidden_dim": 256,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9312865497076024,
+  "source": "tuning/regression_studies/tuneB_T3_gate_f2/study.db trial 98",
+  "decision": "filled study best",
+  "grad_accum": 1
+}

@@ -1,0 +1,42 @@
+{
+  "run_name": "rf_eqeq_f1_s42",
+  "model": "rf_eqeq",
+  "fold": 1,
+  "seed": 42,
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold1.json",
+  "n_features": 64,
+  "hyperparameters": {
+    "n_estimators": 500,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "mae_material": 1.151794,
+  "rmse_material": 1.516268,
+  "r2_material": 0.352322,
+  "spearman_material": 0.611415,
+  "accuracy_material": 0.743976,
+  "f1_weighted_material": 0.735859,
+  "mcc_material": 0.405666,
+  "recall_hydrophilic_material": 0.522124,
+  "recall_hydrophobic_material": 0.858447,
+  "auc_material": 0.809633,
+  "mae_structure": 1.12421,
+  "rmse_structure": 1.43251,
+  "r2_structure": 0.387123,
+  "spearman_structure": 0.656296,
+  "accuracy_structure": 0.780899,
+  "f1_weighted_structure": 0.775702,
+  "mcc_structure": 0.418597,
+  "recall_hydrophilic_structure": 0.524476,
+  "recall_hydrophobic_structure": 0.87468,
+  "auc_structure": 0.842577,
+  "n_materials": 332,
+  "n_structures": 534,
+  "feature_importance_charge": {
+    "q_var": 0.065071,
+    "q_max": 0.078117,
+    "q_min": 0.063956,
+    "q_frac_abs_gt05": 0.057615
+  },
+  "sklearn_version": "1.8.0"
+}

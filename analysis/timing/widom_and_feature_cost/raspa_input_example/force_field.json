@@ -1,0 +1,117 @@
+{
+ "PseudoAtoms": [
+  {
+   "name": "C",
+   "framework": true,
+   "print_to_output": true,
+   "element": "C",
+   "print_as": "C",
+   "mass": 12.0107,
+   "charge": 0.0
+  },
+  {
+   "name": "Ga",
+   "framework": true,
+   "print_to_output": true,
+   "element": "Ga",
+   "print_as": "Ga",
+   "mass": 69.723,
+   "charge": 0.0
+  },
+  {
+   "name": "H",
+   "framework": true,
+   "print_to_output": true,
+   "element": "H",
+   "print_as": "H",
+   "mass": 1.00794,
+   "charge": 0.0
+  },
+  {
+   "name": "O",
+   "framework": true,
+   "print_to_output": true,
+   "element": "O",
+   "print_as": "O",
+   "mass": 15.9994,
+   "charge": 0.0
+  },
+  {
+   "name": "Ow",
+   "framework": false,
+   "print_to_output": true,
+   "element": "O",
+   "print_as": "O",
+   "mass": 15.9994,
+   "charge": 0.0
+  },
+  {
+   "name": "Hw",
+   "framework": false,
+   "print_to_output": true,
+   "element": "H",
+   "print_as": "H",
+   "mass": 1.008,
+   "charge": 0.5564
+  },
+  {
+   "name": "Mw",
+   "framework": false,
+   "print_to_output": false,
+   "element": "",
+   "print_as": "",
+   "mass": 0.0,
+   "charge": -1.1128
+  }
+ ],
+ "SelfInteractions": [
+  {
+   "name": "C",
+   "type": "lennard-jones",
+   "parameters": [
+    52.83805,
+    3.43085
+   ],
+   "source": "UFF (Rappe 1992), OpenBabel UFF.prm"
+  },
+  {
+   "name": "Ga",
+   "type": "lennard-jones",
+   "parameters": [
+    208.83609,
+    3.90481
+   ],
+   "source": "UFF (Rappe 1992), OpenBabel UFF.prm"
+  },
+  {
+   "name": "H",
+   "type": "lennard-jones",
+   "parameters": [
+    22.14166,
+    2.57113
+   ],
+   "source": "UFF (Rappe 1992), OpenBabel UFF.prm"
+  },
+  {
+   "name": "O",
+   "type": "lennard-jones",
+   "parameters": [
+    30.19317,
+    3.11815
+   ],
+   "source": "UFF (Rappe 1992), OpenBabel UFF.prm"
+  },
+  {
+   "name": "Ow",
+   "type": "lennard-jones",
+   "parameters": [
+    93.2,
+    3.1589
+   ],
+   "source": "TIP4P/2005"
+  }
+ ],
+ "MixingRule": "Lorentz-Berthelot",
+ "TruncationMethod": "shifted",
+ "TailCorrections": false
+}

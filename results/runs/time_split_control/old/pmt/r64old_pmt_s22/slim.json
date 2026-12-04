@@ -1,0 +1,12 @@
+{
+  "run": "r64old_pmt_s22",
+  "best_ckpt": "results/runs/time_split_control_pmt_ckpt/r64old_pmt_s22/r64old_pmt_s22_seed22_from_pmtransformer/version_0/checkpoints/best.ckpt",
+  "weights": "results/runs/time_split_control/old/pmt/r64old_pmt_s22/best_weights.ckpt",
+  "weights_bytes": 344277211,
+  "deleted": [
+    "results/runs/time_split_control_pmt_ckpt/r64old_pmt_s22/r64old_pmt_s22_seed22_from_pmtransformer/version_0/checkpoints/last.ckpt",
+    "results/runs/time_split_control_pmt_ckpt/r64old_pmt_s22/r64old_pmt_s22_seed22_from_pmtransformer/version_0/checkpoints/epoch=9-step=440.ckpt",
+    "results/runs/time_split_control_pmt_ckpt/r64old_pmt_s22/r64old_pmt_s22_seed22_from_pmtransformer/version_0/checkpoints/best.ckpt"
+  ],
+  "free_gb_after": 301.19
+}

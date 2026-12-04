@@ -1,0 +1,19 @@
+{
+  "best_params": {
+    "lr": 0.00028432557822897955,
+    "weight_decay": 0.005035484072902747,
+    "batch_size": 64,
+    "dropout": 0.1,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 5,
+    "graph_hidden_dim": 512,
+    "grid_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9346978557504872,
+  "source": "tuning/regression_studies/tuneB_T6_nochg_mean_f2/study.db trial 127",
+  "decision": "filled study best",
+  "grad_accum": 1
+}

@@ -1,0 +1,79 @@
+==========================================================================
+입력 / input   : prepare/ASR_data_without_error_unlabeled_OMS.csv   (2674 rows x 59 cols)
+target         : KH_Label_binary
+==========================================================================
+  OMS 보유 구조 없음 / no OMS structures (checked)
+  coreid 중복 / duplicated : 0
+
+==========================================================================
+STEP 1  MOFid 로 중복 묶기 / group duplicates by MOFid
+        키 / key = metal | linker | topology
+==========================================================================
+  [metal]  Metal Types 컬럼 확정 + MOFid 교차 검증 / column is authoritative, MOFid cross-checked
+    MOFid 가 금속 누락 -> 컬럼 채택 / MOFid missed a metal      27
+    종단 식별자 불일치 -> 키 폐기   / terminal id mismatch      52
+    금속 불일치 -> 키 폐기          / metal mismatch             0
+  [topology]  v1 우선, 불명이면 v2 / v1 first, v2 fallback
+    v2 로 보완                     / filled from v2           149
+    v1·v2 불일치 -> v1 채택        / conflict, v1 taken         0
+    둘 다 불명 -> 그룹화 제외      / both unknown, excluded  1200
+  [keys]  v1 1325   v2 1183
+
+  [구조별 상태 / structure status]
+    완전 키           full_key            1474  ( 55.1%)   그룹화 참여 / grouped
+    topology 불명    topology_unknown    1071  ( 40.1%)   단독 그룹 / singleton
+    MOFid 없음       no_MOFid             129  (  4.8%)   단독 그룹 / singleton
+
+  [결과 / result]
+    구조 / structures  2674
+    그룹 / groups      2023
+    중복 / duplicates  651  (24.3%)
+    최대 그룹 / largest 50   평균 / mean 1.32
+
+  [그룹 크기 분포 / group size distribution]
+      size   groups  structures    share
+         1     1861        1861    69.6%
+         2       76         152     5.7%
+       3-5       60         208     7.8%
+      6-10       11          83     3.1%
+       11+       15         370    13.8%
+
+  [check] 그룹 내 금속 불일치 / groups with mixed metals : 0  (OK)
+
+==========================================================================
+STEP 2  8 : 1 : 1 분할 / split   seed=42
+==========================================================================
+  계층화 사용 - target 분포를 고르게 맞춘다
+  stratified - target distribution is balanced across splits
+    'KH_Label_binary' -> 범주형, 고유값 2종 / categorical, 2 classes
+
+    split     structures    share   groups
+    train           2141   80.07%     1620
+    val              266    9.95%      202
+    test             267    9.99%      201
+    total           2674  100.00%     2023
+
+    [check] 여러 split 에 걸친 그룹 / groups spanning splits : 0  (OK)
+
+  [클래스 분포 / class distribution - KH_Label_binary]
+       label   train    val   test   total |  train%   val%  test%   all%
+           0    1565    195    195    1955 |  73.10% 73.31% 73.03% 73.11%
+           1     576     71     72     719 |  26.90% 26.69% 26.97% 26.89%
+    전체 대비 최대 편차 / max deviation from overall  0.20%p
+
+  [구조 상태별 split / split by structure status]
+    status               train    val   test   total
+    full_key              1189    137    148    1474
+    no_MOFid                96     23     10     129
+    topology_unknown       856    106    109    1071
+
+==========================================================================
+STEP 3  저장 / save
+==========================================================================
+  split.json                    train=2141  val=266  test=267
+  split_assignment.csv          (2674 rows)
+  labels_KH_Label_binary.csv   (2674 rows)  -> MEFNet dataset.py 용 / for MEFNet
+  id_prop_KH_Label_binary_{train,val,test}.csv
+  duplicate_groups.csv          (162 groups)
+  check_contaminated_mofid.csv  (52 rows)
+  check_missing_metal.csv       (27 rows)

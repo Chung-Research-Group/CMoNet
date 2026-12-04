@@ -1,0 +1,49 @@
+{
+  "run_name": "best_none_f1_s32",
+  "seed": 32,
+  "auc_material": 0.839,
+  "accuracy_material": 0.6988,
+  "f1_weighted_material": 0.7061,
+  "f1_macro_material": 0.6944,
+  "n_materials": 332,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8889,
+      "recall": 0.621,
+      "f1": 0.7312,
+      "support": 219
+    },
+    "strong": {
+      "precision": 0.5363,
+      "recall": 0.8496,
+      "f1": 0.6575,
+      "support": 113
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.9286,
+      "recall": 0.6982,
+      "f1": 0.7971,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.5083,
+      "recall": 0.8531,
+      "f1": 0.6371,
+      "support": 143
+    }
+  },
+  "auc_structure": 0.8816,
+  "accuracy_structure": 0.7397,
+  "f1_weighted_structure": 0.7542,
+  "n_structures": 534,
+  "n_params": 699574,
+  "n_params_by_branch": {
+    "graph_encoder": 369712,
+    "grid_encoder": 97664,
+    "volume_proj": 512,
+    "fusion_mlp": 164864,
+    "heads": 66822
+  }
+}

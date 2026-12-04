@@ -1,0 +1,11 @@
+{
+ "test_auc_mean": 0.8837469096090167,
+ "pi_hydrophilic": 0.3459900678897513,
+ "d_prime": 1.6884689995603412,
+ "normal_approx_skip": {
+  "0.9": 0.2930505850841432,
+  "0.95": 0.21171385516885452
+ },
+ "max_abs_diff_test_repredict": 0.0028953493621826087,
+ "n_class_flip_total": 1
+}

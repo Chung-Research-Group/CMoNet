@@ -1,0 +1,3 @@
+old_group,n,pieces,reason,old_status,metal,pieces_topology,pieces_n_subnets,example
+511,5,2,topology,full_key,Gd,3x genome(3 1 2 0 0 0 1 2 0 0 1 1 3 0 0 0 1 4 0 0 0 / 2x genome(3 1 2 0 0 0 1 2 0 0 1 1 3 0 0 0 1 4 0 0 0,1 / 1,2017[Gd][nan]3[ASR]2
+480,3,2,topology,full_key,Dy,2x genome(3 1 2 0 0 0 1 2 0 0 1 1 3 0 0 0 1 4 0 0 0 / 1x genome(3 1 2 0 0 0 1 2 0 0 1 1 3 0 0 0 1 4 0 0 0,1 / 1,2010[Dy][nan]3[ASR]1

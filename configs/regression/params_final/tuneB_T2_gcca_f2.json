@@ -1,0 +1,19 @@
+{
+  "best_params": {
+    "lr": 0.00011155792840695785,
+    "weight_decay": 0.6351221010640696,
+    "batch_size": 32,
+    "dropout": 0.15,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 256,
+    "n_conv": 3,
+    "graph_hidden_dim": 128,
+    "grid_hidden_dim": 512,
+    "n_attn_heads": 8,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9452566601689409,
+  "source": "tuning/regression_studies/tuneB_T2_gcca_f2/best_params.json",
+  "decision": "stored best"
+}

@@ -1,0 +1,24 @@
+{
+  "fixed_params": {
+    "n_strong": 503,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 4.015259638177877e-05,
+    "weight_decay": 0.0002554675623109763,
+    "batch_size": 64,
+    "dropout": 0.3,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 5,
+    "graph_hidden_dim": 256,
+    "grid_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "source": "tuning/classification_vs_regression_followup/r28/tune_T3_gate_f2",
+  "decision": "R28 widened range adopted (higher val AUC)",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold2.json",
+  "best_val_auc": 0.9181286549707602,
+  "best_grad_accum": 1
+}

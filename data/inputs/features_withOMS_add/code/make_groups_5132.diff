@@ -1,0 +1,40 @@
+--- code/r33/make_groups_4906.py	2026-11-19 20:23:29.090895170 +0900
++++ stageB_input/features_withOMS_add/code/make_groups_5132.py	2026-11-27 02:31:33.128522040 +0900
+@@ -39,16 +39,35 @@
+     a = pd.concat([a, pd.DataFrame({"group_id": pd.NA, "split": pd.NA, "key_coverage": pd.NA,
+                                      "metal_types": [",".join(sorted(d.at[c, "Metal Types"].split(","))) for c in _o],
+                                      "KH_Label_binary": _lab.loc[_o].values}, index=pd.Index(_o, name="coreid"))])
++# withOMS stage B copy: + the 228 v3 withOMS added structures (sorted by coreid) after the 4,906 (paper row order kept).
++# The 2 structures removed in v3 stay in, so that the paper groups are formed exactly as in R33 (union-find links through
++# them are kept); they are dropped from the split afterwards. Added rows: dataset row from the v3 bundle withOMS table
++# (stage B bundle ASR_data_without_error_unlabeled.csv), metal_types = sorted 'Metal Types', label from the bundle
++# id_prop_withOMS_binary.csv, no old group. CrystalNets / formula: grouping_cn/cn_65 (instruction 18) and
++# grouping_cn/groups_withOMS/cn_163. ONLY_PAPER=1 keeps the 4,906 (check run).
++_S = legacy("revision/stageB_input"); _B = _S / "mefnet_v3_stageB_20261125"
++if os.environ.get("ONLY_PAPER") != "1":
++    _d3 = pd.read_csv(_B / "dataset/ASR_data_without_error_unlabeled.csv").set_index("coreid")
++    _l3 = pd.read_csv(_B / "dataset/id_prop_withOMS_binary.csv").set_index("coreid").KH_Label
++    _n = sorted(set(_d3.index) - set(a.index)); assert len(_n) == 228 and list(_d3.columns) == list(d.columns)
++    a = pd.concat([a, pd.DataFrame({"group_id": pd.NA, "split": pd.NA, "key_coverage": pd.NA,
++                                     "metal_types": [",".join(sorted(_d3.at[c, "Metal Types"].split(","))) for c in _n],
++                                     "KH_Label_binary": _l3.loc[_n].values}, index=pd.Index(_n, name="coreid"))])
++    d = pd.concat([d, _d3.loc[_n, d.columns]])
++    _cn = sorted((_S / "grouping_cn/cn_65").glob("out_*.tsv")) + sorted((_S / "grouping_cn/groups_withOMS/cn_163").glob("out_*.tsv"))
++    _ff = [_S / "grouping_cn/formula_features_65.csv", _S / "grouping_cn/groups_withOMS/formula_features_163.csv"]
++else:
++    _cn, _ff = [], []
+ d = d.loc[a.index]
+ sn = pd.concat([pd.read_csv(f, sep="\t", dtype=str, keep_default_na=False)
+-                for f in sorted(CNOUT.glob("out_*.tsv")) + sorted((_W / "grouping/cn_oms").glob("out_*.tsv"))]).set_index("coreid").loc[a.index]
++                for f in sorted(CNOUT.glob("out_*.tsv")) + sorted((_W / "grouping/cn_oms").glob("out_*.tsv")) + _cn]).set_index("coreid").loc[a.index]
+ assert (sn.exception == "").all() and set(";".join(sn.status).split(";")) <= {"named", "unnamed"}
+ def topo(r):
+     t = [n if s == "named" else f"genome({g})" for s, n, g in zip(r.status.split(";"), r["name"].split(";"), r.genome.split(";"))]
+     return "+".join(sorted(set(t)))
+ sn["topo"] = sn.apply(topo, axis=1)
+ feat = pd.concat([pd.read_csv(os.environ.get("FORMULA_CSV", PKG / "data/grouping/formula_features.csv")),
+-                  pd.read_csv(_W / "grouping/formula_features_oms.csv")]).set_index("coreid")
++                  pd.read_csv(_W / "grouping/formula_features_oms.csv")] + [pd.read_csv(f) for f in _ff]).set_index("coreid")
+ assert feat.index.is_unique
+ assert feat.error.isna().all()
+ 

@@ -1,0 +1,98 @@
+{
+ "CMoNet (GCCA)": {
+  "auc": {
+   "group": 0.8837,
+   "ungrouped": 0.9081,
+   "change": 0.024399999999999977,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc": {
+   "group": 0.8095,
+   "ungrouped": 0.8421,
+   "change": 0.03259999999999996,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "f1w": {
+   "group": 0.8041,
+   "ungrouped": 0.8391,
+   "change": 0.03499999999999992,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc_structure_ungrouped": 0.8614
+ },
+ "PMTransformer": {
+  "auc": {
+   "group": 0.8405,
+   "ungrouped": 0.879,
+   "change": 0.03849999999999998,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc": {
+   "group": 0.7849,
+   "ungrouped": 0.8309,
+   "change": 0.04599999999999993,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "f1w": {
+   "group": 0.7792,
+   "ungrouped": 0.8287,
+   "change": 0.04949999999999999,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc_structure_ungrouped": 0.857
+ },
+ "CGCNN": {
+  "auc": {
+   "group": 0.8384,
+   "ungrouped": 0.8724,
+   "change": 0.03399999999999992,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc": {
+   "group": 0.7396,
+   "ungrouped": 0.7507,
+   "change": 0.011099999999999999,
+   "splits_higher": "4/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "f1w": {
+   "group": 0.7014,
+   "ungrouped": 0.7322,
+   "change": 0.03079999999999994,
+   "splits_higher": "4/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc_structure_ungrouped": 0.7713
+ },
+ "MOFormer": {
+  "auc": {
+   "group": 0.7528,
+   "ungrouped": 0.7892,
+   "change": 0.03639999999999999,
+   "splits_higher": "4/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc": {
+   "group": 0.7096,
+   "ungrouped": 0.7396,
+   "change": 0.030000000000000027,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "f1w": {
+   "group": 0.7083,
+   "ungrouped": 0.7412,
+   "change": 0.03289999999999993,
+   "splits_higher": "5/5",
+   "note": "group / ungrouped = mean over all finished splits of each; change and splits_higher on common splits"
+  },
+  "acc_structure_ungrouped": 0.7749
+ }
+}

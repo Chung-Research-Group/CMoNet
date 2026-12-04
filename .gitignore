@@ -1,7 +1,9 @@
+examples/graphs/
+examples/grids/
+examples/grid_stats.csv
+examples/grid_failed.csv
+examples/predictions.csv
+paper/_build_final/
+.downloads/
 __pycache__/
 *.pyc
-data/graphs/
-data/grids/
-data/split/
-data/split_random/
-results/

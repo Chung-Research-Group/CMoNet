@@ -1,0 +1,22 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 8.026008133704176e-05,
+    "weight_decay": 0.003080201798716373,
+    "batch_size": 64,
+    "dropout": 0.3,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 3,
+    "graph_hidden_dim": 128,
+    "grid_hidden_dim": 512,
+    "n_attn_heads": 4,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/gcca_main/params_final/tuneB_T8_nochg_gcca_f4.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold4.json"
+}

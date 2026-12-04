@@ -1,0 +1,47 @@
+Block,Parameter,Split 1,Split 2,Split 3,Split 4,Split 5
+w/o grid and Graph only,Learning rate,4.98e-4,4.32e-4,1.25e-4,1.22e-4,7.79e-4
+w/o grid and Graph only,Weight decay,6.07e-3,1.76e-2,1.13e-1,1.77e-3,3.25e-1
+w/o grid and Graph only,Batch size,128,32,64,32,32
+w/o grid and Graph only,Dropout,0.10,0.30,0.30,0.10,0.30
+w/o grid and Graph only,Atom feature length,64,128,256,64,64
+w/o grid and Graph only,Number of convolution layers,3,4,4,5,5
+w/o grid and Graph only,Graph hidden dimension,512,128,256,256,256
+w/o grid and Graph only,Embedding dimension,128,256,128,128,128
+w/o grid and Graph only,Fusion hidden dimension,128,128,128,256,256
+Graph only w/o charge,Learning rate,6.36e-5,2.99e-4,1.51e-4,1.11e-4,7.86e-4
+Graph only w/o charge,Weight decay,5.88e-1,2.41e-1,1.39e-3,4.51e-3,4.22e-3
+Graph only w/o charge,Batch size,32,32,256,32,32
+Graph only w/o charge,Dropout,0.10,0.10,0.10,0.15,0.10
+Graph only w/o charge,Atom feature length,128,64,64,128,128
+Graph only w/o charge,Number of convolution layers,5,5,4,4,4
+Graph only w/o charge,Graph hidden dimension,512,128,512,128,128
+Graph only w/o charge,Embedding dimension,256,256,256,256,128
+Graph only w/o charge,Fusion hidden dimension,128,128,128,128,128
+w/o graph and Grid only,Learning rate,1.83e-4,1.89e-4,7.66e-4,2.43e-4,6.45e-4
+w/o graph and Grid only,Weight decay,1.63e-1,5.04e-4,2.18e-2,4.02e-1,3.23e-3
+w/o graph and Grid only,Batch size,32,32,128,32,128
+w/o graph and Grid only,Dropout,0.10,0.30,0.30,0.20,0.10
+w/o graph and Grid only,Grid hidden dimension,256,512,512,256,512
+w/o graph and Grid only,Embedding dimension,256,128,256,256,128
+w/o graph and Grid only,Fusion hidden dimension,128,256,256,256,128
+w/o charge (GCCA),Learning rate,4.51e-4,2.91e-4,1.37e-4,2.52e-4,8.03e-5
+w/o charge (GCCA),Weight decay,6.34e-1,5.58e-2,7.37e-4,5.21e-2,3.08e-3
+w/o charge (GCCA),Batch size,128,256,128,256,64
+w/o charge (GCCA),Dropout,0.20,0.10,0.15,0.30,0.30
+w/o charge (GCCA),Atom feature length,64,128,256,64,128
+w/o charge (GCCA),Number of convolution layers,3,5,3,3,3
+w/o charge (GCCA),Graph hidden dimension,128,256,128,128,128
+w/o charge (GCCA),Grid hidden dimension,512,512,512,512,512
+w/o charge (GCCA),Embedding dimension,128,128,128,256,128
+w/o charge (GCCA),Fusion hidden dimension,256,128,256,128,128
+w/o charge (GCCA),Number of attention heads,4,8,4,4,4
+w/o charge (Mean),Learning rate,6.35e-5,6.39e-4,2.84e-4,6.70e-5,2.25e-4
+w/o charge (Mean),Weight decay,5.15e-2,6.51e-3,5.04e-3,4.28e-1,3.11e-1
+w/o charge (Mean),Batch size,32,32,64,256,256
+w/o charge (Mean),Dropout,0.10,0.15,0.10,0.15,0.10
+w/o charge (Mean),Atom feature length,256,256,64,128,128
+w/o charge (Mean),Number of convolution layers,3,4,5,5,4
+w/o charge (Mean),Graph hidden dimension,128,256,512,256,512
+w/o charge (Mean),Grid hidden dimension,512,512,128,256,256
+w/o charge (Mean),Embedding dimension,256,256,128,128,256
+w/o charge (Mean),Fusion hidden dimension,128,128,128,128,128

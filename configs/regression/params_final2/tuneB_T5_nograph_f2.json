@@ -1,0 +1,16 @@
+{
+  "best_params": {
+    "lr": 0.0007655593571375851,
+    "weight_decay": 0.021775945510405417,
+    "batch_size": 128,
+    "dropout": 0.3,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 256,
+    "grid_hidden_dim": 512,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.8986354775828459,
+  "source": "tuning/regression_studies/tuneB_T5_nograph_f2/study.db trial 31",
+  "decision": "filled study best",
+  "grad_accum": 1
+}

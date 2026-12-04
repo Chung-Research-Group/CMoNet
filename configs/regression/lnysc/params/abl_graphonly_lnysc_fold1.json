@@ -1,0 +1,20 @@
+{
+  "fixed_params": {
+    "n_strong": 418,
+    "n_weak": 1261
+  },
+  "best_params": {
+    "lr": 0.0004322197770513957,
+    "weight_decay": 0.017583640270008517,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 4,
+    "graph_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final2/tuneB_T4_nogrid_f1.json",
+  "split_file": "data/splits/split_lnysc/split_fold1.json"
+}

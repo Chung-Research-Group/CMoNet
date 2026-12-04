@@ -1,0 +1,12 @@
+{
+  "run": "pmt_f3_s42",
+  "best_ckpt": "configs/regression/bench_other_jobs/pmt_checkpoints/ungrouped/pmt_f3_s42/pmt_f3_s42_seed42_from_pmtransformer/version_0/checkpoints/best.ckpt",
+  "weights": "results/runs/regression/ungrouped_bench/pmt/pmt_f3_s42/best_weights.ckpt",
+  "weights_bytes": 344277211,
+  "deleted": [
+    "configs/regression/bench_other_jobs/pmt_checkpoints/ungrouped/pmt_f3_s42/pmt_f3_s42_seed42_from_pmtransformer/version_0/checkpoints/last.ckpt",
+    "configs/regression/bench_other_jobs/pmt_checkpoints/ungrouped/pmt_f3_s42/pmt_f3_s42_seed42_from_pmtransformer/version_0/checkpoints/epoch=15-step=944.ckpt",
+    "configs/regression/bench_other_jobs/pmt_checkpoints/ungrouped/pmt_f3_s42/pmt_f3_s42_seed42_from_pmtransformer/version_0/checkpoints/best.ckpt"
+  ],
+  "free_gb_after": 125.13
+}

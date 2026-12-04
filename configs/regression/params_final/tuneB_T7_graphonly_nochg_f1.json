@@ -1,0 +1,17 @@
+{
+  "best_params": {
+    "lr": 0.00029884250937344095,
+    "weight_decay": 0.2412630765481904,
+    "batch_size": 32,
+    "dropout": 0.1,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 5,
+    "graph_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9238141650422352,
+  "source": "tuning/regression_studies/tuneB_T7_graphonly_nochg_f1/best_params.json",
+  "decision": "stored best"
+}

@@ -1,0 +1,124 @@
+[skip] 3.2 PMTransformer: no finished run
+{
+ "3.1": {
+  "groups_both_classes": 33,
+  "structures_in_them": 228
+ },
+ "figure1": {
+  "zero_accessible_surface_area": 667
+ },
+ "3.2_trainable_parameters": {
+  "CMoNet (GCCA)": {
+   "per_split": [
+    [
+     623605,
+     2354037
+    ],
+    885493,
+    3062837,
+    [
+     623605,
+     2963765
+    ],
+    [
+     941813,
+     2502133
+    ]
+   ],
+   "min": 623605,
+   "max": 3062837
+  },
+  "CMoNet (Mean)": {
+   "per_split": [
+    [
+     451957,
+     1171829
+    ],
+    [
+     518133,
+     698485
+    ],
+    1079413,
+    [
+     481013,
+     522613
+    ],
+    [
+     786165,
+     812405
+    ]
+   ],
+   "min": 451957,
+   "max": 1171829
+  },
+  "CMoNet (Gate)": {
+   "per_split": [
+    580213,
+    [
+     764149,
+     2747061
+    ],
+    1163317,
+    [
+     915637,
+     1642165
+    ],
+    943733
+   ],
+   "min": 580213,
+   "max": 2747061
+  },
+  "CGCNN": {
+   "per_split": [
+    [
+     834945,
+     1559297
+    ],
+    834945,
+    [
+     158145,
+     1482753
+    ],
+    111425,
+    1296641
+   ],
+   "min": 111425,
+   "max": 1559297
+  },
+  "MOFormer": {
+   "per_split": [
+    11699201,
+    11699201,
+    11699201,
+    11699201,
+    11699201
+   ],
+   "min": 11699201,
+   "max": 11699201
+  }
+ },
+ "3.3_majority_baseline": {
+  "n_materials": 1659,
+  "hydrophobic_share_materials": 0.654,
+  "hydrophobic_share_structures": 0.7311
+ },
+ "3.4_duplicate_share": {
+  "n_with": 715,
+  "n_total": 2093,
+  "share": 0.3416,
+  "paper_extras": {
+   "n_with": 715,
+   "n_total": 2093,
+   "share": 0.3416149068322981,
+   "ungrouped_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "same_as_paper_extras": true,
+  "note": ""
+ }
+}

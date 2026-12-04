@@ -1,0 +1,49 @@
+{
+  "run_name": "abl_nochg_mean_f4_s22",
+  "seed": 22,
+  "auc_material": 0.7894,
+  "accuracy_material": 0.7718,
+  "f1_weighted_material": 0.7708,
+  "f1_macro_material": 0.7476,
+  "n_materials": 333,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8182,
+      "recall": 0.8333,
+      "f1": 0.8257,
+      "support": 216
+    },
+    "strong": {
+      "precision": 0.6814,
+      "recall": 0.6581,
+      "f1": 0.6696,
+      "support": 117
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.8636,
+      "recall": 0.8747,
+      "f1": 0.8691,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.6449,
+      "recall": 0.6224,
+      "f1": 0.6335,
+      "support": 143
+    }
+  },
+  "auc_structure": 0.8075,
+  "accuracy_structure": 0.8071,
+  "f1_weighted_structure": 0.806,
+  "n_structures": 534,
+  "n_params": 1538950,
+  "n_params_by_branch": {
+    "graph_encoder": 1010944,
+    "grid_encoder": 97664,
+    "volume_proj": 2048,
+    "fusion_mlp": 361472,
+    "heads": 66822
+  }
+}

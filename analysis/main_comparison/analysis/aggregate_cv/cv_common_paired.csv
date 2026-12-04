@@ -1,0 +1,85 @@
+reference,model,metric,mean_diff,sd_diff,n_folds,folds_reference_higher,fold0,fold1,fold2,fold3,fold4
+MEFNet (GCCA),MEFNet (Mean),accuracy,0.0128,0.0284,5,2,-0.0082,0.0609,-0.0012,0.0159,-0.0035
+MEFNet (GCCA),MEFNet (Mean),f1_weighted,0.0116,0.0385,5,2,-0.0207,0.0778,-0.0037,0.0093,-0.0048
+MEFNet (GCCA),MEFNet (Mean),roc_auc,0.0152,0.0198,5,5,0.0068,0.0504,0.0091,0.0072,0.0027
+MEFNet (GCCA),MEFNet (Mean),hydrophilic_recall,-0.0425,0.1447,5,1,-0.1881,0.1971,-0.0681,-0.1089,-0.0447
+MEFNet (GCCA),MEFNet (Mean),hydrophilic_f1,0.0084,0.0917,5,1,-0.0739,0.1662,-0.0204,-0.0149,-0.0150
+MEFNet (GCCA),MEFNet (Mean),mcc,0.0184,0.0799,5,2,-0.0375,0.1578,-0.0224,0.0122,-0.0179
+MEFNet (GCCA),MEFNet (Gate),accuracy,0.0152,0.0191,5,4,-0.0082,0.0391,0.0165,0.0273,0.0012
+MEFNet (GCCA),MEFNet (Gate),f1_weighted,0.0178,0.0207,5,4,-0.0105,0.0414,0.0296,0.0241,0.0042
+MEFNet (GCCA),MEFNet (Gate),roc_auc,0.0130,0.0125,5,5,0.0123,0.0337,0.0003,0.0076,0.0111
+MEFNet (GCCA),MEFNet (Gate),hydrophilic_recall,0.0398,0.0730,5,3,-0.0330,0.0394,0.1541,-0.0132,0.0515
+MEFNet (GCCA),MEFNet (Gate),hydrophilic_f1,0.0343,0.0421,5,4,-0.0215,0.0668,0.0847,0.0233,0.0180
+MEFNet (GCCA),MEFNet (Gate),mcc,0.0369,0.0407,5,4,-0.0192,0.0834,0.0545,0.0550,0.0109
+MEFNet (GCCA),abl_novol_gcca,accuracy,-0.0084,0.0111,5,1,-0.0130,0.0092,-0.0047,-0.0148,-0.0186
+MEFNet (GCCA),abl_novol_gcca,f1_weighted,-0.0097,0.0128,5,1,-0.0207,0.0098,-0.0035,-0.0176,-0.0167
+MEFNet (GCCA),abl_novol_gcca,roc_auc,0.0012,0.0093,5,2,0.0167,0.0004,-0.0017,-0.0083,-0.0012
+MEFNet (GCCA),abl_novol_gcca,hydrophilic_recall,-0.0247,0.0500,5,3,-0.0957,0.0108,0.0108,-0.0594,0.0103
+MEFNet (GCCA),abl_novol_gcca,hydrophilic_f1,-0.0179,0.0268,5,1,-0.0518,0.0159,-0.0014,-0.0352,-0.0170
+MEFNet (GCCA),abl_novol_gcca,mcc,-0.0187,0.0235,5,1,-0.0300,0.0185,-0.0097,-0.0368,-0.0358
+MEFNet (GCCA),abl_nochg_gcca,accuracy,-0.0101,0.0131,5,1,-0.0177,0.0000,-0.0059,0.0023,-0.0290
+MEFNet (GCCA),abl_nochg_gcca,f1_weighted,-0.0101,0.0126,5,1,-0.0216,0.0001,-0.0028,-0.0005,-0.0259
+MEFNet (GCCA),abl_nochg_gcca,roc_auc,-0.0008,0.0112,5,3,0.0097,0.0061,-0.0057,0.0041,-0.0181
+MEFNet (GCCA),abl_nochg_gcca,hydrophilic_recall,-0.0079,0.0337,5,3,-0.0462,0.0072,0.0323,-0.0396,0.0069
+MEFNet (GCCA),abl_nochg_gcca,hydrophilic_f1,-0.0143,0.0198,5,2,-0.0408,0.0011,0.0064,-0.0105,-0.0277
+MEFNet (GCCA),abl_nochg_gcca,mcc,-0.0211,0.0284,5,2,-0.0405,0.0029,-0.0071,0.0006,-0.0612
+MEFNet (GCCA),abl_novol_mean,accuracy,0.0139,0.0239,5,4,-0.0130,0.0437,0.0024,0.0341,0.0023
+MEFNet (GCCA),abl_novol_mean,f1_weighted,0.0131,0.0291,5,3,-0.0240,0.0450,0.0055,0.0403,-0.0011
+MEFNet (GCCA),abl_novol_mean,roc_auc,0.0168,0.0185,5,4,0.0083,0.0459,0.0100,0.0222,-0.0025
+MEFNet (GCCA),abl_novol_mean,hydrophilic_recall,-0.0041,0.1155,5,3,-0.1485,0.0753,0.0502,0.1089,-0.1065
+MEFNet (GCCA),abl_novol_mean,hydrophilic_f1,0.0158,0.0638,5,3,-0.0682,0.0756,0.0197,0.0780,-0.0264
+MEFNet (GCCA),abl_novol_mean,mcc,0.0283,0.0649,5,3,-0.0336,0.1074,0.0126,0.0845,-0.0295
+MEFNet (GCCA),abl_nochg_mean,accuracy,0.0167,0.0222,5,5,0.0012,0.0126,0.0082,0.0557,0.0058
+MEFNet (GCCA),abl_nochg_mean,f1_weighted,0.0156,0.0257,5,4,-0.0062,0.0076,0.0085,0.0602,0.0078
+MEFNet (GCCA),abl_nochg_mean,roc_auc,0.0256,0.0081,5,5,0.0215,0.0168,0.0304,0.0372,0.0218
+MEFNet (GCCA),abl_nochg_mean,hydrophilic_recall,0.0040,0.0820,5,3,-0.0792,-0.0681,0.0143,0.1221,0.0309
+MEFNet (GCCA),abl_nochg_mean,hydrophilic_f1,0.0197,0.0506,5,3,-0.0303,-0.0064,0.0134,0.1035,0.0182
+MEFNet (GCCA),abl_nochg_mean,mcc,0.0379,0.0553,5,5,0.0018,0.0173,0.0179,0.1361,0.0163
+MEFNet (GCCA),abl_nogrid,accuracy,0.0276,0.0316,5,4,0.0259,0.0069,-0.0106,0.0694,0.0465
+MEFNet (GCCA),abl_nogrid,f1_weighted,0.0315,0.0366,5,4,0.0228,0.0040,-0.0086,0.0724,0.0669
+MEFNet (GCCA),abl_nogrid,roc_auc,0.0330,0.0147,5,5,0.0520,0.0318,0.0123,0.0284,0.0407
+MEFNet (GCCA),abl_nogrid,hydrophilic_recall,0.0404,0.1154,5,3,-0.0165,-0.0394,0.0108,0.0033,0.2440
+MEFNet (GCCA),abl_nogrid,hydrophilic_f1,0.0497,0.0702,5,3,0.0213,-0.0040,-0.0067,0.0786,0.1594
+MEFNet (GCCA),abl_nogrid,mcc,0.0559,0.0634,5,4,0.0566,0.0104,-0.0219,0.1023,0.1321
+MEFNet (GCCA),abl_graphonly,accuracy,0.0339,0.0256,5,5,0.0330,0.0207,0.0130,0.0250,0.0778
+MEFNet (GCCA),abl_graphonly,f1_weighted,0.0357,0.0322,5,5,0.0347,0.0156,0.0118,0.0254,0.0911
+MEFNet (GCCA),abl_graphonly,roc_auc,0.0269,0.0151,5,5,0.0470,0.0363,0.0090,0.0170,0.0255
+MEFNet (GCCA),abl_graphonly,hydrophilic_recall,0.0018,0.0557,5,3,0.0033,-0.0645,-0.0323,0.0198,0.0825
+MEFNet (GCCA),abl_graphonly,hydrophilic_f1,0.0438,0.0508,5,5,0.0473,0.0049,0.0028,0.0363,0.1278
+MEFNet (GCCA),abl_graphonly,mcc,0.0569,0.0445,5,5,0.0698,0.0328,0.0047,0.0539,0.1235
+MEFNet (GCCA),abl_nograph,accuracy,0.0463,0.0282,5,5,0.0400,0.0609,0.0506,0.0774,0.0023
+MEFNet (GCCA),abl_nograph,f1_weighted,0.0456,0.0314,5,5,0.0267,0.0639,0.0528,0.0822,0.0025
+MEFNet (GCCA),abl_nograph,roc_auc,0.0741,0.0241,5,5,0.0548,0.0893,0.0809,0.1014,0.0438
+MEFNet (GCCA),abl_nograph,hydrophilic_recall,0.0422,0.1054,5,4,-0.1254,0.1039,0.0968,0.1320,0.0034
+MEFNet (GCCA),abl_nograph,hydrophilic_f1,0.0647,0.0635,5,4,-0.0091,0.1089,0.0875,0.1319,0.0041
+MEFNet (GCCA),abl_nograph,mcc,0.1045,0.0678,5,5,0.0714,0.1493,0.1201,0.1765,0.0051
+MEFNet (GCCA),abl_gridonly,accuracy,0.0543,0.0303,5,5,0.0365,0.0690,0.0565,0.0944,0.0151
+MEFNet (GCCA),abl_gridonly,f1_weighted,0.0521,0.0338,5,5,0.0272,0.0681,0.0555,0.0975,0.0120
+MEFNet (GCCA),abl_gridonly,roc_auc,0.0705,0.0196,5,5,0.0548,0.0868,0.0728,0.0917,0.0465
+MEFNet (GCCA),abl_gridonly,hydrophilic_recall,0.0299,0.0903,5,3,-0.0660,0.0717,0.0502,0.1485,-0.0550
+MEFNet (GCCA),abl_gridonly,hydrophilic_f1,0.0683,0.0645,5,5,0.0085,0.1032,0.0764,0.1529,0.0002
+MEFNet (GCCA),abl_gridonly,mcc,0.1173,0.0793,5,5,0.0749,0.1601,0.1172,0.2209,0.0133
+MEFNet (GCCA),abl_graphonly_nochg,accuracy,0.0258,0.0079,5,5,0.0165,0.0241,0.0365,0.0307,0.0209
+MEFNet (GCCA),abl_graphonly_nochg,f1_weighted,0.0313,0.0162,5,5,0.0188,0.0241,0.0597,0.0257,0.0282
+MEFNet (GCCA),abl_graphonly_nochg,roc_auc,0.0336,0.0133,5,5,0.0235,0.0336,0.0565,0.0286,0.0260
+MEFNet (GCCA),abl_graphonly_nochg,hydrophilic_recall,0.0731,0.1158,5,4,0.0363,0.0179,0.2473,-0.0561,0.1203
+MEFNet (GCCA),abl_graphonly_nochg,hydrophilic_f1,0.0619,0.0566,5,5,0.0332,0.0367,0.1574,0.0151,0.0671
+MEFNet (GCCA),abl_graphonly_nochg,mcc,0.0643,0.0291,5,5,0.0397,0.0546,0.1140,0.0497,0.0633
+MEFNet (GCCA),CGCNN,accuracy,0.0661,0.0328,5,5,0.0895,0.0552,0.0436,0.0319,0.1103
+MEFNet (GCCA),CGCNN,f1_weighted,0.0992,0.0602,5,5,0.1345,0.0767,0.0719,0.0294,0.1835
+MEFNet (GCCA),CGCNN,roc_auc,0.0491,0.0258,5,5,0.0744,0.0481,0.0178,0.0301,0.0752
+MEFNet (GCCA),CGCNN,hydrophilic_recall,0.2621,0.1868,5,4,0.2706,0.2473,0.2939,-0.0132,0.5120
+MEFNet (GCCA),CGCNN,hydrophilic_f1,0.2276,0.1546,5,5,0.2883,0.1793,0.1898,0.0309,0.4498
+MEFNet (GCCA),CGCNN,mcc,0.1849,0.1097,5,5,0.2319,0.1495,0.1346,0.0605,0.3482
+MEFNet (GCCA),MOFormer,accuracy,0.1024,0.0245,5,5,0.1190,0.1149,0.0766,0.1263,0.0755
+MEFNet (GCCA),MOFormer,f1_weighted,0.0987,0.0188,5,5,0.1080,0.1072,0.0783,0.1204,0.0794
+MEFNet (GCCA),MOFormer,roc_auc,0.1351,0.0402,5,5,0.1976,0.1232,0.1001,0.1502,0.1043
+MEFNet (GCCA),MOFormer,hydrophilic_recall,0.0837,0.0502,5,5,0.0231,0.0466,0.1254,0.0825,0.1409
+MEFNet (GCCA),MOFormer,hydrophilic_f1,0.1313,0.0121,5,5,0.1171,0.1335,0.1255,0.1498,0.1305
+MEFNet (GCCA),MOFormer,mcc,0.2219,0.0403,5,5,0.2557,0.2341,0.1796,0.2614,0.1787
+MEFNet (GCCA),PMTransformer,accuracy,0.0268,0.0135,5,5,0.0212,0.0414,0.0071,0.0364,0.0279
+MEFNet (GCCA),PMTransformer,f1_weighted,0.0273,0.0140,5,5,0.0149,0.0398,0.0102,0.0400,0.0319
+MEFNet (GCCA),PMTransformer,roc_auc,0.0472,0.0122,5,5,0.0545,0.0638,0.0324,0.0444,0.0411
+MEFNet (GCCA),PMTransformer,hydrophilic_recall,0.0470,0.0513,5,4,-0.0330,0.0323,0.0538,0.0924,0.0893
+MEFNet (GCCA),PMTransformer,hydrophilic_f1,0.0442,0.0277,5,5,0.0047,0.0571,0.0264,0.0710,0.0617
+MEFNet (GCCA),PMTransformer,mcc,0.0668,0.0294,5,5,0.0525,0.0954,0.0236,0.0901,0.0722

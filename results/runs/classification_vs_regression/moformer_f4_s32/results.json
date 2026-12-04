@@ -1,0 +1,40 @@
+{
+  "run_name": "moformer_f4_s32",
+  "model": "MOFormer",
+  "seed": 32,
+  "auc_material": 0.7347,
+  "accuracy_material": 0.5157,
+  "f1_weighted_material": 0.4919,
+  "f1_macro_material": 0.5096,
+  "n_materials": 287,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8923,
+      "recall": 0.3053,
+      "f1": 0.4549,
+      "support": 190
+    },
+    "strong": {
+      "precision": 0.4054,
+      "recall": 0.9278,
+      "f1": 0.5643,
+      "support": 97
+    }
+  },
+  "auc_structure": 0.7807,
+  "accuracy_structure": 0.5195,
+  "f1_weighted_structure": 0.5313,
+  "n_structures": 462,
+  "n_params": 11790338,
+  "best_val_auc_material": 0.7407,
+  "pretrained": "MOFormer/ckpt/pretraining/model_transformer_14.pth",
+  "hyperparameters": {
+    "lr": 0.01,
+    "weight_decay": 1e-06,
+    "batch_size": 64,
+    "dropout": 0.1,
+    "backbone_lr_mult": 0.005,
+    "max_epochs": 200,
+    "patience": 10
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 0.0007155195950616218,
+    "weight_decay": 0.024056394247620953,
+    "batch_size": 32,
+    "dropout": 0.2,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 256,
+    "grid_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "source": "tuning/classification_vs_regression/studies/tune_T5_nograph_f4/best_params.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold4.json",
+  "best_val_auc": 0.8039082412914188,
+  "best_grad_accum": 1
+}
