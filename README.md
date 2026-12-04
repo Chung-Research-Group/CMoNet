@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/CMoNet_banner.png" alt="CMoNet: Charge-aware Multi-modal neural Network" width="100%">
+</p>
+
 # CMoNet
 
 Charge-aware Multi-modal neural Network (CMoNet) for the water affinity of metal–organic frameworks (MOFs).
@@ -27,6 +31,19 @@ It provides
 Large files (graph and grid inputs, the weights of the other runs, tuning studies, training logs) are attached to
 the GitHub release and are downloaded with `download_data.sh`.
 
+## Architecture
+
+<p align="center">
+  <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="90%">
+</p>
+
+Each MOF enters as three inputs: a crystal graph whose atoms carry their partial charges, a four-channel grid of the
+electrostatic potential and field at the accessible points of the pore, and the unit cell volume. The graph encoder
+gives the graph embedding; the grid encoder turns each 5 × 5 × 5 patch with an accessible point into a token, and the
+tokens are pooled into the grid embedding by mean pooling, a graph-conditioned gate, or graph-conditioned
+cross-attention (GCCA, the main model). The graph, grid, and volume embeddings are concatenated, passed through a fusion
+MLP, and mapped by a regression head to log10 K_H. The figure is Scheme 1 of the paper.
+
 ## Repository layout
 
 | Folder | Content |
@@ -40,7 +57,8 @@ the GitHub release and are downloaded with `download_data.sh`.
 | `data/` | Structure table, labels and targets, grouped, ungrouped, deposition-year, and OMS splits, groups, grid standardization statistics |
 | `results/runs/` | Every run: `config.json`, `results.json`, `test_predictions.csv`, `history.json`; `best.pt` of the final CMoNet (GCCA) runs (5 splits × 3 seeds) |
 | `environment/` | Conda environments and package versions |
-| `examples/` | Example structures and commands |
+| `examples/` | Example structures and a step-by-step guide: inputs, prediction, retraining, own data |
+| `assets/` | Banner and architecture figure of this README |
 
 The CIF files are not included (they are available from the CoRE MOF 2024 database). The graph, grid, and benchmark
 input files contain no atomic coordinates.
