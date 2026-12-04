@@ -1,0 +1,46 @@
+study,params,n_dependent_runs,n_retrained,n_retrained_finished,fill_summary
+tuneB_C_cgcnn_f0,changed,3,3,3,yes
+tuneB_C_cgcnn_f1,unchanged,3,0,0,yes
+tuneB_C_cgcnn_f2,changed,3,3,3,yes
+tuneB_C_cgcnn_f3,unchanged,3,0,0,yes
+tuneB_C_cgcnn_f4,changed,3,3,3,yes
+tuneB_T1_none_f0,changed,15,15,15,yes
+tuneB_T1_none_f1,changed,12,12,12,yes
+tuneB_T1_none_f2,unchanged,12,0,0,yes
+tuneB_T1_none_f3,changed,12,12,12,yes
+tuneB_T1_none_f4,changed,12,12,12,yes
+tuneB_T2_gcca_f0,changed,3,3,3,yes
+tuneB_T2_gcca_f1,unchanged,3,0,0,yes
+tuneB_T2_gcca_f2,changed,3,3,3,yes
+tuneB_T2_gcca_f3,changed,3,3,3,yes
+tuneB_T2_gcca_f4,changed,3,3,3,yes
+tuneB_T3_gate_f0,unchanged,3,0,0,yes
+tuneB_T3_gate_f1,changed,3,3,3,yes
+tuneB_T3_gate_f2,unchanged,3,0,0,yes
+tuneB_T3_gate_f3,changed,3,3,3,yes
+tuneB_T3_gate_f4,changed,3,3,3,yes
+tuneB_T4_nogrid_f0,unchanged,24,0,0,yes
+tuneB_T4_nogrid_f1,unchanged,21,0,0,yes
+tuneB_T4_nogrid_f2,unchanged,21,0,0,yes
+tuneB_T4_nogrid_f3,changed,21,21,21,yes
+tuneB_T4_nogrid_f4,unchanged,21,0,0,yes
+tuneB_T5_nograph_f0,unchanged,6,0,0,yes
+tuneB_T5_nograph_f1,unchanged,6,0,0,yes
+tuneB_T5_nograph_f2,unchanged,6,0,0,yes
+tuneB_T5_nograph_f3,unchanged,6,0,0,yes
+tuneB_T5_nograph_f4,unchanged,6,0,0,yes
+tuneB_T6_nochg_mean_f0,changed,3,3,3,yes
+tuneB_T6_nochg_mean_f1,changed,3,3,3,yes
+tuneB_T6_nochg_mean_f2,changed,3,3,3,yes
+tuneB_T6_nochg_mean_f3,changed,3,3,3,yes
+tuneB_T6_nochg_mean_f4,changed,3,3,3,yes
+tuneB_T7_graphonly_nochg_f0,unchanged,6,0,0,yes
+tuneB_T7_graphonly_nochg_f1,unchanged,3,0,0,yes
+tuneB_T7_graphonly_nochg_f2,unchanged,3,0,0,yes
+tuneB_T7_graphonly_nochg_f3,unchanged,3,0,0,yes
+tuneB_T7_graphonly_nochg_f4,changed,3,3,3,yes
+tuneB_T8_nochg_gcca_f0,"new study (instruction 28, gcca_main/params_final)",0,0,0,yes
+tuneB_T8_nochg_gcca_f1,"new study (instruction 28, gcca_main/params_final)",0,0,0,yes
+tuneB_T8_nochg_gcca_f2,"new study (instruction 28, gcca_main/params_final)",0,0,0,yes
+tuneB_T8_nochg_gcca_f3,"new study (instruction 28, gcca_main/params_final)",0,0,0,yes
+tuneB_T8_nochg_gcca_f4,"new study (instruction 28, gcca_main/params_final)",0,0,0,yes

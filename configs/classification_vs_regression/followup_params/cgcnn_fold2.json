@@ -1,0 +1,15 @@
+{
+  "best_params": {
+    "lr": 0.0007254125123302505,
+    "weight_decay": 0.021974021850779527,
+    "batch_size": 256,
+    "atom_fea_len": 64,
+    "n_conv": 5,
+    "h_fea_len": 128,
+    "n_h": 1
+  },
+  "source": "tuning/classification_vs_regression_followup/studies/tune_C_cgcnn_f2",
+  "decision": "base study best (no boundary flag)",
+  "best_val_auc": 0.9277128005198181,
+  "best_grad_accum": 1
+}

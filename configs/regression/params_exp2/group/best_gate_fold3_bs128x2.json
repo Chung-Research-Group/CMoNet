@@ -1,0 +1,23 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 6.580799588522295e-05,
+    "weight_decay": 0.004546309751179902,
+    "batch_size": 128,
+    "dropout": 0.1,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 5,
+    "graph_hidden_dim": 128,
+    "grid_hidden_dim": 256,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final2/tuneB_T3_gate_f3.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold3.json",
+  "grad_accum": 2,
+  "note_oom": "batch_size 256 -> 128 x 2 gradient accumulation after CUDA OOM (instruction 25); other values unchanged"
+}

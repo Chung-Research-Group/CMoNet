@@ -1,0 +1,13 @@
+model,run_prefix,graph,grid,volume,charge,fusion_flag,fusion_module_used,fusion_used
+CMoNet (GCCA),best_gcca,True,True,True,True,gcca,True,GCCA
+CMoNet (Mean),best_none,True,True,True,True,none,True,Mean
+CMoNet (Gate),best_gate,True,True,True,True,gate,True,Gate
+w/o volume (GCCA),abl_novol_gcca,True,True,False,True,gcca,True,GCCA
+w/o volume (Mean),abl_novol_mean,True,True,False,True,none,True,Mean
+w/o charge (GCCA),abl_nochg_gcca,True,True,True,False,gcca,True,GCCA
+w/o charge (Mean),abl_nochg_mean,True,True,True,False,none,True,Mean
+w/o grid,abl_nogrid,True,False,True,True,gate,False,없음 (graph와 grid 중 하나만 있음)
+Graph only,abl_graphonly,True,False,False,True,gate,False,없음 (graph와 grid 중 하나만 있음)
+Graph only w/o charge,abl_graphonly_nochg,True,False,False,False,gate,False,없음 (graph와 grid 중 하나만 있음)
+w/o graph,abl_nograph,False,True,True,True,none,False,없음 (graph와 grid 중 하나만 있음)
+Grid only,abl_gridonly,False,True,False,True,none,False,없음 (graph와 grid 중 하나만 있음)

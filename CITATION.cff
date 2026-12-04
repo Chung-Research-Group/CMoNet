@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "CMoNet: Charge-aware Multi-modal neural Network for MOF water affinity"
+authors:
+  - family-names: Yoon
+    given-names: Sunghyun
+  - family-names: Noh
+    given-names: Juhwan
+  - family-names: Chung
+    given-names: Yongchul G.
+repository-code: "https://github.com/Chung-Research-Group/CMoNet"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Framework Charges Inform Deep Learning of Metal–Organic Framework Hydrophobicity through the Pore Electrostatic Potential"
+  authors:
+    - family-names: Yoon
+      given-names: Sunghyun
+    - family-names: Noh
+      given-names: Juhwan
+    - family-names: Chung
+      given-names: Yongchul G.
+  journal: "Journal of Chemical Information and Modeling"
+  status: submitted

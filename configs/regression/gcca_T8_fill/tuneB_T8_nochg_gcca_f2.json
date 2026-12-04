@@ -1,0 +1,20 @@
+{
+  "best_params": {
+    "lr": 0.00013655026308385989,
+    "weight_decay": 0.000737330343590594,
+    "batch_size": 128,
+    "dropout": 0.15,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 256,
+    "atom_fea_len": 256,
+    "n_conv": 3,
+    "graph_hidden_dim": 128,
+    "grid_hidden_dim": 512,
+    "n_attn_heads": 4,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9580896686159844,
+  "source": "tuning/regression_studies/tuneB_T8_nochg_gcca_f2/study.db trial 70",
+  "decision": "study best",
+  "grad_accum": 1
+}

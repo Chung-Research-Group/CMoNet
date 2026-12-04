@@ -1,0 +1,24 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 4.1256372401219304e-05,
+    "weight_decay": 0.0003846511193975003,
+    "batch_size": 256,
+    "dropout": 0.1,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 4,
+    "graph_hidden_dim": 512,
+    "grid_hidden_dim": 128,
+    "n_attn_heads": 2,
+    "charge_embed_dim": 16
+  },
+  "source": "tuning/classification_vs_regression/studies/tune_T2_gcca_f0/best_params.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold0.json",
+  "best_val_auc": 0.9007807417046193,
+  "best_grad_accum": 1
+}

@@ -1,0 +1,11 @@
+set,split,n_structures,n_models_in_common,n_materials
+MOFormer set,0,455,16,283
+MOFormer set,1,444,16,290
+MOFormer set,2,441,16,283
+MOFormer set,3,468,16,294
+MOFormer set,4,462,16,287
+common set,0,455,16,283
+common set,1,444,16,290
+common set,2,441,16,283
+common set,3,467,16,293
+common set,4,462,16,287

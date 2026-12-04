@@ -1,0 +1,50 @@
+{
+  "run_name": "best_gcca_f4_s32",
+  "seed": 32,
+  "auc_material": 0.8537,
+  "accuracy_material": 0.7628,
+  "f1_weighted_material": 0.7679,
+  "f1_macro_material": 0.7548,
+  "n_materials": 333,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.887,
+      "recall": 0.7269,
+      "f1": 0.799,
+      "support": 216
+    },
+    "strong": {
+      "precision": 0.6218,
+      "recall": 0.8291,
+      "f1": 0.7106,
+      "support": 117
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.9177,
+      "recall": 0.7698,
+      "f1": 0.8373,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.5631,
+      "recall": 0.8112,
+      "f1": 0.6648,
+      "support": 143
+    }
+  },
+  "auc_structure": 0.8717,
+  "accuracy_structure": 0.7809,
+  "f1_weighted_structure": 0.7911,
+  "n_structures": 534,
+  "n_params": 1894582,
+  "n_params_by_branch": {
+    "graph_encoder": 1564848,
+    "grid_encoder": 97664,
+    "fusion_gate": 82560,
+    "volume_proj": 512,
+    "fusion_mlp": 131712,
+    "heads": 17286
+  }
+}

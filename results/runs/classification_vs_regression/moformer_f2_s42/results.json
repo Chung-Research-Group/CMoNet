@@ -1,0 +1,40 @@
+{
+  "run_name": "moformer_f2_s42",
+  "model": "MOFormer",
+  "seed": 42,
+  "auc_material": 0.7712,
+  "accuracy_material": 0.6007,
+  "f1_weighted_material": 0.6043,
+  "f1_macro_material": 0.6004,
+  "n_materials": 283,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8812,
+      "recall": 0.4684,
+      "f1": 0.6117,
+      "support": 190
+    },
+    "strong": {
+      "precision": 0.4451,
+      "recall": 0.871,
+      "f1": 0.5891,
+      "support": 93
+    }
+  },
+  "auc_structure": 0.7587,
+  "accuracy_structure": 0.585,
+  "f1_weighted_structure": 0.6078,
+  "n_structures": 441,
+  "n_params": 11790338,
+  "best_val_auc_material": 0.7653,
+  "pretrained": "MOFormer/ckpt/pretraining/model_transformer_14.pth",
+  "hyperparameters": {
+    "lr": 0.01,
+    "weight_decay": 1e-06,
+    "batch_size": 64,
+    "dropout": 0.1,
+    "backbone_lr_mult": 0.005,
+    "max_epochs": 200,
+    "patience": 10
+  }
+}

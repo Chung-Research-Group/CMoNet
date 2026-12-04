@@ -1,0 +1,18 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 0.00024342205454861026,
+    "weight_decay": 0.4021237859444303,
+    "batch_size": 32,
+    "dropout": 0.2,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 256,
+    "grid_hidden_dim": 256,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final/tuneB_T5_nograph_f3.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold3.json"
+}

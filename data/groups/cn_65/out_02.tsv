@@ -1,0 +1,9 @@
+coreid	clustering	seconds	n_subnets	status	name	genome	result_string	exception
+2013[Ni][xmz]3[ASR]5	SingleNodes	0.052	1	named	xmz	3 1 2 0 0 0 1 2 0 1 0 1 3 -1 0 0 1 3 0 0 0 1 4 0 0 0 1 5 0 0 0 1 5 0 0 1 1 6 0 0 0 1 7 0 0 0 2 8 0 0 0 3 8 0 1 1 4 8 0 0 0 4 8 0 1 0 5 8 -1 0 0 6 8 -1 0 0 6 8 -1 0 1 7 8 -1 1 1 7 8 0 1 1	SingleNodes: xmz	
+2014[Co][pcu]3[ASR]3	SingleNodes	0.009	1	named	pcu	3 1 1 0 0 1 1 1 0 1 0 1 1 1 0 0	SingleNodes: pcu	
+2014[Mn][gfy]3[ASR]1	SingleNodes	0.018	1	named	gfy	3 1 2 0 0 0 1 2 0 1 0 1 3 0 0 0 1 4 0 0 0 1 4 0 1 0 1 5 0 0 0 1 6 0 0 0 1 6 0 1 0 1 7 0 0 0 2 8 0 0 0 3 8 0 0 0 3 8 0 1 0 4 8 0 0 1 5 8 0 0 1 5 8 0 1 1 6 8 -1 0 0 7 8 -1 0 0 7 8 -1 1 0	SingleNodes: gfy	
+2014[Mn][gfy]3[ASR]2	SingleNodes	0.018	1	named	gfy	3 1 2 0 0 0 1 2 0 1 0 1 3 0 0 0 1 4 0 0 0 1 4 0 1 0 1 5 0 0 0 1 6 0 0 0 1 6 0 1 0 1 7 0 0 0 2 8 0 0 0 3 8 0 0 0 3 8 0 1 0 4 8 0 0 1 5 8 0 0 1 5 8 0 1 1 6 8 -1 0 0 7 8 -1 0 0 7 8 -1 1 0	SingleNodes: gfy	
+2014[Mn][pcu]3[ASR]2	SingleNodes	0.009	1	named	pcu	3 1 1 0 0 1 1 1 0 1 0 1 1 1 0 0	SingleNodes: pcu	
+2014[Zn][fsc]3[ASR]1	SingleNodes	0.048	1	named	fsc	3 1 1 0 0 1 1 2 -1 0 0 1 2 -1 1 0 1 2 0 0 0 1 2 0 1 0	SingleNodes: fsc	
+2014[Zn][fsc]3[ASR]2	SingleNodes	0.027	1	named	fsc	3 1 1 0 0 1 1 2 -1 0 0 1 2 -1 1 0 1 2 0 0 0 1 2 0 1 0	SingleNodes: fsc	
+2015[Cd][bnn]3[ASR]1	SingleNodes	0.019	1	named	bnn	3 1 1 1 0 0 1 2 0 0 0 1 2 0 0 1 1 2 0 1 0 2 2 1 0 0	SingleNodes: bnn	

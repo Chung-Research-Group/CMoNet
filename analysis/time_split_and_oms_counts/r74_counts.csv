@@ -1,0 +1,4 @@
+step,n,file,note
+labeled CR MOFs with OMS (classification set; = v3 id_prop_withOMS_binary.csv ids),5132,data/inputs/features_withOMS_add/labels_withOMS_5132.csv,"v3 id_prop_withOMS_binary rows 5132, same ids True"
+"of these, with a finite K_H (regression set, R33 with-OMS training table)",5126,data/inputs/features_withOMS_add/labels_withOMS_reg_5126.csv ; data/inputs/features_withOMS_add/target_withOMS.csv,label <=> log10 K_H > -3 for all
+difference (no finite K_H; classification only),6,data/inputs/features_withOMS_add/target_missing_KH.csv,"graph missing 0, grid missing 0 of 5,132; duplicate ids 0"

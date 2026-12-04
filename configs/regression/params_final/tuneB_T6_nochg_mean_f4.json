@@ -1,0 +1,18 @@
+{
+  "best_params": {
+    "lr": 0.00020138812191094604,
+    "weight_decay": 0.0010232725452283566,
+    "batch_size": 256,
+    "dropout": 0.1,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 4,
+    "graph_hidden_dim": 512,
+    "grid_hidden_dim": 256,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.8764655904842821,
+  "source": "tuning/regression_studies/tuneB_T6_nochg_mean_f4/best_params.json",
+  "decision": "stored best"
+}

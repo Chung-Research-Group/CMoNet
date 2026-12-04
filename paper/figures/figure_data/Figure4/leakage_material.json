@@ -1,0 +1,70 @@
+{
+ "CMoNet (GCCA)": {
+  "without_duplicate": {
+   "ungrouped": 0.8825247961543142,
+   "group_based": 0.883456553486674,
+   "n_material_fold_pairs": 1378
+  },
+  "with_duplicate": {
+   "ungrouped": 0.9446555135815794,
+   "group_based": 0.8916423817233315,
+   "n_material_fold_pairs": 715
+  },
+  "n_ungrouped_runs": 15,
+  "n_group_runs_matched": 15
+ },
+ "share_test_MOFs_with_duplicate": {
+  "n_with": 715,
+  "n_total": 2093,
+  "share": 0.3416149068322981,
+  "ungrouped_folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "CGCNN": {
+  "without_duplicate": {
+   "ungrouped": 0.8015235183156869,
+   "group_based": 0.8078381708652792,
+   "n_material_fold_pairs": 1378
+  },
+  "with_duplicate": {
+   "ungrouped": 0.8413419679798525,
+   "group_based": 0.7891671163878397,
+   "n_material_fold_pairs": 715
+  },
+  "n_ungrouped_runs": 15,
+  "n_group_runs_matched": 15
+ },
+ "PMTransformer": {
+  "without_duplicate": {
+   "ungrouped": 0.8376966343515639,
+   "group_based": 0.8418869276263642,
+   "n_material_fold_pairs": 1377
+  },
+  "with_duplicate": {
+   "ungrouped": 0.9511602806260119,
+   "group_based": 0.8454722072315164,
+   "n_material_fold_pairs": 715
+  },
+  "n_ungrouped_runs": 15,
+  "n_group_runs_matched": 15
+ },
+ "MOFormer": {
+  "without_duplicate": {
+   "ungrouped": 0.7445272739223997,
+   "group_based": 0.7533348203846723,
+   "n_material_fold_pairs": 1162
+  },
+  "with_duplicate": {
+   "ungrouped": 0.8618049610696669,
+   "group_based": 0.742983367983368,
+   "n_material_fold_pairs": 617
+  },
+  "n_ungrouped_runs": 15,
+  "n_group_runs_matched": 15
+ }
+}

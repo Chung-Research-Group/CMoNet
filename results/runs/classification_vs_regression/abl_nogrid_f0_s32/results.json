@@ -1,0 +1,48 @@
+{
+  "run_name": "abl_nogrid_f0_s32",
+  "seed": 32,
+  "auc_material": 0.8181,
+  "accuracy_material": 0.7674,
+  "f1_weighted_material": 0.7651,
+  "f1_macro_material": 0.7397,
+  "n_materials": 331,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.808,
+      "recall": 0.8419,
+      "f1": 0.8246,
+      "support": 215
+    },
+    "strong": {
+      "precision": 0.6822,
+      "recall": 0.6293,
+      "f1": 0.6547,
+      "support": 116
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.8472,
+      "recall": 0.8363,
+      "f1": 0.8417,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.5705,
+      "recall": 0.5903,
+      "f1": 0.5802,
+      "support": 144
+    }
+  },
+  "auc_structure": 0.821,
+  "accuracy_structure": 0.7701,
+  "f1_weighted_structure": 0.7713,
+  "n_structures": 535,
+  "n_params": 552754,
+  "n_params_by_branch": {
+    "graph_encoder": 386224,
+    "volume_proj": 1024,
+    "fusion_mlp": 99200,
+    "heads": 66306
+  }
+}

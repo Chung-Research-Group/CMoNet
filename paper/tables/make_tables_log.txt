@@ -1,0 +1,10 @@
+wrote Table1.csv/.tex (7 rows)
+wrote Table2.csv/.tex (8 rows)
+wrote extra/Table1_regression.csv/.tex (7 rows)
+wrote extra/Table2_regression.csv/.tex (8 rows)
+wrote TableS6.csv/.tex (16 rows)
+wrote TableS7.csv/.tex (42 rows)
+wrote TableS4.csv/.tex (31 rows)
+wrote TableS5.csv/.tex (7 rows)
+wrote TableS8.csv/.tex (46 rows)
+hyperparameter check: 180 finished runs, 9 differ from the tuned params

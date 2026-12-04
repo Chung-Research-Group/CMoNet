@@ -1,0 +1,21 @@
+{
+  "fixed_params": {
+    "n_strong": 362,
+    "n_weak": 1041
+  },
+  "best_params": {
+    "lr": 6.357322874189487e-05,
+    "weight_decay": 0.5882323929146585,
+    "batch_size": 32,
+    "dropout": 0.1,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 5,
+    "graph_hidden_dim": 512,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final/tuneB_T7_graphonly_nochg_f0.json",
+  "split_file": "data/splits/time_split_control/split_old.json",
+  "source_r49": "configs/regression/params_exp/time/abl_graphonly_nochg_time.json"
+}

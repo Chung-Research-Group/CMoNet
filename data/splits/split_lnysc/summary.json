@@ -1,0 +1,103 @@
+{
+ "n_structures": 2674,
+ "n_lnysc": 281,
+ "n_lnysc_hydrophilic": 131,
+ "n_lnysc_common_2609": 276,
+ "n_lnysc_added65": 5,
+ "lnysc_added65": [
+  "2015[Eu][nan]3[ASR]3",
+  "2015[Tb][nan]3[ASR]4",
+  "2016[Eu][nan]3[ASR]5",
+  "2016[Yb][lcy]3[ASR]1",
+  "2018[Eu][nan]3[ASR]1"
+ ],
+ "v3_list_n": 276,
+ "v3_list_not_in_2674": [],
+ "folds": {
+  "0": {
+   "counts": {
+    "train": 1659,
+    "val": 248,
+    "test": 486
+   },
+   "removed": {
+    "train": 214,
+    "val": 18,
+    "test": 49
+   },
+   "hydrophilic": {
+    "train": 412,
+    "val": 62,
+    "test": 114
+   }
+  },
+  "1": {
+   "counts": {
+    "train": 1679,
+    "val": 237,
+    "test": 477
+   },
+   "removed": {
+    "train": 194,
+    "val": 30,
+    "test": 57
+   },
+   "hydrophilic": {
+    "train": 418,
+    "val": 53,
+    "test": 117
+   }
+  },
+  "2": {
+   "counts": {
+    "train": 1669,
+    "val": 227,
+    "test": 497
+   },
+   "removed": {
+    "train": 203,
+    "val": 39,
+    "test": 39
+   },
+   "hydrophilic": {
+    "train": 421,
+    "val": 44,
+    "test": 123
+   }
+  },
+  "3": {
+   "counts": {
+    "train": 1700,
+    "val": 251,
+    "test": 442
+   },
+   "removed": {
+    "train": 173,
+    "val": 15,
+    "test": 93
+   },
+   "hydrophilic": {
+    "train": 409,
+    "val": 64,
+    "test": 115
+   }
+  },
+  "4": {
+   "counts": {
+    "train": 1673,
+    "val": 229,
+    "test": 491
+   },
+   "removed": {
+    "train": 200,
+    "val": 38,
+    "test": 43
+   },
+   "hydrophilic": {
+    "train": 418,
+    "val": 51,
+    "test": 119
+   }
+  }
+ }
+}

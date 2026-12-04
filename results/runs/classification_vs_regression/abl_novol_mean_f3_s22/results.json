@@ -1,0 +1,48 @@
+{
+  "run_name": "abl_novol_mean_f3_s22",
+  "seed": 22,
+  "auc_material": 0.8456,
+  "accuracy_material": 0.75,
+  "f1_weighted_material": 0.7561,
+  "f1_macro_material": 0.7457,
+  "n_materials": 332,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.9299,
+      "recall": 0.6697,
+      "f1": 0.7787,
+      "support": 218
+    },
+    "strong": {
+      "precision": 0.5886,
+      "recall": 0.9035,
+      "f1": 0.7128,
+      "support": 114
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.963,
+      "recall": 0.7315,
+      "f1": 0.8314,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.5588,
+      "recall": 0.9236,
+      "f1": 0.6963,
+      "support": 144
+    }
+  },
+  "auc_structure": 0.89,
+  "accuracy_structure": 0.7832,
+  "f1_weighted_structure": 0.795,
+  "n_structures": 535,
+  "n_params": 751542,
+  "n_params_by_branch": {
+    "graph_encoder": 454960,
+    "grid_encoder": 97664,
+    "fusion_mlp": 132096,
+    "heads": 66822
+  }
+}

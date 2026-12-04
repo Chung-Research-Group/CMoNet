@@ -1,0 +1,18 @@
+{
+  "best_params": {
+    "lr": 0.0004322197770513957,
+    "weight_decay": 0.017583640270008517,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 128,
+    "n_conv": 4,
+    "graph_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9325860948667966,
+  "source": "tuning/regression_studies/tuneB_T4_nogrid_f1/study.db trial 4",
+  "decision": "filled study best",
+  "grad_accum": 1
+}

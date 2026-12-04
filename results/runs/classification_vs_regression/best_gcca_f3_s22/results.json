@@ -1,0 +1,50 @@
+{
+  "run_name": "best_gcca_f3_s22",
+  "seed": 22,
+  "auc_material": 0.7897,
+  "accuracy_material": 0.6807,
+  "f1_weighted_material": 0.6886,
+  "f1_macro_material": 0.6745,
+  "n_materials": 332,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.85,
+      "recall": 0.6239,
+      "f1": 0.7196,
+      "support": 218
+    },
+    "strong": {
+      "precision": 0.5233,
+      "recall": 0.7895,
+      "f1": 0.6294,
+      "support": 114
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.9064,
+      "recall": 0.6931,
+      "f1": 0.7855,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.4915,
+      "recall": 0.8056,
+      "f1": 0.6105,
+      "support": 144
+    }
+  },
+  "auc_structure": 0.8373,
+  "accuracy_structure": 0.7234,
+  "f1_weighted_structure": 0.7384,
+  "n_structures": 535,
+  "n_params": 851510,
+  "n_params_by_branch": {
+    "graph_encoder": 471472,
+    "grid_encoder": 97664,
+    "fusion_gate": 98944,
+    "volume_proj": 1024,
+    "fusion_mlp": 115584,
+    "heads": 66822
+  }
+}

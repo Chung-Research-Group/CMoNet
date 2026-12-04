@@ -1,0 +1,8 @@
+Parameter,Split 1,Split 2,Split 3,Split 4,Split 5
+Learning rate,1.37e-4,8.40e-5,3.27e-4,2.51e-4,9.95e-5
+Weight decay,2.20e-2,2.97e-3,3.67e-4,1.21e-4,6.64e-2
+Batch size,64,32,64,32,128
+Atom feature length,128,128,64,64,256
+Number of convolution layers,3,3,5,4,4
+Hidden feature length,512,512,128,256,512
+Number of hidden layers,3,3,3,1,1

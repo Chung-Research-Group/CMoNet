@@ -1,0 +1,3 @@
+,t_lo,t_hi,test_auto_fraction,test_deferred_fraction,test_frac_conf_hydrophobic,test_frac_conf_hydrophilic,test_precision_conf_hydrophobic,test_precision_conf_hydrophilic
+mean,-3.7931,inf,0.5856,0.4144,0.5104,0.0751,0.9096,0.9238
+std,0.4279,,0.149,0.149,0.1085,0.0462,0.029,0.0635

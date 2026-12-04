@@ -1,0 +1,18 @@
+{
+  "best_params": {
+    "lr": 0.0003786458600022534,
+    "weight_decay": 0.012915629316911433,
+    "batch_size": 64,
+    "dropout": 0.3,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 5,
+    "graph_hidden_dim": 256,
+    "grid_hidden_dim": 512,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.8975276512687053,
+  "source": "tuning/regression_studies/tuneB_T1_none_f0/best_params.json",
+  "decision": "stored best"
+}

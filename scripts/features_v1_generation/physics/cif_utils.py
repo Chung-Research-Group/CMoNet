@@ -1,0 +1,49 @@
+"""Read a CIF structure and its per-site partial charges."""
+from __future__ import annotations
+
+import numpy as np
+from pymatgen.io.cif import CifParser
+
+
+def load_structure(cif_path: str):
+    parser = CifParser(cif_path)
+    try:
+        structures = parser.parse_structures(primitive=False)
+    except AttributeError:
+        structures = parser.get_structures(primitive=False)
+    if not structures:
+        raise ValueError(f"No structure parsed from {cif_path}")
+    return parser, structures[0]
+
+
+def _first_block(parser: CifParser):
+    data = parser._cif.data
+    if not data:
+        raise ValueError("Empty CIF data block")
+    return next(iter(data.values()))
+
+
+def extract_cif_charges(parser: CifParser) -> np.ndarray | None:
+    block = _first_block(parser)
+    for key in ("_atom_site_charge", "_atom_site_partial_charge", "_atom_site_net_charge"):
+        if key in block.data:
+            raw = block.data[key]
+            try:
+                return np.asarray([float(x) for x in raw], dtype=np.float32)
+            except Exception as exc:
+                raise ValueError(f"Failed to parse CIF charges from {key}: {exc}") from exc
+    return None
+
+
+def load_structure_and_charges(cif_path: str):
+    """Load a structure and the per-site partial charges written in the CIF (_atom_site_charge)."""
+    parser, structure = load_structure(cif_path)
+    charges = extract_cif_charges(parser)
+    if charges is None:
+        raise ValueError(f"No charges found in {cif_path}")
+    if len(charges) != len(structure):
+        raise ValueError(
+            f"Charge length mismatch for {cif_path}: "
+            f"{len(charges)} charges vs {len(structure)} structure sites"
+        )
+    return structure, charges

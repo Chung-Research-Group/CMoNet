@@ -1,0 +1,21 @@
+{
+  "fixed_params": {
+    "n_strong": 503,
+    "n_weak": 1368
+  },
+  "best_params": {
+    "lr": 0.00047610998410289315,
+    "weight_decay": 0.0328692144454895,
+    "batch_size": 32,
+    "dropout": 0.15,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 5,
+    "graph_hidden_dim": 512,
+    "grid_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final2/tuneB_T1_none_f0.json",
+  "split_file": "data/splits/split_other/ungrouped/split_fold0.json"
+}

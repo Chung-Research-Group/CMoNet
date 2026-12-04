@@ -1,0 +1,19 @@
+model_set,method,n_models,lo,hi,range_2dp
+all 7 time-split models,A_table,7,0.0425,0.1054,0.04-0.11
+all 7 time-split models,B_group_minus_time_ensemble,7,0.0258,0.082,0.03-0.08
+all 7 time-split models,C_pooled_minus_ensemble,7,0.0331,0.0936,0.03-0.09
+all 7 time-split models,E_R64_old_old_minus_old_new,5,0.0824,0.1485,0.08-0.15
+all 7 time-split models,F_ungrouped_minus_time,4,0.0732,0.1439,0.07-0.14
+all 7 time-split models,D_per_seed (min..max over seeds and models),7,0.024,0.1087,0.02-0.11
+without Descriptor RF and CMoNet (Mean) (5 graph/benchmark models),A_table,5,0.0425,0.1054,0.04-0.11
+without Descriptor RF and CMoNet (Mean) (5 graph/benchmark models),B_group_minus_time_ensemble,5,0.0258,0.082,0.03-0.08
+without Descriptor RF and CMoNet (Mean) (5 graph/benchmark models),C_pooled_minus_ensemble,5,0.0331,0.0936,0.03-0.09
+without Descriptor RF and CMoNet (Mean) (5 graph/benchmark models),E_R64_old_old_minus_old_new,5,0.0824,0.1485,0.08-0.15
+without Descriptor RF and CMoNet (Mean) (5 graph/benchmark models),F_ungrouped_minus_time,3,0.0846,0.1439,0.08-0.14
+without Descriptor RF and CMoNet (Mean) (5 graph/benchmark models),D_per_seed (min..max over seeds and models),5,0.024,0.1087,0.02-0.11
+without Descriptor RF,A_table,6,0.0425,0.1054,0.04-0.11
+without Descriptor RF,B_group_minus_time_ensemble,6,0.0258,0.082,0.03-0.08
+without Descriptor RF,C_pooled_minus_ensemble,6,0.0331,0.0936,0.03-0.09
+without Descriptor RF,E_R64_old_old_minus_old_new,5,0.0824,0.1485,0.08-0.15
+without Descriptor RF,F_ungrouped_minus_time,4,0.0732,0.1439,0.07-0.14
+without Descriptor RF,D_per_seed (min..max over seeds and models),6,0.024,0.1087,0.02-0.11

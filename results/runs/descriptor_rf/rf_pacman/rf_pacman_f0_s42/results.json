@@ -1,0 +1,43 @@
+{
+  "run_name": "rf_pacman_f0_s42",
+  "model": "rf_pacman",
+  "fold": 0,
+  "seed": 42,
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold0.json",
+  "n_features": 65,
+  "hyperparameters": {
+    "n_estimators": 500,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "mae_material": 1.030688,
+  "rmse_material": 1.368234,
+  "r2_material": 0.433826,
+  "spearman_material": 0.655325,
+  "accuracy_material": 0.770393,
+  "f1_weighted_material": 0.763953,
+  "mcc_material": 0.478248,
+  "recall_hydrophilic_material": 0.577586,
+  "recall_hydrophobic_material": 0.874419,
+  "auc_material": 0.842261,
+  "mae_structure": 0.974375,
+  "rmse_structure": 1.27114,
+  "r2_structure": 0.43801,
+  "spearman_structure": 0.703365,
+  "accuracy_structure": 0.814953,
+  "f1_weighted_structure": 0.811118,
+  "mcc_structure": 0.513243,
+  "recall_hydrophilic_structure": 0.597222,
+  "recall_hydrophobic_structure": 0.895141,
+  "auc_structure": 0.857097,
+  "n_materials": 331,
+  "n_structures": 535,
+  "feature_importance_charge": {
+    "q_mean": 0.0,
+    "q_var": 0.086149,
+    "q_max": 0.092004,
+    "q_min": 0.090968,
+    "q_frac_abs_gt05": 0.066633
+  },
+  "sklearn_version": "1.8.0"
+}

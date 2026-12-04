@@ -1,0 +1,5 @@
+model,n_mof,n_splits,auc_ungrouped_split_mean,auc_group_split_mean,diff_split_mean,p_nb_split_mean,diff_each_MOF_once,ci_lo,ci_hi,p_boot
+GCCA,1659,5,0.9081,0.8837,0.0243,0.1345,0.011,-0.0059,0.0269,0.18
+CGCNN,1659,5,0.8724,0.8384,0.034,0.1329,0.0098,-0.0175,0.0375,0.511
+PMT,1658,5,0.879,0.8405,0.0385,0.012,0.0158,-0.0012,0.0323,0.077
+MOFormer,1437,5,0.7892,0.7528,0.0363,0.167,0.0124,-0.0059,0.0321,0.197

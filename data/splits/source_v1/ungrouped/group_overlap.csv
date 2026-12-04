@@ -1,0 +1,6 @@
+fold,n_test,n_test_groups,test_struct_group_in_train,test_struct_group_in_trainval,test_groups_in_train,frac_struct_in_train,frac_struct_in_trainval,frac_groups_in_train
+0,523,453,137,144,77,0.262,0.2753,0.17
+1,522,446,147,148,76,0.2816,0.2835,0.1704
+2,522,441,149,157,74,0.2854,0.3008,0.1678
+3,522,437,155,159,75,0.2969,0.3046,0.1716
+4,522,442,150,151,72,0.2874,0.2893,0.1629

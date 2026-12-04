@@ -1,0 +1,48 @@
+{
+  "run_name": "abl_novol_mean_f4_s32",
+  "seed": 32,
+  "auc_material": 0.8322,
+  "accuracy_material": 0.7568,
+  "f1_weighted_material": 0.7574,
+  "f1_macro_material": 0.7347,
+  "n_materials": 333,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8169,
+      "recall": 0.8056,
+      "f1": 0.8112,
+      "support": 216
+    },
+    "strong": {
+      "precision": 0.65,
+      "recall": 0.6667,
+      "f1": 0.6582,
+      "support": 117
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.8813,
+      "recall": 0.8542,
+      "f1": 0.8675,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.6323,
+      "recall": 0.6853,
+      "f1": 0.6577,
+      "support": 143
+    }
+  },
+  "auc_structure": 0.8437,
+  "accuracy_structure": 0.809,
+  "f1_weighted_structure": 0.8113,
+  "n_structures": 534,
+  "n_params": 358262,
+  "n_params_by_branch": {
+    "graph_encoder": 144496,
+    "grid_encoder": 97664,
+    "fusion_mlp": 98816,
+    "heads": 17286
+  }
+}

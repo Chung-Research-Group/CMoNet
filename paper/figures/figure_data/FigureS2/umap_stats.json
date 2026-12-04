@@ -1,0 +1,18 @@
+{
+  "n_structures": 2674,
+  "train_vs_test_rf_roc_auc": [
+    0.49923108013033224,
+    0.5027699958607533,
+    0.4923270267253476,
+    0.5367679418794378,
+    0.5302334975034544
+  ],
+  "train_vs_test_rf_roc_auc_mean": 0.5122659084198651,
+  "train_vs_test_rf_roc_auc_sd": 0.01987977620740864,
+  "umap": {
+    "n_neighbors": 30,
+    "min_dist": 0.3,
+    "random_state": 42,
+    "umap_learn_version": "0.5.12"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "run_name": "cgcnn_f0_s42",
+  "model": "CGCNN",
+  "seed": 42,
+  "auc_material": 0.8152,
+  "accuracy_material": 0.7644,
+  "f1_weighted_material": 0.766,
+  "f1_macro_material": 0.7451,
+  "n_materials": 331,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8309,
+      "recall": 0.8,
+      "f1": 0.8152,
+      "support": 215
+    },
+    "strong": {
+      "precision": 0.6532,
+      "recall": 0.6983,
+      "f1": 0.675,
+      "support": 116
+    }
+  },
+  "auc_structure": 0.8225,
+  "accuracy_structure": 0.7738,
+  "f1_weighted_structure": 0.7798,
+  "n_structures": 535,
+  "n_params": 221122,
+  "best_val_auc_material": 0.8791,
+  "hyperparameters": {
+    "atom_fea_len": 64,
+    "n_conv": 3,
+    "h_fea_len": 256,
+    "n_h": 3,
+    "lr": 0.00029519242522461637,
+    "weight_decay": 0.017375992641384688,
+    "batch_size": 64,
+    "max_epochs": 300,
+    "patience": 30
+  }
+}

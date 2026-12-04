@@ -1,0 +1,1 @@
+CGCNN: 멈춤 조건(튜닝 COMPLETE < 100) -> 표에서 제외: split 3: 37 COMPLETE / 283 FAIL(OOM); split 5: 26 COMPLETE / 294 FAIL(OOM)

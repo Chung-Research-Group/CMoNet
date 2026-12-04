@@ -1,0 +1,4 @@
+set,structures,units,hydrophilic_structures,hydrophilic_frac_structures,hydrophilic_units,hydrophilic_frac_units,year_min,year_max,structures_year_unknown
+train,1771,1007,457,0.258,359,0.3565,1996,2024,16
+val,251,142,65,0.259,50,0.3521,1999,2022,2
+test,591,454,178,0.3012,146,0.3216,2019,2024,2

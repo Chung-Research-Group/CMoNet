@@ -1,0 +1,32 @@
+{
+  "mae_material": 0.841997,
+  "rmse_material": 1.180241,
+  "r2_material": 0.446143,
+  "spearman_material": 0.72752,
+  "accuracy_material": 0.804054,
+  "f1_weighted_material": 0.79748,
+  "mcc_material": 0.537585,
+  "recall_hydrophilic_material": 0.597938,
+  "recall_hydrophobic_material": 0.904523,
+  "auc_material": 0.861472,
+  "mae_structure": 0.758235,
+  "rmse_structure": 1.055811,
+  "r2_structure": 0.458602,
+  "spearman_structure": 0.708874,
+  "accuracy_structure": 0.835031,
+  "f1_weighted_structure": 0.827364,
+  "mcc_structure": 0.520129,
+  "recall_hydrophilic_structure": 0.546218,
+  "recall_hydrophobic_structure": 0.927419,
+  "auc_structure": 0.850501,
+  "n_materials": 296,
+  "n_structures": 491,
+  "seed": 42,
+  "run_name": "abl_graphonly_lnysc_f4_s42",
+  "n_params": 269681,
+  "n_params_by_branch": {
+    "graph_encoder": 154096,
+    "fusion_mlp": 98944,
+    "heads": 16641
+  }
+}

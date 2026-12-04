@@ -1,0 +1,19 @@
+{
+  "best_params": {
+    "lr": 0.00028816496895306604,
+    "weight_decay": 0.0004982711200081134,
+    "batch_size": 128,
+    "dropout": 0.2,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 4,
+    "graph_hidden_dim": 512,
+    "grid_hidden_dim": 128,
+    "n_attn_heads": 2,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9198113207547169,
+  "source": "tuning/regression_studies/tuneB_T2_gcca_f0/rerun_oom/result.json",
+  "decision": "supplement-2 OOM re-run (higher than the stored best)"
+}

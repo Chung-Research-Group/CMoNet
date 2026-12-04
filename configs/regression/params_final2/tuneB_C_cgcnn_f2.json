@@ -1,0 +1,15 @@
+{
+  "best_params": {
+    "lr": 0.0003266498803163444,
+    "weight_decay": 0.0003666854275164706,
+    "batch_size": 64,
+    "atom_fea_len": 64,
+    "n_conv": 5,
+    "h_fea_len": 128,
+    "n_h": 3
+  },
+  "best_val_auc": 0.9161793372319688,
+  "source": "tuning/regression_studies/tuneB_C_cgcnn_f2/study.db trial 135",
+  "decision": "filled study best",
+  "grad_accum": 1
+}

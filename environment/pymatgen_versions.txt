@@ -1,0 +1,4 @@
+pymatgen 2026.3.23
+python 3.11.15
+StructureMatcher(ltol=0.2, stol=0.3, angle_tol=5, primitive_cell=True, scale=True); other args default
+candidate filter: same reduced_formula and |d_a-d_b|/mean <= 0.02

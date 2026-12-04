@@ -1,0 +1,21 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 0.00032029942238420397,
+    "weight_decay": 0.003063788318153875,
+    "batch_size": 256,
+    "dropout": 0.1,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 5,
+    "graph_hidden_dim": 512,
+    "grid_hidden_dim": 128,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final/tuneB_T1_none_f1.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold1.json"
+}

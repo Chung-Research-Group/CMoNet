@@ -1,0 +1,24 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 0.0002523507987557571,
+    "weight_decay": 0.05208534081809329,
+    "batch_size": 128,
+    "dropout": 0.3,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 3,
+    "graph_hidden_dim": 128,
+    "grid_hidden_dim": 512,
+    "n_attn_heads": 4,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/gcca_main/params_final/tuneB_T8_nochg_gcca_f3.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold3.json",
+  "grad_accum": 2,
+  "note_oom": "batch_size 256 -> 128 x 2 gradient accumulation after CUDA OOM (instruction 25); other values unchanged"
+}

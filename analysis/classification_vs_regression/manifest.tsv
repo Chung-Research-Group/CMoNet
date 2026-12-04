@@ -1,0 +1,236 @@
+job	final_rc	attempts	start	end	oom_handling	note
+tune_T1_none_f0	0	1	2026-12-01 18:08:16	2026-12-01 20:36:34	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 3	
+tune_T1_none_f1	0	1	2026-12-01 18:08:36	2026-12-01 23:49:55	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 7	
+tune_T1_none_f2	0	1	2026-12-01 18:08:56	2026-12-01 22:47:29	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 2	
+tune_T1_none_f3	0	1	2026-12-01 18:09:16	2026-12-01 22:50:49	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 15	
+tune_T1_none_f4	0	1	2026-12-01 18:09:36	2026-12-01 22:02:37	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 10	
+tune_T5_nograph_f0	0	1	2026-12-01 18:09:56	2026-12-01 20:18:40	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T5_nograph_f1	0	1	2026-12-01 18:10:16	2026-12-01 20:11:18	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T5_nograph_f2	0	1	2026-12-01 18:10:36	2026-12-01 19:46:51	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T5_nograph_f3	0	1	2026-12-01 19:46:52	2026-12-01 21:21:36	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T5_nograph_f4	0	1	2026-12-01 20:11:18	2026-12-01 22:39:37	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T2_gcca_f0	0	1	2026-12-01 20:18:40	2026-12-01 23:28:59	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 19	
+tune_T2_gcca_f1	0	1	2026-12-01 20:36:34	2026-12-01 23:12:15	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 19	
+tune_T2_gcca_f2	0	1	2026-12-01 21:21:36	2026-12-01 23:16:36	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 19	
+tune_T2_gcca_f3	0	1	2026-12-01 22:02:37	2026-12-02 01:11:26	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 6	
+tune_T2_gcca_f4	0	1	2026-12-01 22:39:37	2026-12-02 00:54:02	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 6	
+tune_T3_gate_f0	0	1	2026-12-01 22:47:29	2026-12-02 01:36:53	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 3	
+tune_T3_gate_f1	0	1	2026-12-01 22:50:50	2026-12-02 02:25:26	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 26	
+tune_T3_gate_f2	0	1	2026-12-01 23:12:15	2026-12-02 02:30:47	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 4	
+tune_T3_gate_f3	0	1	2026-12-01 23:16:36	2026-12-02 03:52:28	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 73	
+tune_T3_gate_f4	0	1	2026-12-01 23:28:59	2026-12-02 02:43:10	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 3	
+tune_T6_nochg_mean_f0	0	1	2026-12-01 23:49:55	2026-12-02 03:03:06	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T6_nochg_mean_f1	0	1	2026-12-02 00:54:02	2026-12-02 05:39:56	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 18	
+tune_T6_nochg_mean_f2	0	1	2026-12-02 01:11:26	2026-12-02 03:10:27	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 1	
+tune_T6_nochg_mean_f3	0	1	2026-12-02 01:36:53	2026-12-02 05:25:53	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 17	
+tune_T6_nochg_mean_f4	0	1	2026-12-02 02:25:26	2026-12-02 05:53:40	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 5	
+tune_T4_nogrid_f0	0	1	2026-12-02 02:30:47	2026-12-02 04:19:25	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T4_nogrid_f1	0	1	2026-12-02 02:43:10	2026-12-02 05:37:05	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 1	
+tune_T4_nogrid_f2	0	1	2026-12-02 03:03:06	2026-12-02 05:14:00	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 3	
+tune_T4_nogrid_f3	0	1	2026-12-02 03:10:28	2026-12-02 05:29:13	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 11	
+tune_T4_nogrid_f4	0	1	2026-12-02 03:52:29	2026-12-02 05:40:46	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 0	
+tune_T7_graphonly_nochg_f0	0	1	2026-12-02 04:19:26	2026-12-02 06:06:33	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 3	
+tune_T7_graphonly_nochg_f1	0	1	2026-12-02 05:14:00	2026-12-02 07:40:57	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 1	
+tune_T7_graphonly_nochg_f2	0	1	2026-12-02 05:25:53	2026-12-02 07:33:16	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 1	
+tune_T7_graphonly_nochg_f3	0	1	2026-12-02 05:29:14	2026-12-02 08:17:55	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 1	
+tune_T7_graphonly_nochg_f4	0	1	2026-12-02 05:37:06	2026-12-02 07:35:06	COMPLETE 100; FAIL(OOM) 0; trials finished with grad accumulation 1	
+tune_C_cgcnn_f0	0	1	2026-12-02 05:39:56	2026-12-02 10:12:24	COMPLETE 100; FAIL(OOM) 104; trials finished with grad accumulation 0	
+tune_C_cgcnn_f1	0	1	2026-12-02 05:40:46	2026-12-02 10:53:21	COMPLETE 100; FAIL(OOM) 2; trials finished with grad accumulation 0	
+tune_C_cgcnn_f2	0	1	2026-12-02 05:53:40	2026-12-02 07:38:47	COMPLETE 37; FAIL(OOM) 283; trials finished with grad accumulation 0	STOP: COMPLETE < 100 -> final runs of this model not used
+tune_C_cgcnn_f3	0	1	2026-12-02 06:06:33	2026-12-02 10:07:43	COMPLETE 100; FAIL(OOM) 2; trials finished with grad accumulation 0	
+tune_C_cgcnn_f4	0	1	2026-12-02 07:33:16	2026-12-02 08:49:10	COMPLETE 26; FAIL(OOM) 294; trials finished with grad accumulation 0	STOP: COMPLETE < 100 -> final runs of this model not used
+moformer_f0_s22	0	1	2026-12-02 07:35:06	2026-12-02 07:36:56		
+moformer_f0_s32	0	1	2026-12-02 07:36:56	2026-12-02 07:38:47		
+moformer_f0_s42	0	1	2026-12-02 07:38:47	2026-12-02 07:41:47		
+moformer_f1_s22	0	1	2026-12-02 07:39:07	2026-12-02 07:41:47		
+moformer_f1_s32	0	1	2026-12-02 07:40:57	2026-12-02 07:42:57		
+moformer_f1_s42	0	1	2026-12-02 07:41:47	2026-12-02 07:43:48		
+moformer_f2_s22	0	1	2026-12-02 07:42:07	2026-12-02 07:43:48		
+moformer_f2_s32	0	1	2026-12-02 07:42:58	2026-12-02 07:44:58		
+moformer_f2_s42	0	1	2026-12-02 07:43:48	2026-12-02 07:45:48		
+moformer_f3_s22	0	1	2026-12-02 07:44:08	2026-12-02 07:45:48		
+moformer_f3_s32	0	1	2026-12-02 07:44:58	2026-12-02 07:46:58		
+moformer_f3_s42	0	1	2026-12-02 07:45:48	2026-12-02 07:47:48		
+moformer_f4_s22	0	1	2026-12-02 07:46:08	2026-12-02 07:47:48		
+moformer_f4_s32	0	1	2026-12-02 07:46:58	2026-12-02 07:48:58		
+moformer_f4_s42	0	1	2026-12-02 07:47:48	2026-12-02 07:49:48		
+best_gcca_f0_s22	0	1	2026-12-02 07:48:08	2026-12-02 07:53:39		
+best_gcca_f0_s32	0	1	2026-12-02 07:48:58	2026-12-02 07:55:00		
+best_gcca_f0_s42	0	1	2026-12-02 07:49:48	2026-12-02 07:55:50		
+best_none_f0_s22	0	1	2026-12-02 07:53:39	2026-12-02 07:59:10		
+best_none_f0_s32	0	1	2026-12-02 07:55:00	2026-12-02 08:03:01		
+best_none_f0_s42	0	1	2026-12-02 07:55:50	2026-12-02 08:03:01		
+best_gate_f0_s22	0	1	2026-12-02 07:59:11	2026-12-02 08:03:01		
+best_gate_f0_s32	0	1	2026-12-02 08:03:01	2026-12-02 08:08:02		
+best_gate_f0_s42	0	1	2026-12-02 08:03:21	2026-12-02 08:08:53		
+abl_novol_mean_f0_s22	0	1	2026-12-02 08:03:41	2026-12-02 08:12:43		
+abl_novol_mean_f0_s32	0	1	2026-12-02 08:08:03	2026-12-02 08:17:55		
+abl_novol_mean_f0_s42	0	1	2026-12-02 08:08:53	2026-12-02 08:17:55		
+abl_nochg_mean_f0_s22	0	1	2026-12-02 08:12:44	2026-12-02 08:16:04		
+abl_nochg_mean_f0_s32	0	1	2026-12-02 08:16:04	2026-12-02 08:20:25		
+abl_nochg_mean_f0_s42	0	1	2026-12-02 08:17:55	2026-12-02 08:22:25		
+abl_nogrid_f0_s22	0	1	2026-12-02 08:18:15	2026-12-02 08:20:25		
+abl_nogrid_f0_s32	0	1	2026-12-02 08:18:35	2026-12-02 08:21:35		
+abl_nogrid_f0_s42	0	1	2026-12-02 08:20:25	2026-12-02 08:22:25		
+abl_graphonly_f0_s22	0	1	2026-12-02 08:20:45	2026-12-02 08:23:35		
+abl_graphonly_f0_s32	0	1	2026-12-02 08:21:35	2026-12-02 08:24:25		
+abl_graphonly_f0_s42	0	1	2026-12-02 08:22:25	2026-12-02 08:24:25		
+abl_graphonly_nochg_f0_s22	0	1	2026-12-02 08:22:45	2026-12-02 08:25:36		
+abl_graphonly_nochg_f0_s32	0	1	2026-12-02 08:23:35	2026-12-02 08:25:36		
+abl_graphonly_nochg_f0_s42	0	1	2026-12-02 08:24:26	2026-12-02 08:26:46		
+abl_nograph_f0_s22	0	1	2026-12-02 08:24:46	2026-12-02 08:27:36		
+abl_nograph_f0_s32	0	1	2026-12-02 08:25:36	2026-12-02 08:28:26		
+abl_nograph_f0_s42	0	1	2026-12-02 08:25:56	2026-12-02 08:30:16		
+abl_gridonly_f0_s22	0	1	2026-12-02 08:26:46	2026-12-02 08:33:47		
+abl_gridonly_f0_s32	0	1	2026-12-02 08:27:36	2026-12-02 08:32:57		
+abl_gridonly_f0_s42	0	1	2026-12-02 08:28:26	2026-12-02 08:31:37		
+cgcnn_f0_s22	0	1	2026-12-02 10:12:24	2026-12-02 10:15:55		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+cgcnn_f0_s32	0	1	2026-12-02 10:12:44	2026-12-02 10:15:55		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+cgcnn_f0_s42	0	1	2026-12-02 10:13:34	2026-12-02 10:15:55		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+best_gcca_f1_s22	0	1	2026-12-02 08:30:16	2026-12-02 08:33:47		
+best_gcca_f1_s32	0	1	2026-12-02 08:31:37	2026-12-02 08:34:57		
+best_gcca_f1_s42	0	1	2026-12-02 08:32:57	2026-12-02 08:36:48		
+best_none_f1_s22	0	1	2026-12-02 08:33:47	2026-12-02 08:42:59		
+best_none_f1_s32	0	1	2026-12-02 08:34:07	2026-12-02 08:42:59		
+best_none_f1_s42	0	1	2026-12-02 08:34:57	2026-12-02 08:42:59		
+best_gate_f1_s22	0	1	2026-12-02 08:36:48	2026-12-02 08:42:09		
+best_gate_f1_s32	0	1	2026-12-02 08:42:09	2026-12-02 08:47:30		
+best_gate_f1_s42	0	1	2026-12-02 08:42:59	2026-12-02 08:48:20		
+abl_novol_mean_f1_s22	0	1	2026-12-02 08:43:19	2026-12-02 08:50:50		
+abl_novol_mean_f1_s32	0	1	2026-12-02 08:43:39	2026-12-02 08:49:10		
+abl_novol_mean_f1_s42	0	1	2026-12-02 08:47:30	2026-12-02 08:55:01		
+abl_nochg_mean_f1_s22	0	1	2026-12-02 08:48:20	2026-12-02 08:55:01		
+abl_nochg_mean_f1_s32	0	1	2026-12-02 08:49:10	2026-12-02 08:54:11		
+abl_nochg_mean_f1_s42	0	1	2026-12-02 08:49:30	2026-12-02 08:56:11		
+abl_nogrid_f1_s22	0	1	2026-12-02 08:50:51	2026-12-02 08:56:11		
+abl_nogrid_f1_s32	0	1	2026-12-02 08:54:11	2026-12-02 08:59:22		
+abl_nogrid_f1_s42	0	1	2026-12-02 08:55:01	2026-12-02 08:59:22		
+abl_graphonly_f1_s22	0	1	2026-12-02 08:55:21	2026-12-02 08:59:22		
+abl_graphonly_f1_s32	0	1	2026-12-02 08:56:12	2026-12-02 09:02:12		
+abl_graphonly_f1_s42	0	1	2026-12-02 08:56:32	2026-12-02 09:00:52		
+abl_graphonly_nochg_f1_s22	0	1	2026-12-02 08:59:22	2026-12-02 09:03:03		
+abl_graphonly_nochg_f1_s32	0	1	2026-12-02 08:59:42	2026-12-02 09:04:13		
+abl_graphonly_nochg_f1_s42	0	1	2026-12-02 09:00:02	2026-12-02 09:03:03		
+abl_nograph_f1_s22	0	1	2026-12-02 09:00:52	2026-12-02 09:05:03		
+abl_nograph_f1_s32	0	1	2026-12-02 09:02:13	2026-12-02 09:06:23		
+abl_nograph_f1_s42	0	1	2026-12-02 09:03:03	2026-12-02 09:07:13		
+abl_gridonly_f1_s22	0	1	2026-12-02 09:03:23	2026-12-02 09:07:13		
+abl_gridonly_f1_s32	0	1	2026-12-02 09:04:13	2026-12-02 09:08:23		
+abl_gridonly_f1_s42	0	1	2026-12-02 09:05:03	2026-12-02 09:09:14		
+cgcnn_f1_s22	0	1	2026-12-02 10:53:21	2026-12-02 10:57:22		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+cgcnn_f1_s32	0	1	2026-12-02 10:53:41	2026-12-02 10:57:22		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+cgcnn_f1_s42	0	1	2026-12-02 10:54:01	2026-12-02 10:58:12		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+best_gcca_f2_s22	0	1	2026-12-02 09:06:23	2026-12-02 09:10:34		
+best_gcca_f2_s32	0	1	2026-12-02 09:07:13	2026-12-02 09:13:34		
+best_gcca_f2_s42	0	1	2026-12-02 09:07:33	2026-12-02 09:12:24		
+best_none_f2_s22	0	1	2026-12-02 09:08:24	2026-12-02 09:12:24		
+best_none_f2_s32	0	1	2026-12-02 09:09:14	2026-12-02 09:15:25		
+best_none_f2_s42	0	1	2026-12-02 09:10:34	2026-12-02 09:16:15		
+best_gate_f2_s22	0	1	2026-12-02 09:12:24	2026-12-02 09:16:15		
+best_gate_f2_s32	0	1	2026-12-02 09:12:44	2026-12-02 09:16:15		
+best_gate_f2_s42	0	1	2026-12-02 09:13:35	2026-12-02 09:18:15		
+abl_novol_mean_f2_s22	0	1	2026-12-02 09:15:25	2026-12-02 09:20:06		
+abl_novol_mean_f2_s32	0	1	2026-12-02 09:16:15	2026-12-02 09:21:46		
+abl_novol_mean_f2_s42	0	1	2026-12-02 09:16:35	2026-12-02 09:22:36		
+abl_nochg_mean_f2_s22	0	1	2026-12-02 09:16:55	2026-12-02 09:20:56		
+abl_nochg_mean_f2_s32	0	1	2026-12-02 09:18:15	2026-12-02 09:22:36		
+abl_nochg_mean_f2_s42	0	1	2026-12-02 09:20:06	2026-12-02 09:23:46		
+abl_nogrid_f2_s22	0	1	2026-12-02 09:20:56	2026-12-02 09:23:46		
+abl_nogrid_f2_s32	0	1	2026-12-02 09:21:46	2026-12-02 09:24:56		
+abl_nogrid_f2_s42	0	1	2026-12-02 09:22:36	2026-12-02 09:24:56		
+abl_graphonly_f2_s22	0	1	2026-12-02 09:22:56	2026-12-02 09:26:06		
+abl_graphonly_f2_s32	0	1	2026-12-02 09:23:46	2026-12-02 09:27:17		
+abl_graphonly_f2_s42	0	1	2026-12-02 09:24:06	2026-12-02 09:26:06		
+abl_graphonly_nochg_f2_s22	0	1	2026-12-02 09:24:56	2026-12-02 09:31:07		
+abl_graphonly_nochg_f2_s32	0	1	2026-12-02 09:25:16	2026-12-02 09:29:07		
+abl_graphonly_nochg_f2_s42	0	1	2026-12-02 09:26:07	2026-12-02 09:29:57		
+abl_nograph_f2_s22	0	1	2026-12-02 09:26:27	2026-12-02 09:31:57		
+abl_nograph_f2_s32	0	1	2026-12-02 09:27:17	2026-12-02 09:29:57		
+abl_nograph_f2_s42	0	1	2026-12-02 09:29:07	2026-12-02 09:35:28		
+abl_gridonly_f2_s22	0	1	2026-12-02 09:29:57	2026-12-02 09:33:38		
+abl_gridonly_f2_s32	0	1	2026-12-02 09:30:17	2026-12-02 09:33:38		
+abl_gridonly_f2_s42	0	1	2026-12-02 09:31:07	2026-12-02 09:33:38		
+cgcnn_f2_s22	3	2	2026-12-02 09:31:57	2026-12-02 10:30:56		exit 3 from make_params.py: study COMPLETE < 100 (stop rule); retried once by runner, same result
+cgcnn_f2_s32	3	2	2026-12-02 09:32:48	2026-12-02 10:31:46		exit 3 from make_params.py: study COMPLETE < 100 (stop rule); retried once by runner, same result
+cgcnn_f2_s42	3	2	2026-12-02 09:33:38	2026-12-02 10:32:36		exit 3 from make_params.py: study COMPLETE < 100 (stop rule); retried once by runner, same result
+best_gcca_f3_s22	0	1	2026-12-02 09:33:58	2026-12-02 09:42:59		
+best_gcca_f3_s32	0	1	2026-12-02 09:34:18	2026-12-02 09:39:09		
+best_gcca_f3_s42	0	1	2026-12-02 09:34:38	2026-12-02 09:39:59		
+best_none_f3_s22	0	1	2026-12-02 09:35:28	2026-12-02 09:39:59		
+best_none_f3_s32	0	1	2026-12-02 09:35:48	2026-12-02 09:41:09		
+best_none_f3_s42	0	1	2026-12-02 09:39:09	2026-12-02 09:42:59		
+best_gate_f3_s22	0	1	2026-12-02 09:39:59	2026-12-02 09:55:12	bs256(OOM) -> bs128(OOM) -> bs64(ok)	
+best_gate_f3_s32	0	1	2026-12-02 09:40:19	2026-12-02 09:52:11	bs256(OOM) -> bs128(OOM) -> bs64(ok)	
+best_gate_f3_s42	0	1	2026-12-02 09:41:09	2026-12-02 09:53:51	bs256(OOM) -> bs128(OOM) -> bs64(ok)	
+abl_novol_mean_f3_s22	0	1	2026-12-02 09:42:59	2026-12-02 09:46:40		
+abl_novol_mean_f3_s32	0	1	2026-12-02 09:43:19	2026-12-02 09:47:30		
+abl_novol_mean_f3_s42	0	1	2026-12-02 09:46:40	2026-12-02 09:50:21		
+abl_nochg_mean_f3_s22	0	1	2026-12-02 09:47:30	2026-12-02 09:53:01		
+abl_nochg_mean_f3_s32	0	1	2026-12-02 09:50:21	2026-12-02 09:56:22		
+abl_nochg_mean_f3_s42	0	1	2026-12-02 09:52:11	2026-12-02 09:59:12		
+abl_nogrid_f3_s22	0	1	2026-12-02 09:53:01	2026-12-02 09:55:12		
+abl_nogrid_f3_s32	0	1	2026-12-02 09:53:52	2026-12-02 09:56:22		
+abl_nogrid_f3_s42	0	1	2026-12-02 09:55:12	2026-12-02 09:57:32		
+abl_graphonly_f3_s22	0	1	2026-12-02 09:55:32	2026-12-02 09:58:22		
+abl_graphonly_f3_s32	0	1	2026-12-02 09:56:22	2026-12-02 09:59:12		
+abl_graphonly_f3_s42	0	1	2026-12-02 09:56:42	2026-12-02 09:59:12		
+abl_graphonly_nochg_f3_s22	0	1	2026-12-02 09:57:32	2026-12-02 10:00:42		
+abl_graphonly_nochg_f3_s32	0	1	2026-12-02 09:58:22	2026-12-02 10:01:33		
+abl_graphonly_nochg_f3_s42	0	1	2026-12-02 09:59:12	2026-12-02 10:02:53		
+abl_nograph_f3_s22	0	1	2026-12-02 09:59:32	2026-12-02 10:02:53		
+abl_nograph_f3_s32	0	1	2026-12-02 09:59:52	2026-12-02 10:02:53		
+abl_nograph_f3_s42	0	1	2026-12-02 10:00:43	2026-12-02 10:04:23		
+abl_gridonly_f3_s22	0	1	2026-12-02 10:01:33	2026-12-02 10:05:13		
+abl_gridonly_f3_s32	0	1	2026-12-02 10:02:53	2026-12-02 10:06:03		
+abl_gridonly_f3_s42	0	1	2026-12-02 10:03:13	2026-12-02 10:06:53		
+cgcnn_f3_s22	0	1	2026-12-02 10:07:44	2026-12-02 10:10:54		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+cgcnn_f3_s32	0	1	2026-12-02 10:10:04	2026-12-02 10:12:24		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+cgcnn_f3_s42	0	1	2026-12-02 10:10:54	2026-12-02 10:13:34		finished, but CGCNN excluded from Table S7 (stop rule in splits 3, 5)
+best_gcca_f4_s22	0	1	2026-12-02 10:03:33	2026-12-02 10:13:34		
+best_gcca_f4_s32	0	1	2026-12-02 10:04:23	2026-12-02 10:10:04		
+best_gcca_f4_s42	0	1	2026-12-02 10:05:13	2026-12-02 10:10:54		
+best_none_f4_s22	0	1	2026-12-02 10:06:03	2026-12-02 10:14:44		
+best_none_f4_s32	0	1	2026-12-02 10:06:53	2026-12-02 10:10:54		
+best_none_f4_s42	0	1	2026-12-02 10:11:14	2026-12-02 10:17:25		
+best_gate_f4_s22	0	1	2026-12-02 10:11:34	2026-12-02 10:14:44		
+best_gate_f4_s32	0	1	2026-12-02 10:13:54	2026-12-02 10:17:25		
+best_gate_f4_s42	0	1	2026-12-02 10:14:45	2026-12-02 10:18:35		
+abl_novol_mean_f4_s22	0	1	2026-12-02 10:15:05	2026-12-02 10:18:35		
+abl_novol_mean_f4_s32	0	1	2026-12-02 10:15:55	2026-12-02 10:19:45		
+abl_novol_mean_f4_s42	0	1	2026-12-02 10:16:15	2026-12-02 10:20:35		
+abl_nochg_mean_f4_s22	0	1	2026-12-02 10:16:35	2026-12-02 10:25:36		
+abl_nochg_mean_f4_s32	0	1	2026-12-02 10:17:25	2026-12-02 10:22:55		
+abl_nochg_mean_f4_s42	0	1	2026-12-02 10:17:45	2026-12-02 10:22:55		
+abl_nogrid_f4_s22	0	1	2026-12-02 10:18:35	2026-12-02 10:21:45		
+abl_nogrid_f4_s32	0	1	2026-12-02 10:18:55	2026-12-02 10:20:35		
+abl_nogrid_f4_s42	0	1	2026-12-02 10:19:45	2026-12-02 10:21:45		
+abl_graphonly_f4_s22	0	1	2026-12-02 10:20:35	2026-12-02 10:22:55		
+abl_graphonly_f4_s32	0	1	2026-12-02 10:20:55	2026-12-02 10:22:55		
+abl_graphonly_f4_s42	0	1	2026-12-02 10:21:45	2026-12-02 10:27:06		
+abl_graphonly_nochg_f4_s22	0	1	2026-12-02 10:22:05	2026-12-02 10:24:45		
+abl_graphonly_nochg_f4_s32	0	1	2026-12-02 10:22:55	2026-12-02 10:25:36		
+abl_graphonly_nochg_f4_s42	0	1	2026-12-02 10:23:15	2026-12-02 10:25:36		
+abl_nograph_f4_s22	0	1	2026-12-02 10:23:35	2026-12-02 10:27:06		
+abl_nograph_f4_s32	0	1	2026-12-02 10:23:55	2026-12-02 10:27:06		
+abl_nograph_f4_s42	0	1	2026-12-02 10:24:46	2026-12-02 10:28:36		
+abl_gridonly_f4_s22	0	1	2026-12-02 10:25:36	2026-12-02 10:28:36		
+abl_gridonly_f4_s32	0	1	2026-12-02 10:25:56	2026-12-02 10:28:36		
+abl_gridonly_f4_s42	0	1	2026-12-02 10:26:16	2026-12-02 10:30:06		
+cgcnn_f4_s22	3	2	2026-12-02 10:27:06	2026-12-02 10:33:27		exit 3 from make_params.py: study COMPLETE < 100 (stop rule); retried once by runner, same result
+cgcnn_f4_s32	3	2	2026-12-02 10:27:26	2026-12-02 10:34:17		exit 3 from make_params.py: study COMPLETE < 100 (stop rule); retried once by runner, same result
+cgcnn_f4_s42	3	2	2026-12-02 10:27:46	2026-12-02 10:35:07		exit 3 from make_params.py: study COMPLETE < 100 (stop rule); retried once by runner, same result
+pmt_f0_s22	0	1	2026-12-02 10:28:36	2026-12-02 10:36:37		*.ckpt deleted after prediction (R05 procedure)
+pmt_f0_s32	0	1	2026-12-02 10:28:56	2026-12-02 10:36:37		*.ckpt deleted after prediction (R05 procedure)
+pmt_f0_s42	0	1	2026-12-02 10:29:16	2026-12-02 10:37:47		*.ckpt deleted after prediction (R05 procedure)
+pmt_f1_s22	0	1	2026-12-02 10:36:37	2026-12-02 10:44:39		*.ckpt deleted after prediction (R05 procedure)
+pmt_f1_s32	0	1	2026-12-02 10:36:57	2026-12-02 10:44:39		*.ckpt deleted after prediction (R05 procedure)
+pmt_f1_s42	0	1	2026-12-02 10:37:47	2026-12-02 10:45:49		*.ckpt deleted after prediction (R05 procedure)
+pmt_f2_s22	0	1	2026-12-02 10:44:39	2026-12-02 10:52:11		*.ckpt deleted after prediction (R05 procedure)
+pmt_f2_s32	0	1	2026-12-02 10:44:59	2026-12-02 10:52:11		*.ckpt deleted after prediction (R05 procedure)
+pmt_f2_s42	0	1	2026-12-02 10:45:49	2026-12-02 10:53:21		*.ckpt deleted after prediction (R05 procedure)
+pmt_f3_s22	0	1	2026-12-02 10:52:11	2026-12-02 10:59:32		*.ckpt deleted after prediction (R05 procedure)
+pmt_f3_s32	0	1	2026-12-02 10:52:31	2026-12-02 11:00:22		*.ckpt deleted after prediction (R05 procedure)
+pmt_f3_s42	0	1	2026-12-02 10:57:22	2026-12-02 11:05:12		*.ckpt deleted after prediction (R05 procedure)
+pmt_f4_s22	0	1	2026-12-02 10:58:12	2026-12-02 11:06:12		*.ckpt deleted after prediction (R05 procedure)
+pmt_f4_s32	0	1	2026-12-02 10:59:32	2026-12-02 11:07:12		*.ckpt deleted after prediction (R05 procedure)
+pmt_f4_s42	0	1	2026-12-02 11:00:22	2026-12-02 11:08:12		*.ckpt deleted after prediction (R05 procedure)

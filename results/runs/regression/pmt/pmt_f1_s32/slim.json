@@ -1,0 +1,12 @@
+{
+  "run": "pmt_f1_s32",
+  "best_ckpt": "results/runs/regression/pmt_checkpoints/pmt_f1_s32/pmt_f1_s32_seed32_from_pmtransformer/version_0/checkpoints/best.ckpt",
+  "weights": "results/runs/regression/pmt/pmt_f1_s32/best_weights.ckpt",
+  "weights_bytes": 344277211,
+  "deleted": [
+    "results/runs/regression/pmt_checkpoints/pmt_f1_s32/pmt_f1_s32_seed32_from_pmtransformer/version_0/checkpoints/last.ckpt",
+    "results/runs/regression/pmt_checkpoints/pmt_f1_s32/pmt_f1_s32_seed32_from_pmtransformer/version_0/checkpoints/epoch=11-step=708.ckpt",
+    "results/runs/regression/pmt_checkpoints/pmt_f1_s32/pmt_f1_s32_seed32_from_pmtransformer/version_0/checkpoints/best.ckpt"
+  ],
+  "free_gb_after": 29.81
+}

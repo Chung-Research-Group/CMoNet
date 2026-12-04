@@ -1,0 +1,4 @@
+지시 35: 회귀 쪽 재집계 대조 (2026-12-01 18:40, code/analyze.py --check_reg)
+- 13개 모델 x 지표 4개(ROC-AUC, accuracy, MCC, 친수성 recall) x 5 split: stageB/analysis_gcca/summary_tables/per_split.csv 와 차이 최대 5.0e-07 (저장값 소수 6자리 반올림) -> 일치.
+- CMoNet (GCCA) 0.884 (0.012) 일치.
+- Graph only: 2,674개 기준 저장값은 0.859 (0.007)이고 재집계도 0.859 (0.007). 지시서 예시의 0.862는 이전 Table S7(R59-5b) 공통 2,609개 평가값 0.862 (0.010)이다. 2,674개 기준값과는 다르지 않으므로 멈추지 않았다.

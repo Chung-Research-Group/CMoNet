@@ -1,0 +1,50 @@
+{
+  "run_name": "best_gate_f3_s42",
+  "seed": 42,
+  "auc_material": 0.8378,
+  "accuracy_material": 0.7681,
+  "f1_weighted_material": 0.7725,
+  "f1_macro_material": 0.7542,
+  "n_materials": 332,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8653,
+      "recall": 0.7661,
+      "f1": 0.8127,
+      "support": 218
+    },
+    "strong": {
+      "precision": 0.6331,
+      "recall": 0.7719,
+      "f1": 0.6957,
+      "support": 114
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.9186,
+      "recall": 0.8082,
+      "f1": 0.8599,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.6073,
+      "recall": 0.8056,
+      "f1": 0.6925,
+      "support": 144
+    }
+  },
+  "auc_structure": 0.8736,
+  "accuracy_structure": 0.8075,
+  "f1_weighted_structure": 0.8148,
+  "n_structures": 535,
+  "n_params": 1943862,
+  "n_params_by_branch": {
+    "graph_encoder": 1597744,
+    "grid_encoder": 97664,
+    "fusion_gate": 32896,
+    "volume_proj": 1024,
+    "fusion_mlp": 197248,
+    "heads": 17286
+  }
+}

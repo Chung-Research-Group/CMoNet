@@ -1,6 +1,6 @@
 This repository contains code and data adapted from CGCNN (https://github.com/txie-93/cgcnn):
-the charge-aware graph convolution in mefnet/models/graph_encoder.py, the Gaussian distance expansion and atom
-initializer in generate_graphs.py, and mefnet/data/atom_init.json.
+the charge-aware graph convolution in cmonet/models/graph_encoder.py, the Gaussian distance expansion and atom
+initializer in cmonet/features/generate_graphs.py, and cmonet/features/atom_init.json.
 
 CGCNN is distributed under the following license.
 

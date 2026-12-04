@@ -1,0 +1,10 @@
+model,variant,n_mean,n_std,auc_mean,auc_std,acc_mean,acc_std,mcc_mean,mcc_std,rec1_mean,rec1_std,rec0_mean,rec0_std,n_splits
+CMoNet (GCCA),(a) Ln/Y/Sc removed from test only,294.2,4.5497,0.8808,0.0101,0.8113,0.0107,0.5536,0.0304,0.6066,0.0709,0.9083,0.0252,5
+CMoNet (GCCA),"(b) Ln/Y/Sc removed from train, val and test",294.2,4.5497,0.8792,0.0081,0.8118,0.0088,0.5591,0.027,0.6228,0.087,0.9017,0.0382,5
+CMoNet (GCCA),full test (reference),331.8,0.8367,0.8837,0.0124,0.8095,0.0132,0.5704,0.0277,0.6436,0.0536,0.8974,0.0279,5
+CMoNet (Mean),(a) Ln/Y/Sc removed from test only,294.2,4.5497,0.8693,0.0086,0.7993,0.0173,0.5437,0.0512,0.6651,0.1178,0.8633,0.0448,5
+CMoNet (Mean),"(b) Ln/Y/Sc removed from train, val and test",294.2,4.5497,0.8619,0.0161,0.7876,0.0186,0.5075,0.0601,0.6112,0.0952,0.8712,0.0345,5
+CMoNet (Mean),full test (reference),331.8,0.8367,0.8696,0.0127,0.7965,0.0169,0.5541,0.0533,0.6915,0.1157,0.8515,0.0361,5
+Graph only,(a) Ln/Y/Sc removed from test only,294.2,4.5497,0.859,0.0109,0.7758,0.0264,0.496,0.0494,0.6206,0.0767,0.8494,0.0274,5
+Graph only,"(b) Ln/Y/Sc removed from train, val and test",294.2,4.5497,0.8663,0.0072,0.8006,0.0121,0.5443,0.0213,0.666,0.0663,0.8651,0.045,5
+Graph only,full test (reference),331.8,0.8367,0.8585,0.0068,0.7764,0.0293,0.5155,0.0484,0.6453,0.0724,0.8461,0.0338,5

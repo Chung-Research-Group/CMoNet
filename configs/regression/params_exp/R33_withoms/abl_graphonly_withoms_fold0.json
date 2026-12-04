@@ -1,0 +1,20 @@
+{
+  "fixed_params": {
+    "n_strong": 1225,
+    "n_weak": 2363
+  },
+  "best_params": {
+    "lr": 0.0004984898419110423,
+    "weight_decay": 0.006067197219591584,
+    "batch_size": 128,
+    "dropout": 0.1,
+    "embed_dim": 128,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 3,
+    "graph_hidden_dim": 512,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final/tuneB_T4_nogrid_f0.json",
+  "split_file": "data/splits/split_withOMS_cn/cv5_folds_reg/split_fold0.json"
+}

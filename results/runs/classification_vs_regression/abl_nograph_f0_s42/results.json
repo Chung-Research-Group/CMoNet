@@ -1,0 +1,48 @@
+{
+  "run_name": "abl_nograph_f0_s42",
+  "seed": 42,
+  "auc_material": 0.784,
+  "accuracy_material": 0.7069,
+  "f1_weighted_material": 0.7122,
+  "f1_macro_material": 0.6915,
+  "n_materials": 331,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8105,
+      "recall": 0.7163,
+      "f1": 0.7605,
+      "support": 215
+    },
+    "strong": {
+      "precision": 0.5674,
+      "recall": 0.6897,
+      "f1": 0.6226,
+      "support": 116
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.8665,
+      "recall": 0.7801,
+      "f1": 0.821,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.5301,
+      "recall": 0.6736,
+      "f1": 0.5933,
+      "support": 144
+    }
+  },
+  "auc_structure": 0.8018,
+  "accuracy_structure": 0.7514,
+  "f1_weighted_structure": 0.7597,
+  "n_structures": 535,
+  "n_params": 411526,
+  "n_params_by_branch": {
+    "grid_encoder": 260864,
+    "volume_proj": 512,
+    "fusion_mlp": 82816,
+    "heads": 67334
+  }
+}

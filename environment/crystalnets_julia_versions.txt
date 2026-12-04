@@ -1,0 +1,4 @@
+Status `$CMONET_ROOT/not_released/crystalnets/proj/Project.toml`
+  [7952bbbe] CrystalNets v1.2.0
+julia version 1.11.9
+julia tarball sha256 b36363356d7a05eaf8b7b9e7a91c710f6bd3d2940be4d4e6d14b9a9f2927de35; JULIA_DEPOT_PATH=not_released/crystalnets/depot (no ~/.julia use)

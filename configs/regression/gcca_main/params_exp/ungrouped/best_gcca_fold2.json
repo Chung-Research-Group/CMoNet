@@ -1,0 +1,22 @@
+{
+  "fixed_params": {
+    "n_strong": 504,
+    "n_weak": 1368
+  },
+  "best_params": {
+    "lr": 0.00014018991745190246,
+    "weight_decay": 0.002977486876752076,
+    "batch_size": 128,
+    "dropout": 0.15,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 256,
+    "n_conv": 3,
+    "graph_hidden_dim": 128,
+    "grid_hidden_dim": 512,
+    "n_attn_heads": 8,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final2/tuneB_T2_gcca_f2.json",
+  "split_file": "data/splits/split_other/ungrouped/split_fold2.json"
+}

@@ -1,0 +1,20 @@
+{
+  "fixed_params": {
+    "n_strong": 503,
+    "n_weak": 1369
+  },
+  "best_params": {
+    "lr": 0.00015117250515027305,
+    "weight_decay": 0.0013927619166558118,
+    "batch_size": 256,
+    "dropout": 0.1,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 128,
+    "atom_fea_len": 64,
+    "n_conv": 4,
+    "graph_hidden_dim": 512,
+    "charge_embed_dim": 16
+  },
+  "source": "configs/regression/params_final/tuneB_T7_graphonly_nochg_f2.json",
+  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold2.json"
+}

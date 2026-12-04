@@ -1,0 +1,10 @@
+model,n_units,auc,ci_lo,ci_hi
+Look-up (same-group train+val hydrophilic fraction),715,0.9323,0.8995,0.9587
+"CMoNet (GCCA), ungrouped",715,0.9447,,
+"CMoNet (GCCA), group-based",715,0.8916,,
+"PMTransformer, ungrouped",715,0.9512,,
+"PMTransformer, group-based",715,0.8455,,
+"CGCNN, ungrouped",715,0.8413,,
+"CGCNN, group-based",715,0.7892,,
+"MOFormer, ungrouped",617,0.8618,,
+"MOFormer, group-based",617,0.743,,

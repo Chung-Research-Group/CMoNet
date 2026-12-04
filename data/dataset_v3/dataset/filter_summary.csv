@@ -1,0 +1,20 @@
+stage,item,evaluated,not_evaluated,failed,passed,removed,unique_removed,remaining
+Stage1,MOFClassifier,8855.0,1.0,1882.0,6973.0,1883.0,740.0,
+Stage1,MOSAEC,8853.0,3.0,1514.0,7339.0,1517.0,373.0,
+Stage1,MOFChecker,8853.0,3.0,8.0,8845.0,11.0,4.0,
+Stage1,Chen-Manz,8853.0,3.0,0.0,8853.0,3.0,0.0,
+Stage2,none,,,,,1221.0,,
+Stage2,unknown,,,,,240.0,,
+Stage2,KH_1,,,,,1.0,,
+Stage2,eq_none,,,,,0.0,,
+Stage3,hasOMS==Yes,,,,,2458.0,,
+cascade,입력,,,,,0.0,,8856.0
+cascade,Stage1 error,,,,,2262.0,,6594.0
+cascade,Stage2 unlabeled,,,,,1462.0,,5132.0
+cascade,Stage3 OMS,,,,,2458.0,,2674.0
+Stage4,id_prop_withOMS_quaternary.csv,,,,,,,5132.0
+Stage4,id_prop_withOMS_binary.csv,,,,,,,5132.0
+Stage4,id_prop_noOMS_quaternary.csv,,,,,,,2674.0
+Stage4,id_prop_noOMS_binary.csv,,,,,,,2674.0
+CIF,dataset_withOMS,,,,,0.0,,5132.0
+CIF,dataset_noOMS,,,,,0.0,,2674.0

@@ -1,0 +1,1 @@
+python 3.11.15 torch 2.6.0+cu124 cuda 12.4 cudnn 90100 sklearn 1.8.0 optuna 4.8.0 pymatgen 2026.4.16 numpy 2.4.4 pandas 3.0.2 scipy 1.17.1

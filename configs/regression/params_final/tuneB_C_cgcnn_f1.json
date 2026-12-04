@@ -1,0 +1,14 @@
+{
+  "best_params": {
+    "lr": 8.395197800158275e-05,
+    "weight_decay": 0.002968011373283306,
+    "batch_size": 32,
+    "atom_fea_len": 128,
+    "n_conv": 3,
+    "h_fea_len": 512,
+    "n_h": 3
+  },
+  "best_val_auc": 0.9182910981156596,
+  "source": "tuning/regression_studies/tuneB_C_cgcnn_f1/best_params.json",
+  "decision": "stored best"
+}

@@ -1,0 +1,22 @@
+model,seed,test_structures,test_units
+CMoNet (GCCA),22,591,454
+CMoNet (GCCA),32,591,454
+CMoNet (GCCA),42,591,454
+Graph only (PACMAN),22,591,454
+Graph only (PACMAN),32,591,454
+Graph only (PACMAN),42,591,454
+Graph only w/o charge,22,591,454
+Graph only w/o charge,32,591,454
+Graph only w/o charge,42,591,454
+CGCNN,22,591,454
+CGCNN,32,591,454
+CGCNN,42,591,454
+PMTransformer,22,591,454
+PMTransformer,32,591,454
+PMTransformer,42,591,454
+Descriptor RF,22,591,454
+Descriptor RF,32,591,454
+Descriptor RF,42,591,454
+CMoNet (Mean),22,591,454
+CMoNet (Mean),32,591,454
+CMoNet (Mean),42,591,454

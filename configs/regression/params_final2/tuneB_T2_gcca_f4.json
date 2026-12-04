@@ -1,0 +1,20 @@
+{
+  "best_params": {
+    "lr": 0.00029247552897740956,
+    "weight_decay": 0.0008817995442588387,
+    "batch_size": 64,
+    "dropout": 0.3,
+    "embed_dim": 256,
+    "fusion_hidden_dim": 256,
+    "atom_fea_len": 64,
+    "n_conv": 4,
+    "graph_hidden_dim": 128,
+    "grid_hidden_dim": 256,
+    "n_attn_heads": 2,
+    "charge_embed_dim": 16
+  },
+  "best_val_auc": 0.9286321155480035,
+  "source": "tuning/regression_studies/tuneB_T2_gcca_f4/study.db trial 162",
+  "decision": "filled study best",
+  "grad_accum": 1
+}

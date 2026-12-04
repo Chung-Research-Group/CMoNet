@@ -1,0 +1,9 @@
+{
+  "run": "pmt_f0_s22",
+  "best_ckpt": "configs/regression/bench_other_jobs/pmt_checkpoints/ungrouped/pmt_f0_s22/pmt_f0_s22_seed22_from_pmtransformer/version_0/checkpoints/best.ckpt",
+  "weights": "results/runs/regression/ungrouped_bench/pmt/pmt_f0_s22/best_weights.ckpt",
+  "weights_bytes": 344277211,
+  "verify_n": 535,
+  "verify_max_abs_diff": 8.881784197001252e-16,
+  "verify_ok": true
+}

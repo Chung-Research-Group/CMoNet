@@ -1,0 +1,5 @@
+,skip_count_share,skip_count_share,skip_time_share_all30,skip_time_share_all30,skip_time_share_measured23,skip_time_share_measured23
+,mean,std,mean,std,mean,std
+target,,,,,,
+0.9,0.2919,0.024,0.5854,0.0409,0.5933,0.0432
+0.95,0.2071,0.0155,0.4382,0.0215,0.4462,0.0219

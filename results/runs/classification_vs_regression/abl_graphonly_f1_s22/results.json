@@ -1,0 +1,47 @@
+{
+  "run_name": "abl_graphonly_f1_s22",
+  "seed": 22,
+  "auc_material": 0.8323,
+  "accuracy_material": 0.7229,
+  "f1_weighted_material": 0.7301,
+  "f1_macro_material": 0.7154,
+  "n_materials": 332,
+  "per_class_material": {
+    "weak": {
+      "precision": 0.8802,
+      "recall": 0.6712,
+      "f1": 0.7617,
+      "support": 219
+    },
+    "strong": {
+      "precision": 0.5636,
+      "recall": 0.823,
+      "f1": 0.6691,
+      "support": 113
+    }
+  },
+  "per_class_structure": {
+    "weak": {
+      "precision": 0.9099,
+      "recall": 0.7494,
+      "f1": 0.8219,
+      "support": 391
+    },
+    "strong": {
+      "precision": 0.5377,
+      "recall": 0.7972,
+      "f1": 0.6423,
+      "support": 143
+    }
+  },
+  "auc_structure": 0.8508,
+  "accuracy_structure": 0.7622,
+  "f1_weighted_structure": 0.7738,
+  "n_structures": 534,
+  "n_params": 1127346,
+  "n_params_by_branch": {
+    "graph_encoder": 994608,
+    "fusion_mlp": 66432,
+    "heads": 66306
+  }
+}
