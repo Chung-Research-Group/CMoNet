@@ -7,3 +7,11 @@ paper/_build_final/
 .downloads/
 __pycache__/
 *.pyc
+data/graphs/
+data/grids/
+data/grids_stats.csv
+data/grids_failed.csv
+data/split/
+data/split_random/
+results/train/
+results/tune/
