@@ -1,0 +1,155 @@
+"""Back end of the CMoNet app: partial charges, graph and grid, prediction with the 15 trained models, and the data
+for the potential-field plots. Used by app/app.py; can also be used without Streamlit."""
+import hashlib
+import importlib.util
+import io
+import os
+import re
+import shutil
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault('CMONET_ROOT', str(ROOT))
+sys.path.insert(0, str(ROOT / 'cmonet'))
+import engine as E  # noqa: E402
+import torch  # noqa: E402
+
+
+def _load(name, rel):
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+GRAPHS = _load('cmonet_generate_graphs', 'cmonet/features/generate_graphs.py')
+GRIDS = _load('cmonet_generate_grids', 'cmonet/features/generate_grids_fixed05.py')
+ARI = GRAPHS.AtomInitializer(str(ROOT / 'cmonet/features/atom_init.json'))
+GDF = GRAPHS.GaussianDistance(dmin=0, dmax=8.0, step=0.2)
+RUNS = sorted((ROOT / 'results/runs/regression/group').glob('best_gcca_f*_s*'))
+THRESHOLD = E.THRESHOLD
+
+
+def safe_id(name):
+    """File-name-safe structure id from an uploaded file name."""
+    stem = Path(name).stem
+    return re.sub(r'[^A-Za-z0-9_.\-\[\]]+', '_', stem) or 'structure'
+
+
+def has_charges(cif_text):
+    return re.search(r'^\s*_atom_site_charge\b', cif_text, flags=re.M) is not None
+
+
+def pacman_available():
+    return importlib.util.find_spec('PACMANCharge') is not None
+
+
+def assign_pacman(cif_path):
+    """PACMAN DDEC6 charges (neutral, with atom typing). Returns the path of <name>_pacman.cif."""
+    if not pacman_available():
+        raise RuntimeError('this CIF has no _atom_site_charge and PACMAN is not installed (pip install PACMAN-charge)')
+    with redirect_stdout(io.StringIO()):
+        from PACMANCharge import pmcharge
+        pmcharge.predict(cif_file=str(cif_path), charge_type='DDEC6', digits=10, atom_type=True, neutral=True,
+                         keep_connect=True)
+    out = Path(str(cif_path)[:-4] + '_pacman.cif')
+    if not out.exists():
+        raise RuntimeError('PACMAN did not write a charged CIF')
+    return out
+
+
+def featurize(cif_path, sid, work):
+    """Graph and grid of one charged CIF in <work>/graphs and <work>/grids. Returns the grid statistics."""
+    g = Path(work) / 'graphs'
+    r = Path(work) / 'grids'
+    g.mkdir(parents=True, exist_ok=True)
+    r.mkdir(parents=True, exist_ok=True)
+    np.savez(g / f'{sid}.npz', **GRAPHS.process_cif(str(cif_path), ARI, GDF, 12, 8.0, strict=True))
+    _, _, stats = GRIDS.build_one(str(cif_path), str(r / f'{sid}.npz'))
+    return stats
+
+
+def load_models(device='cpu'):
+    """The 15 trained CMoNet (GCCA) models with the grid statistics of their training sets."""
+    if not RUNS:
+        raise RuntimeError(f'no trained models in {ROOT / "results/runs/regression/group"}')
+    return [(r.name,) + E.load_run(str(r), torch.device(device))[:3] for r in RUNS]
+
+
+def predict(models, ids, work, device='cpu'):
+    """{id: (mean, std, [15 predictions])} of log10 K_H."""
+    groups = E.read_groups(None, ids)
+    per = {i: [] for i in ids}
+    for name, model, config, stats in models:
+        config.graph_dir, config.grid_dir = str(Path(work) / 'graphs'), str(Path(work) / 'grids')
+        config.batch_size, config.num_workers = 4, 0
+        pr = E.predict_loader(model, E.make_loader(ids, {}, groups, config, stats, False, THRESHOLD),
+                              torch.device(device))
+        for i, p in zip(pr.id, pr.log10_KH_pred):
+            per[i].append(float(p))
+    return {i: (float(np.mean(v)), float(np.std(v, ddof=1)), v) for i, v in per.items()}
+
+
+def structure_for_plot(cif_path):
+    """Cartesian coordinates (A), element symbols, partial charges, and lattice matrix of a CIF."""
+    s, q = GRIDS.G.load_structure_and_charges(str(cif_path))
+    return s.cart_coords, [sp.symbol for sp in s.species], np.asarray(q, float), np.asarray(s.lattice.matrix)
+
+
+def potential_points(grid_file, max_points=20000, seed=0):
+    """Cartesian positions (A) and potential (V) of the accessible grid points, subsampled to max_points."""
+    z = np.load(grid_file)
+    acc, phi, lat, n = z['accessible'], z['grid'][0], z['lattice'], z['n']
+    idx = np.argwhere(acc)
+    if len(idx) > max_points:
+        idx = idx[np.random.default_rng(seed).choice(len(idx), max_points, replace=False)]
+    frac = idx / n[None, :]          # fixed_fractional_points: point i at fraction i / n
+    return frac @ lat, phi[tuple(idx.T)], int(acc.sum()), int(acc.size)
+
+
+def potential_volume(grid_file, spacing=0.3, max_points=200_000):
+    """Potential and accessibility resampled onto a regular Cartesian grid over the bounding box of the unit cell, for
+    isosurface and volume rendering. Periodic trilinear interpolation in fractional coordinates; points outside the
+    cell get phi = 0 and accessibility 0. Returns x, y, z, phi (V), acc (0-1), lattice."""
+    from scipy.ndimage import map_coordinates
+    z = np.load(grid_file)
+    phi_g, acc_g, lat, n = z['grid'][0].astype(np.float64), z['accessible'].astype(np.float64), z['lattice'], z['n']
+    corners = np.array([[i, j, k] for i in (0, 1) for j in (0, 1) for k in (0, 1)], float) @ lat
+    lo, hi = corners.min(0), corners.max(0)
+    h = max(spacing, (np.prod(hi - lo) / max_points) ** (1 / 3))
+    axes = [np.arange(lo[d], hi[d] + h / 2, h) for d in range(3)]
+    X, Y, Z = np.meshgrid(*axes, indexing='ij')
+    cart = np.stack([X.ravel(), Y.ravel(), Z.ravel()], axis=1)
+    frac = cart @ np.linalg.inv(lat)
+    inside = np.all((frac >= -1e-9) & (frac < 1 + 1e-9), axis=1)
+    coords = (np.mod(frac, 1.0) * n[None, :]).T
+    phi = map_coordinates(phi_g, coords, order=1, mode='grid-wrap')
+    acc = map_coordinates(acc_g, coords, order=1, mode='grid-wrap')
+    phi[~inside] = 0.0
+    acc[~inside] = 0.0
+    phi = np.where(acc >= 0.5, phi, 0.0)       # framework interior: no potential shown
+    return X.ravel(), Y.ravel(), Z.ravel(), phi, acc, lat
+
+
+def potential_slice(grid_file, axis, index):
+    """2D potential (V) of one grid plane; inaccessible points are NaN."""
+    z = np.load(grid_file)
+    phi = np.where(z['accessible'], z['grid'][0], np.nan)
+    return np.take(phi, index, axis=axis), z['n']
+
+
+def file_hash(data):
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def new_workdir():
+    return tempfile.mkdtemp(prefix='cmonet_app_')
+
+
+def remove_workdir(path):
+    shutil.rmtree(path, ignore_errors=True)
