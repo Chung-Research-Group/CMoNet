@@ -17,7 +17,7 @@ from pymatgen.core import Structure
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core  # noqa: E402
 
-st.set_page_config(page_title='CMoNet', page_icon=str(Path(__file__).resolve().parent / 'assets' / 'icon.png'),
+st.set_page_config(page_title='CMoNet', page_icon=str(Path(__file__).resolve().parent / 'assets' / 'favicon.png'),
                    layout='centered', initial_sidebar_state='collapsed')
 
 BLUE, ORANGE, INK, MUTED, LINE = '#2563eb', '#d97706', '#1f2937', '#6b7280', '#e5e7eb'
@@ -43,6 +43,11 @@ def workdir():
 
 MAX_ATOMS = int(os.environ.get('CMONET_APP_MAX_ATOMS', 2000))  # memory of free hosting (about 2.7 GB)
 MAX_FILES = 5
+def num(v):
+    """Two decimals with a true minus sign (U+2212)."""
+    return f'{v:.2f}'.replace('-', '\u2212')
+
+
 MEANING = {'Hydrophobic': 'weak affinity for water at low humidity',
            'Hydrophilic': 'strong affinity for water at low humidity'}
 
@@ -243,12 +248,13 @@ def slice_figure(res, axis, index):
 @st.fragment
 def structure_panel(res):
     """Structure view; its toggles rerun only this panel."""
-    chart = st.empty()
+    bonds = st.session_state.get('mof_bonds', True)        # chart first, toggles below: no layout jump
+    charge = st.session_state.get('mof_charge', False)
+    st.plotly_chart(structure_figure(res, bonds, 'Partial charge' if charge else 'Element', height=300),
+                    width='stretch', config={'displayModeBar': False}, key='mof_chart')
     t1, t2 = st.columns(2)
-    bonds = t1.toggle('Bonds', True, key='mof_bonds')
-    charge = t2.toggle('Charge colours', False, key='mof_charge')
-    chart.plotly_chart(structure_figure(res, bonds, 'Partial charge' if charge else 'Element', height=300),
-                       width='stretch', config={'displayModeBar': False})
+    t1.toggle('Bonds', True, key='mof_bonds')
+    t2.toggle('Charge colours', False, key='mof_charge')
 
 
 @st.fragment
@@ -281,7 +287,6 @@ def potential_panel(res):
 import base64  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
-ICON = base64.b64encode((ASSETS / 'icon.png').read_bytes()).decode()
 st.markdown(f'''<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSidebar"],
 [data-testid="collapsedControl"], footer {{display: none !important;}}
@@ -308,7 +313,7 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
   line-height:1.7;}}
 .cm-foot a {{color:{MUTED};}}
 </style>
-<div class="cm-head"><img src="data:image/png;base64,{ICON}"/><div>
+<div class="cm-head"><div>
 <div class="cm-title">CMoNet</div>
 <div class="cm-sub"><b>C</b>harge-aware <b>M</b>ulti-m<b>o</b>dal neural <b>Net</b>work</div></div></div>
 <div class="cm-tag">Hydrophilic or hydrophobic? Predict it for a MOF from its CIF.</div>
@@ -380,7 +385,9 @@ if len(results) > 1:
         rows.append({'Structure': r['file'], 'Prediction': label + (' (borderline)' if borderline else ''),
                      'log10 K_H (mmol/g/Pa)': round(r['log10_KH'], 2), 'Model spread (std)': round(r['std'], 2), 'Models agreeing': f'{agree}/15'})
     table = pd.DataFrame(rows)
-    st.dataframe(table, hide_index=True, width='stretch')
+    shown = table.copy()
+    shown[shown.columns[2]] = shown[shown.columns[2]].map(num)   # true minus sign on screen; CSV stays numeric
+    st.dataframe(shown, hide_index=True, width='stretch')
     res = next(r for r in ok if r['file'] == st.selectbox('Show details for', [r['file'] for r in ok]))
 else:
     res = ok[0]
@@ -397,15 +404,15 @@ if res['notes']:
 e = res['entry']
 if e:
     u = unseen(res)
-    lines.append(f'<div class="cm-line cm-info">ⓘ In the training data · simulated {e["log10_KH_sim"]:.2f} · '
-                 f'models that did not see it: {u:.2f}</div>')
+    lines.append(f'<div class="cm-line cm-info">ⓘ In the training data · simulated {num(e["log10_KH_sim"])} · '
+                 f'models that did not see it: {num(u)}</div>')
 with st.container(border=True):
     left, right = st.columns([1.1, 1], gap='medium')
     left.markdown(
         f'<div class="cm-file">{res["file"]}</div>'
         f'<div class="cm-class" style="color:{color}">{label}</div>'
         f'<div class="cm-mean">{MEANING[label]}</div>'
-        f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{res["log10_KH"]:.2f}</b> ± {res["std"]:.2f} '
+        f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{num(res["log10_KH"])}</b> ± {res["std"]:.2f} '
         f'<span>mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div>'
         f'<span class="cm-chip">{agree}/15 models agree</span><span class="cm-chip">charges: {res["charges"]}</span>'
         + ''.join(lines), unsafe_allow_html=True)
