@@ -283,13 +283,14 @@ def potential_panel(res):
             x, y, z, rel, acc, ref = volume_data(res['grid'])
             pore_vals = np.abs(rel[acc >= 0.5])
             top = float(np.percentile(pore_vals, 99)) if pore_vals.size else 0.1
-            a, b, c = st.columns([1.2, 2, 1.4])
-            mode = a.radio('View', ['Isosurfaces', 'Volume'], label_visibility='collapsed')
-            level = b.slider('|Δφ| (V)', 0.0, round(max(top, 0.02), 3),
-                             round(float(np.percentile(pore_vals, 80)) if pore_vals.size else 0.05, 3),
-                             step=0.005, disabled=mode != 'Isosurfaces')
-            show_atoms = c.toggle('Atoms', True, key='pot_atoms')
-            show_bonds = c.toggle('Bonds', True, key='pot_bonds')
+            with st.container(horizontal=True, vertical_alignment='center', gap='large'):
+                mode = st.radio('View', ['Isosurfaces', 'Volume'], horizontal=True, label_visibility='collapsed',
+                                key='pot_mode')
+                show_atoms = st.toggle('Atoms', True, key='pot_atoms')
+                show_bonds = st.toggle('Bonds', True, key='pot_bonds')
+            level = st.slider('Isosurface level |Δφ| (V)', 0.0, round(max(top, 0.02), 3),
+                              round(float(np.percentile(pore_vals, 80)) if pore_vals.size else 0.05, 3),
+                              step=0.005, disabled=mode != 'Isosurfaces')
             with st.spinner('Processing… drawing the 3D potential'):
                 fig3d = field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds)
                 st.plotly_chart(fig3d, width='stretch', key='pot3d')
@@ -345,6 +346,7 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
 [data-testid="stWidgetLabel"] p {{font-size:1.02rem !important; font-weight:600;}}
 [data-testid="stExpander"] summary p {{font-size:1.06rem !important; font-weight:600; color:{INK};}}
 [data-testid="stTab"] p {{font-size:0.98rem !important;}}
+[data-testid="stCheckbox"] label p, [data-testid="stRadio"] [role="radiogroup"] label p {{font-size:1rem !important; font-weight:500 !important; color:{INK};}}
 .cm-warn {{color:#92400e; font-weight:600;}}
 .cm-info {{color:#1e3a5f;}}
 .cm-foot {{font-size:0.84rem; color:{MUTED}; border-top:1px solid {LINE}; margin-top:32px; padding-top:12px;
