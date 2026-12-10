@@ -123,17 +123,18 @@ def volume_data(grid_file):
     pore = acc >= 0.5
     ref = float(phi[pore].mean()) if pore.any() else 0.0
     rel = np.where(pore, phi - ref, 0.0)           # potential relative to the pore mean; 0 in the framework
-    return x, y, z, rel, acc, ref
+    f = lambda v: np.asarray(v, dtype=np.float32)  # smaller payload to the browser
+    return f(x), f(y), f(z), f(rel), f(acc), ref
 
 
 def atom_traces(res, atom_color):
     xyz, sym, q, lat = core.structure_for_plot(res['cif'])
     if atom_color == 'Element':
         colors = [ELEMENT_COLORS.get(s, '#b0b0b0') for s in sym]
-        marker = dict(size=5, color=colors, line=dict(color='#333', width=0.5))
+        marker = dict(size=3.2, color=colors, line=dict(color='#333', width=0.3))
     else:
         ql = float(np.max(np.abs(q))) or 1.0
-        marker = dict(size=5, color=q, colorscale='RdBu_r', cmin=-ql, cmax=ql, line=dict(color='#333', width=0.5),
+        marker = dict(size=3.2, color=q, colorscale='RdBu_r', cmin=-ql, cmax=ql, line=dict(color='#333', width=0.3),
                       colorbar=dict(title='q (e)', thickness=14, len=0.6, x=1.12))
     return [cell_edges(lat), go.Scatter3d(
         x=xyz[:, 0], y=xyz[:, 1], z=xyz[:, 2], mode='markers', name='atoms', marker=marker,
@@ -154,7 +155,7 @@ def bond_trace(xyz, sym):
         x += [xyz[a, 0], xyz[b, 0], None]
         y += [xyz[a, 1], xyz[b, 1], None]
         z += [xyz[a, 2], xyz[b, 2], None]
-    return go.Scatter3d(x=x, y=y, z=z, mode='lines', line=dict(color='#9aa3ad', width=3), hoverinfo='skip',
+    return go.Scatter3d(x=x, y=y, z=z, mode='lines', line=dict(color='#7b8591', width=4), hoverinfo='skip',
                         showlegend=False)
 
 
@@ -233,6 +234,44 @@ def slice_figure(res, axis, index):
     return fig
 
 
+
+@st.fragment
+def structure_panel(res):
+    """Structure view; its toggles rerun only this panel."""
+    chart = st.empty()
+    t1, t2 = st.columns(2)
+    bonds = t1.toggle('Bonds', True, key='mof_bonds')
+    charge = t2.toggle('Charge colours', False, key='mof_charge')
+    chart.plotly_chart(structure_figure(res, bonds, 'Partial charge' if charge else 'Element', height=300),
+                       width='stretch', config={'displayModeBar': False})
+
+
+@st.fragment
+def potential_panel(res):
+    """Potential views; drawn only on request (the 3D view is several MB)."""
+    t3d, tslice = st.tabs(['3D', 'Slice'])
+    with t3d:
+        if st.toggle('Show 3D view (may take a few seconds)', False, key='pot_show'):
+            x, y, z, rel, acc, ref = volume_data(res['grid'])
+            pore_vals = np.abs(rel[acc >= 0.5])
+            top = float(np.percentile(pore_vals, 99)) if pore_vals.size else 0.1
+            a, b, c = st.columns([1.2, 2, 1.4])
+            mode = a.radio('View', ['Isosurfaces', 'Volume'], label_visibility='collapsed')
+            level = b.slider('|Δφ| (V)', 0.0, round(max(top, 0.02), 3),
+                             round(float(np.percentile(pore_vals, 80)) if pore_vals.size else 0.05, 3),
+                             step=0.005, disabled=mode != 'Isosurfaces')
+            show_atoms = c.toggle('Atoms', True, key='pot_atoms')
+            show_bonds = c.toggle('Bonds', True, key='pot_bonds')
+            st.plotly_chart(field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds),
+                            width='stretch')
+    with tslice:
+        n = np.load(res['grid'])['n']
+        a, b = st.columns([1, 3])
+        axis = 'abc'.index(a.radio('Normal to', ['a', 'b', 'c'], index=2, horizontal=True))
+        index = b.slider('Plane', 0, int(n[axis]) - 1, int(n[axis]) // 2)
+        st.plotly_chart(slice_figure(res, axis, index), width='stretch')
+
+
 # ---------------------------------------------------------------- page
 import base64  # noqa: E402
 
@@ -243,21 +282,24 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
 [data-testid="collapsedControl"], footer {{display: none !important;}}
 .block-container {{max-width: 940px; padding-top: 2.4rem; padding-bottom: 2rem;}}
 .cm-head {{display:flex; align-items:center; gap:14px;}}
-.cm-head img {{width:52px; height:52px;}}
-.cm-title {{font-size:1.9rem; font-weight:750; color:{INK}; line-height:1.0;}}
-.cm-sub {{font-size:0.92rem; color:{MUTED}; margin-top:4px;}}
+.cm-head img {{width:80px; height:80px;}}
+.cm-title {{font-size:2.4rem; font-weight:750; color:{INK}; line-height:1.0;}}
+.cm-sub {{font-size:1.08rem; color:{MUTED}; margin-top:4px;}}
 .cm-sub b {{color:{INK};}}
-.cm-tag {{font-size:1.05rem; color:{INK}; margin:18px 0 10px 0;}}
+.cm-tag {{font-size:1.25rem; font-weight:600; color:{INK}; margin:18px 0 10px 0;}}
 .cm-file {{font-size:0.85rem; color:{MUTED}; word-break:break-all;}}
 .cm-class {{font-size:2.1rem; font-weight:750; line-height:1.15; margin-top:2px;}}
-.cm-value {{font-size:1.1rem; color:{INK}; margin-top:2px;}}
+.cm-value {{font-size:1.3rem; color:{INK}; margin-top:2px;}}
 .cm-value span {{color:{MUTED}; font-size:0.8em;}}
-.cm-chip {{display:inline-block; font-size:0.8rem; padding:2px 9px; border-radius:999px; background:#f3f4f6;
+.cm-chip {{display:inline-block; font-size:0.92rem; padding:3px 11px; border-radius:999px; background:#f3f4f6;
   color:{INK}; margin:10px 6px 0 0;}}
-.cm-line {{font-size:0.86rem; margin-top:8px;}}
-.cm-warn {{color:#92400e;}}
+.cm-line {{font-size:1rem; margin-top:8px;}}
+.cm-mean {{font-size:1.05rem; color:{INK}; margin-top:2px;}}
+.cm-note {{font-size:0.98rem; color:{INK}; margin-top:6px;}}
+[data-testid="stWidgetLabel"] p {{font-size:1.02rem !important; font-weight:600;}}
+.cm-warn {{color:#92400e; font-weight:600;}}
 .cm-info {{color:#1e3a5f;}}
-.cm-foot {{font-size:0.78rem; color:{MUTED}; border-top:1px solid {LINE}; margin-top:32px; padding-top:12px;
+.cm-foot {{font-size:0.84rem; color:{MUTED}; border-top:1px solid {LINE}; margin-top:32px; padding-top:12px;
   line-height:1.7;}}
 .cm-foot a {{color:{MUTED};}}
 </style>
@@ -301,8 +343,8 @@ with st.container(border=True):
         st.warning(f'Only the first {MAX_FILES} files are used.')
         inputs = inputs[:MAX_FILES]
     h, b = st.columns([3, 1])
-    h.caption('Please remove solvent first: the model was trained on solvent-free (ASR) structures. '
-              'No charges in the file? We add them for you (PACMAN).')
+    h.markdown('<div class="cm-note"><b>Remove solvent first</b> — the model was trained on solvent-free (ASR) '
+               'structures.<br>No charges in the file? We add them for you (PACMAN).</div>', unsafe_allow_html=True)
     clicked = b.button('Predict', type='primary', disabled=not inputs, width='stretch')
 
 signature = tuple(core.file_hash(d) for _, d in inputs)
@@ -357,7 +399,7 @@ with st.container(border=True):
     left.markdown(
         f'<div class="cm-file">{res["file"]}</div>'
         f'<div class="cm-class" style="color:{color}">{label}</div>'
-        f'<div class="cm-file">{MEANING[label]}</div>'
+        f'<div class="cm-mean">{MEANING[label]}</div>'
         f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{res["log10_KH"]:.2f}</b> ± {res["std"]:.2f} '
         f'<span>mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div>'
         f'<span class="cm-chip">{agree}/15 models agree</span><span class="cm-chip">charges: {res["charges"]}</span>'
@@ -376,24 +418,18 @@ with st.container(border=True):
         fig.add_trace(go.Scatter(x=[e['log10_KH_sim']], y=[0.55], mode='markers', marker=dict(size=9, color=INK,
                                  symbol='x'), hovertemplate='simulated %{x:.2f}<extra></extra>'))
     fig.add_annotation(x=lo + 0.1, y=0.92, text='hydrophobic', showarrow=False, xanchor='left',
-                       font=dict(size=10, color=ORANGE))
+                       font=dict(size=13, color=ORANGE))
     fig.add_annotation(x=hi - 0.1, y=0.92, text='hydrophilic', showarrow=False, xanchor='right',
-                       font=dict(size=10, color=BLUE))
-    fig.update_layout(height=120, margin=dict(l=4, r=4, t=4, b=40), showlegend=False, plot_bgcolor='white',
+                       font=dict(size=13, color=BLUE))
+    fig.update_layout(height=135, margin=dict(l=4, r=4, t=4, b=40), showlegend=False, plot_bgcolor='white',
                       paper_bgcolor='white', yaxis=dict(visible=False, range=[-0.7, 1]),
-                      xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, tickfont=dict(size=10, color=MUTED),
+                      xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, tickfont=dict(size=12, color=INK),
                                  tickvals=[-6, -4, core.THRESHOLD, -2, 0],
-                                 title=dict(text='log₁₀ K_H  ·  dots: 15 models  ·  ◆ mean', font=dict(size=10, color=MUTED))))
+                                 title=dict(text='log₁₀ K_H  ·  dots: 15 models  ·  ◆ mean', font=dict(size=12, color=MUTED))))
     left.plotly_chart(fig, width='stretch', config={'displayModeBar': False})
 
     with right:
-        st.plotly_chart(structure_figure(res, st.session_state.get('mof_bonds', True),
-                                         st.session_state.get('mof_color', 'Element'), height=300),
-                        width='stretch', config={'displayModeBar': False})
-        t1, t2 = st.columns(2)
-        t1.toggle('Bonds', True, key='mof_bonds')
-        t2.toggle('Charge colours', False, key='mof_charge')
-        st.session_state['mof_color'] = 'Partial charge' if st.session_state.get('mof_charge') else 'Element'
+        structure_panel(res)
 
 csv = table if table is not None else pd.DataFrame([{'Structure': res['file'], 'Prediction': label,
                                                       'log10 K_H': round(res['log10_KH'], 3),
@@ -401,25 +437,7 @@ csv = table if table is not None else pd.DataFrame([{'Structure': res['file'], '
 st.download_button('Download CSV', csv.to_csv(index=False).encode(), 'cmonet_predictions.csv', 'text/csv')
 
 with st.expander('Pore electrostatic potential'):
-    t3d, tslice = st.tabs(['3D', 'Slice'])
-    with t3d:
-        x, y, z, rel, acc, ref = volume_data(res['grid'])
-        pore_vals = np.abs(rel[acc >= 0.5])
-        top = float(np.percentile(pore_vals, 99)) if pore_vals.size else 0.1
-        a, b, c = st.columns([1.2, 2, 1.4])
-        mode = a.radio('View', ['Isosurfaces', 'Volume'], label_visibility='collapsed')
-        level = b.slider('|Δφ| (V)', 0.0, round(max(top, 0.02), 3),
-                         round(float(np.percentile(pore_vals, 80)) if pore_vals.size else 0.05, 3),
-                         step=0.005, disabled=mode != 'Isosurfaces')
-        show_atoms = c.toggle('Atoms', True, key='pot_atoms')
-        show_bonds = c.toggle('Bonds', True, key='pot_bonds')
-        st.plotly_chart(field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds), width='stretch')
-    with tslice:
-        n = np.load(res['grid'])['n']
-        a, b = st.columns([1, 3])
-        axis = 'abc'.index(a.radio('Normal to', ['a', 'b', 'c'], index=2, horizontal=True))
-        index = b.slider('Plane', 0, int(n[axis]) - 1, int(n[axis]) // 2)
-        st.plotly_chart(slice_figure(res, axis, index), width='stretch')
+    potential_panel(res)
 
 with st.expander('15 model predictions'):
     st.dataframe(pd.DataFrame({'model': res['names'], 'log10 K_H': np.round(res['each'], 3)}), hide_index=True)
