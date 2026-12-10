@@ -71,8 +71,8 @@ def run_one(name, data):
     work = Path(workdir())
     sid = f'{core.safe_id(name)}_{key[:6]}'
     cif = work / f'{sid}.cif'
-    cif.write_bytes(data)
-    text = data.decode('utf-8', errors='replace')
+    text = core.clean_cif(data.decode('utf-8', errors='replace'))
+    cif.write_text(text)
     res = dict(file=name, id=sid, status='ok', charges='from the CIF', notes=[], entry=core.dataset_entry(name))
     try:
         n_atoms, notes = core.check_structure(text)

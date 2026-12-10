@@ -41,6 +41,17 @@ def safe_id(name):
     return re.sub(r'[^A-Za-z0-9_.\-\[\]]+', '_', stem) or 'structure'
 
 
+def clean_cif(cif_text):
+    """Keep only the data block that holds the atoms. Some tools (e.g. older PACMAN output) write an empty
+    'data_' block before the real one, which makes the charge reader look at the wrong block."""
+    parts = re.split(r'(?m)^(?=data_)', cif_text)
+    blocks = [p for p in parts if p.startswith('data_')]
+    if len(blocks) <= 1:
+        return cif_text
+    atoms = [p for p in blocks if re.search(r'(?m)^\s*_atom_site_fract_x', p)]
+    return parts[0] + atoms[0] if len(atoms) == 1 else cif_text
+
+
 def has_charges(cif_text):
     return re.search(r'^\s*_atom_site_charge\b', cif_text, flags=re.M) is not None
 
