@@ -320,9 +320,12 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
   margin:-6px 0 4px 0;}}
 .cm-legend span {{margin-right:14px;}}
 .cm-legend span:last-child {{margin-right:0;}}
-.st-key-restart button {{min-height:30px; height:30px; padding:0 12px;}}
-.st-key-csv_dl button {{min-height:30px; height:30px; padding:0 12px; font-size:13px; border:1px solid #d1d5db; border-radius:6px; background:white;}}
-.st-key-csv_dl button p {{font-size:13px;}}
+.st-key-csv_dl button, .st-key-restart button {{min-height:42px; height:42px; padding:0 18px; border-radius:8px;
+  border:1.5px solid {INK}; background:white; color:{INK};}}
+.st-key-csv_dl button p, .st-key-restart button p {{font-size:15px; font-weight:600;}}
+.st-key-csv_dl button:hover, .st-key-restart button:hover {{background:#f3f4f6; border-color:{BLUE}; color:{BLUE};}}
+.st-key-csv_dl button span[data-testid="stIconMaterial"], .st-key-restart button span[data-testid="stIconMaterial"]
+  {{font-size:20px;}}
 .cm-title {{font-size:2.4rem; font-weight:750; color:{INK}; line-height:1.0;}}
 .cm-sub {{font-size:1.08rem; color:{MUTED}; margin-top:4px;}}
 .cm-sub b {{color:{INK};}}
