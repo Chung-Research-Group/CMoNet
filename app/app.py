@@ -102,15 +102,6 @@ def verdict(res):
     return label, (BLUE if philic else ORANGE), agree, borderline
 
 
-def unseen(res):
-    """Mean prediction of the models that did not train on this structure (dataset structures only)."""
-    e = res['entry']
-    if not e:
-        return None
-    v = [p for n, p in zip(res['names'], res['each']) if f'_f{e["test_split"]}_' in n]
-    return float(np.mean(v)) if v else None
-
-
 def cell_edges(lat):
     corners = np.array([[i, j, k] for i in (0, 1) for j in (0, 1) for k in (0, 1)], float) @ lat
     pairs = [(0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 6), (3, 7), (4, 5), (4, 6), (5, 7), (6, 7)]
@@ -122,9 +113,9 @@ def cell_edges(lat):
                         showlegend=False)
 
 
-@st.cache_data(show_spinner='Building the 3D potential...')
+@st.cache_data(show_spinner='Processing… building the 3D potential')
 def volume_data(grid_file):
-    x, y, z, phi, acc, lat = core.potential_volume(grid_file)
+    x, y, z, phi, acc, lat = core.potential_volume(grid_file, spacing=0.4, max_points=60_000)  # lighter page
     pore = acc >= 0.5
     ref = float(phi[pore].mean()) if pore.any() else 0.0
     rel = np.where(pore, phi - ref, 0.0)           # potential relative to the pore mean; 0 in the framework
@@ -252,9 +243,9 @@ def structure_panel(res):
     charge = st.session_state.get('mof_charge', False)
     st.plotly_chart(structure_figure(res, bonds, 'Partial charge' if charge else 'Element', height=300),
                     width='stretch', config={'displayModeBar': False}, key='mof_chart')
-    t1, t2 = st.columns(2)
-    t1.toggle('Bonds', True, key='mof_bonds')
-    t2.toggle('Charge colours', False, key='mof_charge')
+    with st.container(horizontal=True, horizontal_alignment='center', gap='large'):
+        st.toggle('Bonds', True, key='mof_bonds')
+        st.toggle('Charge colours', False, key='mof_charge')
 
 
 @st.fragment
@@ -273,8 +264,9 @@ def potential_panel(res):
                              step=0.005, disabled=mode != 'Isosurfaces')
             show_atoms = c.toggle('Atoms', True, key='pot_atoms')
             show_bonds = c.toggle('Bonds', True, key='pot_bonds')
-            st.plotly_chart(field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds),
-                            width='stretch')
+            with st.spinner('Processing… drawing the 3D potential'):
+                fig3d = field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds)
+                st.plotly_chart(fig3d, width='stretch', key='pot3d')
     with tslice:
         n = np.load(res['grid'])['n']
         a, b = st.columns([1, 3])
@@ -407,10 +399,7 @@ if res['notes']:
                  ' — remove them and run again</div>')
 e = res['entry']
 if e:
-    u = unseen(res)
-    lines.append(f'<div class="cm-line cm-info"><b>ⓘ This MOF is in the training data</b><br>'
-                 f'<span>Simulated: <b>{num(e["log10_KH_sim"])}</b></span>'
-                 f'<span>Models that never saw it: <b>{num(u)}</b></span></div>')
+    lines.append('<div class="cm-line cm-info">ⓘ This MOF was in the training data</div>')
 with st.container(border=True):
     left, right = st.columns([1.1, 1], gap='medium')
     left.markdown(
@@ -427,30 +416,26 @@ with st.container(border=True):
     fig = go.Figure()
     fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor=ORANGE, opacity=0.08, line_width=0)
     fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor=BLUE, opacity=0.08, line_width=0)
-    fig.add_vline(x=core.THRESHOLD, line=dict(color=INK, width=1.2, dash='dash'))
+    fig.add_vline(x=core.THRESHOLD, line=dict(color=INK, width=1.8, dash='dash'))
     fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', name='each model (15)',
                              hovertemplate='one model: %{x:.2f}<extra></extra>',
                              marker=dict(size=8, color='#9ca3af', opacity=0.8)))
     fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', name='average',
                              hovertemplate='average: %{x:.2f}<extra></extra>',
                              marker=dict(size=16, color=color, symbol='diamond', line=dict(color='white', width=1))))
-    if e:
-        fig.add_trace(go.Scatter(x=[e['log10_KH_sim']], y=[0], mode='markers', name='simulated (GCMC)',
-                                 marker=dict(size=11, color=INK, symbol='x'),
-                                 hovertemplate='simulated: %{x:.2f}<extra></extra>'))
     fig.add_annotation(x=lo + 0.1, y=0.85, text='<b>hydrophobic</b>', showarrow=False, xanchor='left',
                        font=dict(size=13, color=ORANGE))
     fig.add_annotation(x=hi - 0.1, y=0.85, text='<b>hydrophilic</b>', showarrow=False, xanchor='right',
                        font=dict(size=13, color=BLUE))
-    fig.add_annotation(x=core.THRESHOLD + 0.08, y=-0.8, text='threshold −3', showarrow=False, xanchor='left',
-                       font=dict(size=11, color=INK))
+    fig.add_annotation(x=core.THRESHOLD + 0.08, y=-0.8, text='<b>threshold −3</b>', showarrow=False, xanchor='left',
+                       font=dict(size=13, color=INK))
     fig.update_layout(height=215, margin=dict(l=8, r=8, t=8, b=8), plot_bgcolor='white', paper_bgcolor='white',
                       showlegend=True,
                       legend=dict(orientation='h', x=0, y=-0.62, xanchor='left', yanchor='top',
-                                  font=dict(size=12, color=INK)),
+                                  font=dict(size=13, color=INK)),
                       yaxis=dict(visible=False, range=[-1.05, 1.15], fixedrange=True),
                       xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, fixedrange=True,
-                                 showline=True, linecolor=LINE, ticks='outside', tickcolor=LINE,
+                                 showline=True, linecolor=INK, linewidth=1.6, ticks='outside', tickcolor=INK, tickwidth=1.4, ticklen=5,
                                  tickfont=dict(size=13, color=INK), dtick=1,
                                  title=dict(text='Predicted log<sub>10</sub> K<sub>H</sub> (mmol g<sup>−1</sup> Pa<sup>−1</sup>)',
                                             font=dict(size=14, color=INK), standoff=6)))
