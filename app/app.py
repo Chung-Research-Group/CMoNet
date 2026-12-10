@@ -48,6 +48,11 @@ def num(v):
     return f'{v:.2f}'.replace('-', '\u2212')
 
 
+def start_over():
+    st.session_state['round'] = st.session_state.get('round', 0) + 1
+    st.session_state.pop('ran', None)
+
+
 def model_name(n):
     m = re.search(r'_f(\d)_s(\d+)', n)
     return f'split {m.group(1)} · seed {m.group(2)}' if m else n
@@ -306,8 +311,11 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
 .cm-head img {{height:84px; width:auto; border-radius:10px;}}
 @media (max-width: 640px) {{ .cm-head img {{display:none;}} }}
 .cm-info span {{white-space:nowrap; margin-right:14px;}}
-.cm-legend {{display:flex; align-items:center; gap:6px; font-size:13px; color:#374151; margin:-6px 0 0 10px;}}
+.cm-legend {{display:flex; align-items:center; justify-content:center; gap:6px; font-size:13px; color:#374151;
+  margin:-6px 0 4px 0;}}
 .cm-legend span {{margin-right:14px;}}
+.cm-legend span:last-child {{margin-right:0;}}
+.st-key-restart button {{min-height:30px; height:30px; padding:0 12px;}}
 .st-key-csv_dl button {{min-height:30px; height:30px; padding:0 12px; font-size:13px; border:1px solid #d1d5db; border-radius:6px; background:white;}}
 .st-key-csv_dl button p {{font-size:13px;}}
 .cm-title {{font-size:2.4rem; font-weight:750; color:{INK}; line-height:1.0;}}
@@ -371,12 +379,13 @@ def footer():
 
 with st.container(border=True):
     c_up, c_ex = st.columns([3, 2], gap='medium')
+    rnd = st.session_state.setdefault('round', 0)       # bumped by "Start over" to clear the inputs
     files = c_up.file_uploader('Upload your CIF files here (up to 5)', type=['cif'], accept_multiple_files=True,
-                               help='Drag files into the box, or click Browse files. One MOF per file.')
+                               help='Drag files into the box, or click Upload. One MOF per file.', key=f'up{rnd}')
     inputs = [(f.name, f.getvalue()) for f in files or []]
     labels = {example_label(p): p for p in EXAMPLES}
     pick = c_ex.selectbox('No file? Try an example', ['—'] + list(labels), disabled=bool(inputs),
-                       help='Remove the uploaded files to use an example.')
+                          help='Remove the uploaded files to use an example.', key=f'ex{rnd}')
     if not inputs and pick != '—':
         inputs = [(labels[pick].name, labels[pick].read_bytes())]
     if len(inputs) > MAX_FILES:
@@ -462,8 +471,8 @@ with st.container(border=True):
         f'<div class="cm-name">{res["file"]}</div>'
         f'<div class="cm-class" style="color:{color}">{label}</div>'
         f'<div class="cm-mean">{MEANING[label]}</div>'
-        f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{num(res["log10_KH"])}</b> '
-        f'<span>mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div>'
+        f'<div class="cm-value">Predicted log<sub>10</sub> K<sub>H</sub>: <b>{num(res["log10_KH"])}</b> '
+        f'<span>(K<sub>H</sub> in mmol g<sup>−1</sup> Pa<sup>−1</sup>)</span></div>'
         f'<div class="cm-file">spread across the 15 models: ±{res["std"]:.2f} (not an error bar)</div>'
         f'<span class="cm-chip">{agree}/15 models agree</span><span class="cm-chip">charges: {res["charges"]}</span>'
         + ''.join(lines), unsafe_allow_html=True)
@@ -474,8 +483,7 @@ with st.container(border=True):
     fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor='#FDEBD8', opacity=1, line_width=0, layer='below')
     fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor='#E3EDFB', opacity=1, line_width=0, layer='below')
     fig.add_vline(x=core.THRESHOLD, line=dict(color=INK, width=2, dash='4px,3px'))
-    jitter = np.random.default_rng(0).uniform(-0.12, 0.12, each.size)   # fixed seed: same picture on every rerun
-    fig.add_trace(go.Scatter(x=each, y=jitter, mode='markers', hovertemplate='one model: %{x:.2f}<extra></extra>',
+    fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', hovertemplate='one model: %{x:.2f}<extra></extra>',
                              marker=dict(size=7, color='#6b7280', opacity=0.75)))
     fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', hovertemplate='average: %{x:.2f}<extra></extra>',
                              marker=dict(size=12, color=color, symbol='diamond', line=dict(color='white', width=1.5))))
@@ -499,12 +507,14 @@ with st.container(border=True):
         '<svg width="8" height="8"><circle cx="4" cy="4" r="3.5" fill="#6b7280"/></svg><span>each of the 15 models</span>'
         f'<svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" fill="{color}" '
         'transform="rotate(45 6 6)"/></svg><span>average</span></div>', unsafe_allow_html=True)
+    with left, st.container(horizontal=True, gap='small'):
+        st.download_button('Download CSV' if len(results) == 1 else f'Download CSV (all {len(results)} files)',
+                           table.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv',
+                           key='csv_dl', icon=':material/download:')
+        st.button('Start over', icon=':material/restart_alt:', on_click=start_over, key='restart',
+                  help='Clear the files and results and go back to the start')
 
     with right:
-        with st.container(horizontal=True, horizontal_alignment='right'):
-            st.download_button('⤓ CSV' if len(results) == 1 else f'⤓ CSV (all {len(results)} files)',
-                               table.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv',
-                               key='csv_dl')
         structure_panel(res)
 
 
