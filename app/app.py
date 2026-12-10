@@ -254,6 +254,12 @@ def slice_figure(res, axis, index):
 
 
 
+def element_key(res):
+    _, sym, _, _ = core.structure_for_plot(res['cif'])
+    order = sorted(set(sym), key=lambda e: (e not in ('C', 'H'), e != 'C', e))
+    return ''.join(f'<span><i style="background:{ELEMENT_COLORS.get(e, "#b0b0b0")}"></i>{e}</span>' for e in order)
+
+
 @st.fragment
 def structure_panel(res):
     """Structure view; its toggles rerun only this panel."""
@@ -261,11 +267,8 @@ def structure_panel(res):
     charge = st.session_state.get('mof_charge', False)
     st.plotly_chart(structure_figure(res, bonds, 'Partial charge' if charge else 'Element', height=300),
                     width='stretch', config={'displayModeBar': False}, key='mof_chart')
-    _, sym, _, _ = core.structure_for_plot(res['cif'])     # key always drawn (same height): no layout jump
-    order = sorted(set(sym), key=lambda e: (e not in ('C', 'H'), e != 'C', e))
-    key = ('<span>Colour: partial charge (e), red + / blue −</span>' if charge else ''.join(
-        f'<span><i style="background:{ELEMENT_COLORS.get(e, "#b0b0b0")}"></i>{e}</span>' for e in order))
-    st.markdown(f'<div class="cm-elem">{key}</div>', unsafe_allow_html=True)
+    key = '<span>Colour: partial charge (e), red + / blue −</span>' if charge else element_key(res)
+    st.markdown(f'<div class="cm-elem">{key}</div>', unsafe_allow_html=True)   # same height either way: no jump
     with st.container(horizontal=True, horizontal_alignment='center', gap='large'):
         st.toggle('Bonds', True, key='mof_bonds')
         st.toggle('Charge colours', False, key='mof_charge')
@@ -290,6 +293,8 @@ def potential_panel(res):
             with st.spinner('Processing… drawing the 3D potential'):
                 fig3d = field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds)
                 st.plotly_chart(fig3d, width='stretch', key='pot3d')
+            if show_atoms:
+                st.markdown(f'<div class="cm-elem">{element_key(res)}</div>', unsafe_allow_html=True)
     with tslice:
         n = np.load(res['grid'])['n']
         a, b = st.columns([1, 3])
@@ -511,8 +516,8 @@ with st.container(border=True):
         st.download_button('Download CSV' if len(results) == 1 else f'Download CSV (all {len(results)} files)',
                            table.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv',
                            key='csv_dl', icon=':material/download:')
-        st.button('Start over', icon=':material/restart_alt:', on_click=start_over, key='restart',
-                  help='Clear the files and results and go back to the start')
+        st.button('Return to start', icon=':material/arrow_back:', on_click=start_over, key='restart',
+                  help='Clear the files and results and go back to the start page')
 
     with right:
         structure_panel(res)
