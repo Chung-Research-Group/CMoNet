@@ -45,6 +45,43 @@ def has_charges(cif_text):
     return re.search(r'^\s*_atom_site_charge\b', cif_text, flags=re.M) is not None
 
 
+def cif_charges(cif_text):
+    """Values of the _atom_site_charge column (floats; NaN where unreadable), or None if there is no such column."""
+    lines = cif_text.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip().lower() != 'loop_':
+            continue
+        tags, j = [], i + 1
+        while j < len(lines) and lines[j].strip().startswith('_'):
+            tags.append(lines[j].split()[0].lower())
+            j += 1
+        if '_atom_site_charge' not in tags:
+            continue
+        col, vals = tags.index('_atom_site_charge'), []
+        while j < len(lines):
+            t = lines[j].strip()
+            if not t or t.startswith('#'):
+                j += 1
+                continue
+            if t.startswith(('_', 'loop_', 'data_')):
+                break
+            parts = t.split()
+            try:
+                vals.append(float(re.sub(r'\(.*\)$', '', parts[col])))
+            except (IndexError, ValueError):
+                vals.append(float('nan'))
+            j += 1
+        return np.array(vals, dtype=float)
+    return None
+
+
+def charges_usable(cif_text, tol=0.1):
+    """True if the CIF has a full, numeric, non-zero, near-neutral (|sum| < tol e) charge column."""
+    q = cif_charges(cif_text)
+    return q is not None and q.size > 0 and bool(np.all(np.isfinite(q))) and float(np.abs(q).max()) > 1e-6 \
+        and abs(float(q.sum())) < tol
+
+
 def pacman_available():
     return importlib.util.find_spec('PACMANCharge') is not None
 
@@ -137,9 +174,10 @@ def potential_volume(grid_file, spacing=0.3, max_points=200_000):
 
 
 def potential_slice(grid_file, axis, index):
-    """2D potential (V) of one grid plane; inaccessible points are NaN."""
+    """2D potential (V, relative to the pore average) of one grid plane; inaccessible points are NaN."""
     z = np.load(grid_file)
     phi = np.where(z['accessible'], z['grid'][0], np.nan)
+    phi = phi - np.nanmean(phi)                    # relative to the pore average, as in the 3D view
     return np.take(phi, index, axis=axis), z['n']
 
 

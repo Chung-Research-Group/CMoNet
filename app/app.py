@@ -48,6 +48,11 @@ def num(v):
     return f'{v:.2f}'.replace('-', '\u2212')
 
 
+def model_name(n):
+    m = re.search(r'_f(\d)_s(\d+)', n)
+    return f'split {m.group(1)} · seed {m.group(2)}' if m else n
+
+
 MEANING = {'Hydrophobic': 'weak affinity for water at low humidity',
            'Hydrophilic': 'strong affinity for water at low humidity'}
 
@@ -56,8 +61,8 @@ def run_one(name, data):
     """Checks, charges (if needed), graph, grid, and prediction of one CIF; cached by file content."""
     key = core.file_hash(data)
     cache = st.session_state.setdefault('results', {})
-    if key in cache:
-        return cache[key]
+    if key in cache:                                   # same content, maybe another name: keep the name
+        return dict(cache[key], file=name, entry=core.dataset_entry(name))
     work = Path(workdir())
     sid = f'{core.safe_id(name)}_{key[:6]}'
     cif = work / f'{sid}.cif'
@@ -72,7 +77,9 @@ def run_one(name, data):
         if n_atoms > MAX_ATOMS:
             raise RuntimeError(f'{n_atoms:,} atoms in the unit cell. The web app takes up to {MAX_ATOMS:,}; '
                                'use predict.py from GitHub for larger cells.')
-        if not core.has_charges(text):
+        if not core.charges_usable(text):
+            if core.has_charges(text):
+                res['notes'].append('charges in the CIF were incomplete or not neutral, so PACMAN was used')
             try:
                 cif = core.assign_pacman(cif)
             except Exception as e:  # noqa: BLE001
@@ -109,7 +116,7 @@ def cell_edges(lat):
     for a, b in pairs:
         for arr, c in ((x, 0), (y, 1), (z, 2)):
             arr += [corners[a, c], corners[b, c], None]
-    return go.Scatter3d(x=x, y=y, z=z, mode='lines', line=dict(color='#888', width=2), hoverinfo='skip',
+    return go.Scatter3d(x=x, y=y, z=z, mode='lines', line=dict(color='#b6bcc4', width=1.5), hoverinfo='skip',
                         showlegend=False)
 
 
@@ -127,10 +134,10 @@ def atom_traces(res, atom_color):
     xyz, sym, q, lat = core.structure_for_plot(res['cif'])
     if atom_color == 'Element':
         colors = [ELEMENT_COLORS.get(s, '#b0b0b0') for s in sym]
-        marker = dict(size=3.2, color=colors, line=dict(color='#333', width=0.3))
+        marker = dict(size=3.8, color=colors, line=dict(color='#1f2937', width=0.5))
     else:
         ql = float(np.max(np.abs(q))) or 1.0
-        marker = dict(size=3.2, color=q, colorscale='RdBu_r', cmin=-ql, cmax=ql, line=dict(color='#333', width=0.3),
+        marker = dict(size=3.8, color=q, colorscale='RdBu_r', cmin=-ql, cmax=ql, line=dict(color='#333', width=0.3),
                       colorbar=dict(title='q (e)', thickness=14, len=0.6, x=1.12))
     return [cell_edges(lat), go.Scatter3d(
         x=xyz[:, 0], y=xyz[:, 1], z=xyz[:, 2], mode='markers', name='atoms', marker=marker,
@@ -223,15 +230,17 @@ def slice_figure(res, axis, index):
     names = 'abc'
     other = [names[i] for i in range(3) if i != axis]
     fig = go.Figure(go.Heatmap(z=plane.T, colorscale='RdBu_r', zmin=-lim, zmax=lim,
-                               colorbar=dict(title='Potential φ (V)', thickness=14),
-                               hovertemplate=f'{other[0]} %{{x}}, {other[1]} %{{y}}: φ = %{{z:.3f}} V<extra></extra>'))
-    fig.update_layout(height=460, margin=dict(l=0, r=0, t=30, b=0), plot_bgcolor='#d9d9d9',
-                      title=dict(text=f'Slice {index} of {n[axis]} along {names[axis]}  ·  grey = framework (no water access)', font=dict(size=14, color=INK)),
+                               colorbar=dict(title='Δφ (V)', thickness=14, len=0.8, x=1.02, tickfont=dict(size=13)),
+                               hovertemplate=f'{other[0]} %{{x}}, {other[1]} %{{y}}: Δφ = %{{z:.3f}} V<extra></extra>'))
+    fig.update_layout(margin=dict(l=0, r=0, t=64, b=0), plot_bgcolor='#d9d9d9',
+                      title=dict(text=f'Δφ relative to the pore average<br><span style="font-size:13px">slice {index} of {n[axis]} along {names[axis]} · grey: framework</span>', font=dict(size=14, color=INK)),
                       font=dict(size=13, color=INK),
                       xaxis_title=f'grid point along cell axis {other[0]}', yaxis_title=f'grid point along cell axis {other[1]}')
     h, w = plane.T.shape
-    fig.update_xaxes(range=[-0.5, w - 0.5], constrain='domain', showgrid=False)
-    fig.update_yaxes(range=[-0.5, h - 0.5], scaleanchor='x', constrain='domain', showgrid=False)
+    side = 440                                          # plot area height (px); width follows the grid aspect
+    fig.update_layout(width=int(min(880, max(380, side * w / h + 170))), height=side + 110)
+    fig.update_xaxes(range=[-0.5, w - 0.5], constrain='domain', showgrid=False, tickfont=dict(size=13))
+    fig.update_yaxes(range=[-0.5, h - 0.5], scaleanchor='x', constrain='domain', showgrid=False, tickfont=dict(size=13))
     return fig
 
 
@@ -272,7 +281,7 @@ def potential_panel(res):
         a, b = st.columns([1, 3])
         axis = 'abc'.index(a.radio('Normal to', ['a', 'b', 'c'], index=2, horizontal=True))
         index = b.slider('Plane', 0, int(n[axis]) - 1, int(n[axis]) // 2)
-        st.plotly_chart(slice_figure(res, axis, index), width='stretch')
+        st.plotly_chart(slice_figure(res, axis, index), width='content')
 
 
 # ---------------------------------------------------------------- page
@@ -302,6 +311,8 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
 .cm-mean {{font-size:1.05rem; color:{INK}; margin-top:2px;}}
 .cm-note {{font-size:0.98rem; color:{INK}; margin-top:6px;}}
 [data-testid="stWidgetLabel"] p {{font-size:1.02rem !important; font-weight:600;}}
+[data-testid="stExpander"] summary p {{font-size:1.06rem !important; font-weight:600; color:{INK};}}
+[data-testid="stTab"] p {{font-size:0.98rem !important;}}
 .cm-warn {{color:#92400e; font-weight:600;}}
 .cm-info {{color:#1e3a5f;}}
 .cm-foot {{font-size:0.84rem; color:{MUTED}; border-top:1px solid {LINE}; margin-top:32px; padding-top:12px;
@@ -374,85 +385,105 @@ if not ok:
     footer()
     st.stop()
 
-if len(results) > 1:
+def short_notes(r):
+    out = []
+    if verdict(r)[3]:
+        out.append('borderline')
+    if any('solvent' in n for n in r['notes']):
+        out.append('possible solvent')
+    if any('PACMAN was used' in n for n in r['notes']):
+        out.append('CIF charges replaced')
+    if r['entry']:
+        out.append('in training data')
+    return ', '.join(out)
+
+
+def csv_rows(results):
     rows = []
-    for r in ok:
-        label, _, agree, borderline = verdict(r)
-        rows.append({'Structure': r['file'], 'Prediction': label + (' (borderline)' if borderline else ''),
-                     'log10 K_H (mmol/g/Pa)': round(r['log10_KH'], 2), 'Model spread (std)': round(r['std'], 2), 'Models agreeing': f'{agree}/15'})
-    table = pd.DataFrame(rows)
-    shown = table.copy()
-    shown[shown.columns[2]] = shown[shown.columns[2]].map(num)   # true minus sign on screen; CSV stays numeric
+    for r in results:
+        if r['status'] != 'ok':
+            rows.append({'Structure': r['file'], 'Prediction': '', 'log10 K_H (mmol/g/Pa)': None,
+                         'Model spread (std)': None, 'Models agreeing': '', 'Charges': '', 'Notes': r['status']})
+            continue
+        label, _, agree, _ = verdict(r)
+        rows.append({'Structure': r['file'], 'Prediction': label, 'log10 K_H (mmol/g/Pa)': round(r['log10_KH'], 3),
+                     'Model spread (std)': round(r['std'], 3), 'Models agreeing': f'{agree}/15',
+                     'Charges': r['charges'], 'Notes': short_notes(r)})
+    return pd.DataFrame(rows)
+
+
+table = csv_rows(results)
+if len(results) > 1:
+    shown = table[[bool(x) for x in table['Prediction']]].drop(columns=['Charges']).copy()
+    shown['log10 K_H (mmol/g/Pa)'] = shown['log10 K_H (mmol/g/Pa)'].map(num)
+    shown['Model spread (std)'] = shown['Model spread (std)'].map(lambda v: f'{v:.2f}')
     st.dataframe(shown, hide_index=True, width='stretch')
-    res = next(r for r in ok if r['file'] == st.selectbox('Show details for', [r['file'] for r in ok]))
+    pick = st.selectbox('Show details for', range(len(ok)), format_func=lambda i: ok[i]['file'])
+    res = ok[pick]
 else:
     res = ok[0]
-    table = None
 
 # ---- result
 label, color, agree, borderline = verdict(res)
 lines = []
 if borderline:
-    lines.append('<div class="cm-line cm-warn">⚠ Borderline: close to the threshold</div>')
+    lines.append('<div class="cm-line cm-warn">⚠ Borderline: near −3 or the models disagree</div>')
 if res['notes']:
     lines.append('<div class="cm-line cm-warn">⚠ ' + '; '.join(res['notes']).capitalize() +
                  ' — remove them and run again</div>')
 e = res['entry']
 if e:
-    lines.append('<div class="cm-line cm-info">ⓘ This MOF was in the training data</div>')
+    lines.append('<div class="cm-line cm-info">ⓘ This MOF was in the training data, so this is not a test on a new MOF</div>')
 with st.container(border=True):
     left, right = st.columns([1.1, 1], gap='medium')
     left.markdown(
         f'<div class="cm-file">{res["file"]}</div>'
         f'<div class="cm-class" style="color:{color}">{label}</div>'
         f'<div class="cm-mean">{MEANING[label]}</div>'
-        f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{num(res["log10_KH"])}</b> ± {res["std"]:.2f} '
+        f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{num(res["log10_KH"])}</b> '
         f'<span>mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div>'
+        f'<div class="cm-file">spread across the 15 models: ±{res["std"]:.2f} (not an error bar)</div>'
         f'<span class="cm-chip">{agree}/15 models agree</span><span class="cm-chip">charges: {res["charges"]}</span>'
         + ''.join(lines), unsafe_allow_html=True)
 
     each = np.asarray(res['each'])
     lo, hi = min(-7.0, float(each.min()) - 0.5), max(1.0, float(each.max()) + 0.5)
     fig = go.Figure()
-    fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor=ORANGE, opacity=0.08, line_width=0)
-    fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor=BLUE, opacity=0.08, line_width=0)
-    fig.add_vline(x=core.THRESHOLD, line=dict(color=INK, width=1.8, dash='dash'))
-    fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', name='each model (15)',
-                             hovertemplate='one model: %{x:.2f}<extra></extra>',
-                             marker=dict(size=8, color='#9ca3af', opacity=0.8)))
-    fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', name='average',
-                             hovertemplate='average: %{x:.2f}<extra></extra>',
-                             marker=dict(size=16, color=color, symbol='diamond', line=dict(color='white', width=1))))
-    fig.add_annotation(x=lo + 0.1, y=0.85, text='<b>hydrophobic</b>', showarrow=False, xanchor='left',
-                       font=dict(size=13, color=ORANGE))
-    fig.add_annotation(x=hi - 0.1, y=0.85, text='<b>hydrophilic</b>', showarrow=False, xanchor='right',
-                       font=dict(size=13, color=BLUE))
-    fig.add_annotation(x=core.THRESHOLD + 0.08, y=-0.8, text='<b>threshold −3</b>', showarrow=False, xanchor='left',
-                       font=dict(size=13, color=INK))
-    fig.update_layout(height=215, margin=dict(l=8, r=8, t=8, b=8), plot_bgcolor='white', paper_bgcolor='white',
-                      showlegend=True,
-                      legend=dict(orientation='h', x=0, y=-0.62, xanchor='left', yanchor='top',
-                                  font=dict(size=13, color=INK)),
-                      yaxis=dict(visible=False, range=[-1.05, 1.15], fixedrange=True),
+    fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor='#FDEBD8', opacity=1, line_width=0, layer='below')
+    fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor='#E3EDFB', opacity=1, line_width=0, layer='below')
+    fig.add_vline(x=core.THRESHOLD, line=dict(color=INK, width=2, dash='4px,3px'))
+    fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', hovertemplate='one model: %{x:.2f}<extra></extra>',
+                             marker=dict(size=10, color='#6b7280', opacity=0.85, line=dict(color='white', width=1))))
+    fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', hovertemplate='average: %{x:.2f}<extra></extra>',
+                             marker=dict(size=20, color=color, symbol='diamond', line=dict(color='white', width=1.5))))
+    fig.add_annotation(x=lo + 0.12, y=0.78, text='<b>hydrophobic</b>', showarrow=False, xanchor='left',
+                       font=dict(size=14, color='#C2410C'))
+    fig.add_annotation(x=hi - 0.12, y=0.78, text='<b>hydrophilic</b>', showarrow=False, xanchor='right',
+                       font=dict(size=14, color='#1D4ED8'))
+    fig.add_annotation(x=core.THRESHOLD, y=1.0, text='<b>threshold −3</b>', showarrow=False, yanchor='bottom',
+                       font=dict(size=14, color=INK), bgcolor='white')
+    fig.update_layout(height=210, margin=dict(l=10, r=10, t=26, b=10), plot_bgcolor='white', paper_bgcolor='white',
+                      showlegend=False,
+                      yaxis=dict(visible=False, range=[-0.9, 1.0], fixedrange=True),
                       xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, fixedrange=True,
-                                 showline=True, linecolor=INK, linewidth=1.6, ticks='outside', tickcolor=INK, tickwidth=1.4, ticklen=5,
-                                 tickfont=dict(size=13, color=INK), dtick=1,
-                                 title=dict(text='Predicted log<sub>10</sub> K<sub>H</sub> (mmol g<sup>−1</sup> Pa<sup>−1</sup>)',
-                                            font=dict(size=14, color=INK), standoff=6)))
+                                 showline=True, linecolor=INK, linewidth=2, ticks='outside', tickcolor=INK, tickwidth=1.6,
+                                 ticklen=6, tickfont=dict(size=15, color=INK), dtick=1,
+                                 title=dict(text='Predicted log<sub>10</sub> K<sub>H</sub> (mmol g<sup>−1</sup> Pa<sup>−1</sup>)'
+                                                 '<br><span style="font-size:13px;color:#4b5563">● each of the 15 models'
+                                                 '   ◆ average</span>',
+                                            font=dict(size=15, color=INK), standoff=8)))
     left.plotly_chart(fig, width='stretch', config={'displayModeBar': False})
 
     with right:
         structure_panel(res)
 
-csv = table if table is not None else pd.DataFrame([{'Structure': res['file'], 'Prediction': label,
-                                                      'log10 K_H (mmol/g/Pa)': round(res['log10_KH'], 3),
-                                                      'Model spread (std)': round(res['std'], 3), 'Models agreeing': f'{agree}/15'}])
-st.download_button('Download CSV', csv.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv')
+st.download_button('Download CSV', table.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv')
 
 with st.expander('Pore electrostatic potential'):
     potential_panel(res)
 
 with st.expander('15 model predictions'):
-    st.dataframe(pd.DataFrame({'model': res['names'], 'log10 K_H': np.round(res['each'], 3)}), hide_index=True)
+    st.dataframe(pd.DataFrame({'Model': [model_name(n) for n in res['names']],
+                               'log10 K_H (mmol/g/Pa)': [num(v) for v in res['each']]}), hide_index=True)
 
 footer()
