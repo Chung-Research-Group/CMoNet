@@ -232,215 +232,187 @@ def slice_figure(res, axis, index):
 
 
 # ---------------------------------------------------------------- page
+import base64  # noqa: E402
+
 ASSETS = Path(__file__).resolve().parent / 'assets'
+ICON = base64.b64encode((ASSETS / 'icon.png').read_bytes()).decode()
 st.markdown(f'''<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSidebar"],
 [data-testid="collapsedControl"], footer {{display: none !important;}}
-.block-container {{max-width: 980px; padding-top: 2.2rem; padding-bottom: 2rem;}}
-.cm-head {{display:flex; align-items:center; gap:16px; margin-bottom:4px;}}
-.cm-head svg {{width:58px; height:58px; flex:none;}}
-.cm-title {{font-size:2.3rem; font-weight:750; color:{INK}; line-height:1.05; letter-spacing:-0.01em;}}
-.cm-sub {{font-size:1.02rem; color:{MUTED}; margin-top:2px;}}
+.block-container {{max-width: 940px; padding-top: 2.4rem; padding-bottom: 2rem;}}
+.cm-head {{display:flex; align-items:center; gap:14px;}}
+.cm-head img {{width:52px; height:52px;}}
+.cm-title {{font-size:1.9rem; font-weight:750; color:{INK}; line-height:1.0;}}
+.cm-sub {{font-size:0.92rem; color:{MUTED}; margin-top:4px;}}
 .cm-sub b {{color:{INK};}}
-.cm-lead {{font-size:1.05rem; color:{INK}; margin:14px 0 8px 0;}}
-.cm-card {{border:1px solid {LINE}; border-radius:14px; padding:20px 24px; margin:10px 0 6px 0; background:#fff;}}
-.cm-file {{font-size:0.9rem; color:{MUTED}; word-break:break-all;}}
-.cm-row {{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 26px; margin-top:4px;}}
-.cm-class {{font-size:2.3rem; font-weight:750; letter-spacing:-0.01em;}}
-.cm-value {{font-size:1.2rem; color:{INK};}}
-.cm-chip {{display:inline-block; font-size:0.85rem; padding:3px 10px; border-radius:999px; background:#f3f4f6;
-  color:{INK}; margin-right:6px;}}
-.cm-note {{font-size:0.9rem; color:#7c4a03; background:#fff7e6; border:1px solid #fde2b3; border-radius:10px;
-  padding:8px 12px; margin-top:12px;}}
-.cm-info {{font-size:0.9rem; color:#1e3a5f; background:#eef5fc; border:1px solid #cfe2f5; border-radius:10px;
-  padding:8px 12px; margin-top:12px;}}
-.cm-foot {{font-size:0.82rem; color:{MUTED}; border-top:1px solid {LINE}; margin-top:36px; padding-top:14px;
-  line-height:1.6;}}
+.cm-tag {{font-size:1.05rem; color:{INK}; margin:18px 0 10px 0;}}
+.cm-file {{font-size:0.85rem; color:{MUTED}; word-break:break-all;}}
+.cm-class {{font-size:2.1rem; font-weight:750; line-height:1.15; margin-top:2px;}}
+.cm-value {{font-size:1.1rem; color:{INK}; margin-top:2px;}}
+.cm-value span {{color:{MUTED}; font-size:0.8em;}}
+.cm-chip {{display:inline-block; font-size:0.8rem; padding:2px 9px; border-radius:999px; background:#f3f4f6;
+  color:{INK}; margin:10px 6px 0 0;}}
+.cm-line {{font-size:0.86rem; margin-top:8px;}}
+.cm-warn {{color:#92400e;}}
+.cm-info {{color:#1e3a5f;}}
+.cm-foot {{font-size:0.78rem; color:{MUTED}; border-top:1px solid {LINE}; margin-top:32px; padding-top:12px;
+  line-height:1.7;}}
 .cm-foot a {{color:{MUTED};}}
 </style>
+<div class="cm-head"><img src="data:image/png;base64,{ICON}"/><div>
+<div class="cm-title">CMoNet</div>
+<div class="cm-sub"><b>C</b>harge-aware <b>M</b>ulti-m<b>o</b>dal neural <b>Net</b>work</div></div></div>
+<div class="cm-tag">Hydrophilic or hydrophobic? Predict it for a MOF from its CIF.</div>
 ''', unsafe_allow_html=True)
-st.image(str(ASSETS / 'banner.png'), width='stretch')
-st.markdown('<div class="cm-lead">Is a metal–organic framework hydrophilic or hydrophobic? Upload CIF files to '
-            'predict it.</div>', unsafe_allow_html=True)
-st.markdown(
-    '<div class="cm-info" style="margin:0 0 12px 0"><b>Before uploading.</b> Remove solvent and guest molecules and '
-    'resolve disorder: CMoNet was trained on CoRE MOF 2024 ASR (all solvent removed) structures with PACMAN '
-    '(DDEC6) charges. Charges in the CIF (_atom_site_charge) are used as given; a CIF without charges gets PACMAN '
-    'charges automatically.</div>', unsafe_allow_html=True)
 
 EXAMPLES = sorted((core.ROOT / 'examples' / 'cifs').glob('*.cif'))
 
 
 def example_label(p):
     m = re.match(r'\d{4}\[(.+?)\]\[(.+?)\]', p.stem)
-    e = core.dataset_entry(p.name)
-    cls = ('hydrophilic' if e['log10_KH_sim'] >= core.THRESHOLD else 'hydrophobic') if e else ''
-    return f'{m.group(1)} · {m.group(2)} net — {cls} · {p.stem}' if m else p.stem
-
-
-c_up, c_ex = st.columns([3, 2], gap='medium')
-files = c_up.file_uploader(f'CIF files (up to {MAX_FILES})', type=['cif'], accept_multiple_files=True)
-inputs = [(f.name, f.getvalue()) for f in files or []]
-if len(inputs) > MAX_FILES:
-    st.warning(f'Only the first {MAX_FILES} files are used. For more structures, use predict.py from GitHub.')
-    inputs = inputs[:MAX_FILES]
-if not inputs and EXAMPLES:
-    labels = {example_label(p): p for p in EXAMPLES}
-    pick = c_ex.selectbox('Or try an example (CoRE MOF 2024)', ['—'] + list(labels))
-    if pick != '—':
-        inputs = [(labels[pick].name, labels[pick].read_bytes())]
+    return f'{m.group(1)} · {m.group(2)} — {p.stem}' if m else p.stem
 
 
 def footer():
     st.markdown(
-        '<div class="cm-foot">'
-        '<b>Cite.</b> S. Yoon, J. Noh, Y. G. Chung, Framework Charges Inform Deep Learning of Metal–Organic Framework '
-        'Hydrophobicity through the Pore Electrostatic Potential (submitted). Methods and limits are described in '
-        'the paper.<br>'
-        '<b>Data and tools.</b> Example structures: CoRE MOF 2024 (G. Zhao et al., <i>Matter</i> 2025, 8, 102140; '
-        'dataset <a href="https://doi.org/10.5281/zenodo.15055758">10.5281/zenodo.15055758</a>, CC BY 4.0). '
-        'Charges for CIFs without them: PACMAN (G. Zhao, Y. G. Chung, <i>J. Chem. Theory Comput.</i> 2024, 20, '
-        '5368).<br>'
-        '<b>Note.</b> Predictions are model estimates, not measurements. Files are processed on a public cloud '
-        'server; do not upload confidential structures.<br>'
-        '© 2026 Sunghyun Yoon and Yongchul G. Chung · MIT License · '
-        '<a href="https://github.com/Chung-Research-Group/CMoNet">GitHub</a>'
-        '</div>', unsafe_allow_html=True)
+        '<div class="cm-foot">S. Yoon, J. Noh, Y. G. Chung (submitted) · '
+        '<a href="https://github.com/Chung-Research-Group/CMoNet">GitHub</a> · MIT License · '
+        '© 2026 S. Yoon, Y. G. Chung<br>'
+        'Examples: CoRE MOF 2024 (<a href="https://doi.org/10.5281/zenodo.15055758">CC BY 4.0</a>) · '
+        'Charges: PACMAN · Model estimates, not measurements · Do not upload confidential files</div>',
+        unsafe_allow_html=True)
 
+
+with st.container(border=True):
+    c_up, c_ex = st.columns([3, 2], gap='medium')
+    files = c_up.file_uploader('CIF files (up to 5)', type=['cif'], accept_multiple_files=True)
+    inputs = [(f.name, f.getvalue()) for f in files or []]
+    labels = {example_label(p): p for p in EXAMPLES}
+    pick = c_ex.selectbox('or an example', ['—'] + list(labels), disabled=bool(inputs))
+    if not inputs and pick != '—':
+        inputs = [(labels[pick].name, labels[pick].read_bytes())]
+    if len(inputs) > MAX_FILES:
+        st.warning(f'Only the first {MAX_FILES} files are used.')
+        inputs = inputs[:MAX_FILES]
+    h, b = st.columns([3, 1])
+    h.caption('Use solvent-free (ASR) structures. Charges: from the CIF, otherwise PACMAN.')
+    clicked = b.button('Predict', type='primary', disabled=not inputs, width='stretch')
 
 signature = tuple(core.file_hash(d) for _, d in inputs)
-go_clicked = st.button('Predict water affinity', type='primary', disabled=not inputs,
-                       help='Upload CIF files or pick an example, then press to predict.')
-if go_clicked:
+if clicked:
     st.session_state['ran'] = signature
 if not inputs or st.session_state.get('ran') != signature:
-    if inputs:
-        st.caption(f'{len(inputs)} structure(s) ready. Press "Predict water affinity" to start.')
     footer()
     st.stop()
 
 results = []
 bar = st.progress(0.0, text='Starting')
 for k, (name, data) in enumerate(inputs):
-    bar.progress(k / len(inputs), text=f'{name} ({k + 1}/{len(inputs)}): charges, model input, prediction')
+    bar.progress(k / len(inputs), text=f'{name} ({k + 1}/{len(inputs)})')
     results.append(run_one(name, data))
 bar.empty()
 ok = [r for r in results if r['status'] == 'ok']
 for r in results:
     if r['status'] != 'ok':
         st.error(f'{r["file"]}: {r["status"]}')
+if not ok:
+    footer()
+    st.stop()
 
-# ---- summary table when there are several structures
-if len(results) > 1 and ok:
+if len(results) > 1:
     rows = []
     for r in ok:
         label, _, agree, borderline = verdict(r)
         rows.append({'Structure': r['file'], 'Prediction': label + (' (borderline)' if borderline else ''),
-                     'log10 K_H': round(r['log10_KH'], 2), '±': round(r['std'], 2), 'Models agreeing': f'{agree}/15',
-                     'Notes': '; '.join((['in the paper\'s dataset'] if r['entry'] else []) + r['notes'])})
+                     'log10 K_H': round(r['log10_KH'], 2), '±': round(r['std'], 2), 'Agree': f'{agree}/15'})
     table = pd.DataFrame(rows)
     st.dataframe(table, hide_index=True, width='stretch')
-    st.download_button('Download results (CSV)', table.to_csv(index=False).encode(), 'cmonet_predictions.csv',
-                       'text/csv')
-    pick = st.selectbox('Details for', [r['file'] for r in ok])
-    res = next(r for r in ok if r['file'] == pick)
-elif ok:
-    res = ok[0]
+    res = next(r for r in ok if r['file'] == st.selectbox('Show', [r['file'] for r in ok]))
 else:
-    footer()
-    st.stop()
+    res = ok[0]
+    table = None
 
-# ---- result card (main)
+# ---- result
 label, color, agree, borderline = verdict(res)
-chips = [f'{agree} of 15 models agree', f'charges: {res["charges"]}']
-extra = ''
+lines = []
 if borderline:
-    extra += ('<div class="cm-note">Borderline: the prediction is close to the threshold or the models disagree. '
-              'Treat the class as uncertain.</div>')
+    lines.append('<div class="cm-line cm-warn">⚠ Borderline: close to the threshold</div>')
 if res['notes']:
-    extra += ('<div class="cm-note">Check the structure: ' + '; '.join(res['notes']) + '. Predictions are made '
-              'for the framework as given; remove guests and solvent and resolve disorder for a clean estimate.</div>')
+    lines.append('<div class="cm-line cm-warn">⚠ ' + '; '.join(res['notes']).capitalize() +
+                 ' — remove them and run again</div>')
 e = res['entry']
 if e:
-    sim_cls = 'hydrophilic' if e['log10_KH_sim'] >= core.THRESHOLD else 'hydrophobic'
     u = unseen(res)
-    extra += (f'<div class="cm-info">This structure is in the paper\'s dataset (CoRE MOF 2024 id {e["coreid"]}). '
-              f'Simulated: log<sub>10</sub> K<sub>H</sub> = {e["log10_KH_sim"]:.2f} ({sim_cls}). '
-              f'12 of the 15 models were trained on it; the 3 that were not predict {u:.2f}.</div>')
-col_card, col_mof = st.columns([3, 2], gap='medium')
-col_card.markdown(
-    f'<div class="cm-card"><div class="cm-file">{res["file"]}</div>'
-    f'<div class="cm-row"><div class="cm-class" style="color:{color}">{label}</div>'
-    f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> = <b>{res["log10_KH"]:.2f}</b> ± {res["std"]:.2f}'
-    f' <span style="color:{MUTED};font-size:0.85em">mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div></div>'
-    f'<div style="margin-top:10px">' + ''.join(f'<span class="cm-chip">{c}</span>' for c in chips) + '</div>'
-    f'{extra}</div>', unsafe_allow_html=True)
-with col_mof:
-    m1, m2 = st.columns(2)
-    mof_bonds = m1.toggle('Bonds', True, key='mof_bonds')
-    mof_color = m2.selectbox('Colour', ['Element', 'Partial charge'], key='mof_color', label_visibility='collapsed')
-    st.plotly_chart(structure_figure(res, mof_bonds, mof_color), width='stretch', config={'displayModeBar': False})
+    lines.append(f'<div class="cm-line cm-info">ⓘ In the training data · simulated {e["log10_KH_sim"]:.2f} · '
+                 f'models that did not see it: {u:.2f}</div>')
+with st.container(border=True):
+    left, right = st.columns([1.1, 1], gap='medium')
+    left.markdown(
+        f'<div class="cm-file">{res["file"]}</div>'
+        f'<div class="cm-class" style="color:{color}">{label}</div>'
+        f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{res["log10_KH"]:.2f}</b> ± {res["std"]:.2f} '
+        f'<span>mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div>'
+        f'<span class="cm-chip">{agree}/15 models agree</span><span class="cm-chip">charges: {res["charges"]}</span>'
+        + ''.join(lines), unsafe_allow_html=True)
 
-each = np.asarray(res['each'])
-lo = min(-7.0, float(each.min()) - 0.5)
-hi = max(1.0, float(each.max()) + 0.5)
-fig = go.Figure()
-fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor=ORANGE, opacity=0.07, line_width=0)
-fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor=BLUE, opacity=0.07, line_width=0)
-fig.add_vline(x=core.THRESHOLD, line=dict(color=MUTED, dash='dash', width=1.2))
-fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', marker=dict(size=9, color='#9ca3af',
-                         opacity=0.75), hovertemplate='%{x:.2f}<extra>one model</extra>'))
-fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers',
-                         error_x=dict(type='constant', value=res['std'], thickness=2, width=8, color=color),
-                         marker=dict(size=18, color=color, symbol='diamond'),
-                         hovertemplate='mean %{x:.2f}<extra></extra>'))
-if e:
-    fig.add_trace(go.Scatter(x=[e['log10_KH_sim']], y=[0.45], mode='markers+text', text=['simulated'],
-                             textposition='top center', textfont=dict(size=11, color=INK),
-                             marker=dict(size=11, color=INK, symbol='x'),
-                             hovertemplate='simulated %{x:.2f}<extra></extra>'))
-fig.add_annotation(x=lo + 0.08, y=1.12, text='hydrophobic', showarrow=False, xanchor='left', font=dict(color=ORANGE))
-fig.add_annotation(x=hi - 0.08, y=1.12, text='hydrophilic', showarrow=False, xanchor='right', font=dict(color=BLUE))
-fig.update_layout(height=170, margin=dict(l=8, r=8, t=6, b=40), showlegend=False, plot_bgcolor='white',
-                  paper_bgcolor='white',
-                  xaxis=dict(range=[lo, hi], showgrid=True, gridcolor='#f1f1f1', zeroline=False,
-                             title=dict(text='log10 K_H · mean (◆), 15 models (●)', font=dict(size=12, color=MUTED))),
-                  yaxis=dict(visible=False, range=[-0.8, 1.25]))
-st.plotly_chart(fig, width='stretch', config={'displayModeBar': False})
+    each = np.asarray(res['each'])
+    lo, hi = min(-7.0, float(each.min()) - 0.5), max(1.0, float(each.max()) + 0.5)
+    fig = go.Figure()
+    fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor=ORANGE, opacity=0.08, line_width=0)
+    fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor=BLUE, opacity=0.08, line_width=0)
+    fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', hovertemplate='%{x:.2f}<extra></extra>',
+                             marker=dict(size=7, color='#9ca3af', opacity=0.7)))
+    fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', hovertemplate='%{x:.2f}<extra></extra>',
+                             marker=dict(size=15, color=color, symbol='diamond')))
+    if e:
+        fig.add_trace(go.Scatter(x=[e['log10_KH_sim']], y=[0.55], mode='markers', marker=dict(size=9, color=INK,
+                                 symbol='x'), hovertemplate='simulated %{x:.2f}<extra></extra>'))
+    fig.add_annotation(x=lo + 0.1, y=0.92, text='hydrophobic', showarrow=False, xanchor='left',
+                       font=dict(size=10, color=ORANGE))
+    fig.add_annotation(x=hi - 0.1, y=0.92, text='hydrophilic', showarrow=False, xanchor='right',
+                       font=dict(size=10, color=BLUE))
+    fig.update_layout(height=105, margin=dict(l=4, r=4, t=4, b=26), showlegend=False, plot_bgcolor='white',
+                      paper_bgcolor='white', yaxis=dict(visible=False, range=[-0.7, 1]),
+                      xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, tickfont=dict(size=10, color=MUTED),
+                                 tickvals=[-6, -4, core.THRESHOLD, -2, 0]))
+    left.plotly_chart(fig, width='stretch', config={'displayModeBar': False})
 
-if len(results) == 1:
-    one = pd.DataFrame([{'Structure': res['file'], 'Prediction': label, 'log10 K_H': round(res['log10_KH'], 3),
-                         '±': round(res['std'], 3), 'Models agreeing': f'{agree}/15', 'Charges': res['charges']}])
-    st.download_button('Download result (CSV)', one.to_csv(index=False).encode(),
-                       f'cmonet_{core.safe_id(res["file"])}.csv', 'text/csv')
+    with right:
+        st.plotly_chart(structure_figure(res, st.session_state.get('mof_bonds', True),
+                                         st.session_state.get('mof_color', 'Element'), height=300),
+                        width='stretch', config={'displayModeBar': False})
+        t1, t2 = st.columns(2)
+        t1.toggle('Bonds', True, key='mof_bonds')
+        t2.toggle('Charge colours', False, key='mof_charge')
+        st.session_state['mof_color'] = 'Partial charge' if st.session_state.get('mof_charge') else 'Element'
 
-# ---- details (secondary)
-with st.expander('Pore electrostatic potential (model input)', expanded=False):
-    t3d, tslice = st.tabs(['3D view', 'Slices'])
+csv = table if table is not None else pd.DataFrame([{'Structure': res['file'], 'Prediction': label,
+                                                      'log10 K_H': round(res['log10_KH'], 3),
+                                                      '±': round(res['std'], 3), 'Agree': f'{agree}/15'}])
+st.download_button('Download CSV', csv.to_csv(index=False).encode(), 'cmonet_predictions.csv', 'text/csv')
+
+with st.expander('Pore electrostatic potential'):
+    t3d, tslice = st.tabs(['3D', 'Slice'])
     with t3d:
         x, y, z, rel, acc, ref = volume_data(res['grid'])
         pore_vals = np.abs(rel[acc >= 0.5])
         top = float(np.percentile(pore_vals, 99)) if pore_vals.size else 0.1
-        a, b, c, d = st.columns([1.2, 1.8, 1, 1.4])
-        mode = a.radio('View', ['Isosurfaces', 'Volume'])
-        level = b.slider('Isosurface level |Δφ| (V)', 0.0, round(max(top, 0.02), 3),
+        a, b, c = st.columns([1.2, 2, 1.4])
+        mode = a.radio('View', ['Isosurfaces', 'Volume'], label_visibility='collapsed')
+        level = b.slider('|Δφ| (V)', 0.0, round(max(top, 0.02), 3),
                          round(float(np.percentile(pore_vals, 80)) if pore_vals.size else 0.05, 3),
                          step=0.005, disabled=mode != 'Isosurfaces')
-        show_pore = c.checkbox('Pore surface', True)
-        show_atoms = c.checkbox('Atoms', True)
-        show_bonds = c.checkbox('Bonds', True, key='pot_bonds')
-        atom_color = d.radio('Atom colour', ['Element', 'Partial charge'])
-        st.plotly_chart(field_figure(res, mode, level, show_pore, show_atoms, atom_color, 0, show_bonds),
-                        width='stretch')
-        st.caption('Red/blue: positive/negative potential in the pore. Drag to rotate.')
+        show_atoms = c.toggle('Atoms', True, key='pot_atoms')
+        show_bonds = c.toggle('Bonds', True, key='pot_bonds')
+        st.plotly_chart(field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds), width='stretch')
     with tslice:
         n = np.load(res['grid'])['n']
         a, b = st.columns([1, 3])
-        axis = 'abc'.index(a.radio('Plane normal to', ['a', 'b', 'c'], index=2, horizontal=True))
+        axis = 'abc'.index(a.radio('Normal to', ['a', 'b', 'c'], index=2, horizontal=True))
         index = b.slider('Plane', 0, int(n[axis]) - 1, int(n[axis]) // 2)
         st.plotly_chart(slice_figure(res, axis, index), width='stretch')
 
-with st.expander('Predictions of the 15 models', expanded=False):
-    st.dataframe(pd.DataFrame({'model': res['names'], 'log10 K_H': np.round(each, 3)}), hide_index=True)
+with st.expander('15 model predictions'):
+    st.dataframe(pd.DataFrame({'model': res['names'], 'log10 K_H': np.round(res['each'], 3)}), hide_index=True)
 
 footer()
