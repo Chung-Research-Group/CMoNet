@@ -373,7 +373,7 @@ if len(results) > 1:
     for r in ok:
         label, _, agree, borderline = verdict(r)
         rows.append({'Structure': r['file'], 'Prediction': label + (' (borderline)' if borderline else ''),
-                     'log10 K_H': round(r['log10_KH'], 2), '±': round(r['std'], 2), 'Agree': f'{agree}/15'})
+                     'log10 K_H (mmol/g/Pa)': round(r['log10_KH'], 2), 'Model spread (std)': round(r['std'], 2), 'Models agreeing': f'{agree}/15'})
     table = pd.DataFrame(rows)
     st.dataframe(table, hide_index=True, width='stretch')
     res = next(r for r in ok if r['file'] == st.selectbox('Show details for', [r['file'] for r in ok]))
@@ -432,9 +432,9 @@ with st.container(border=True):
         structure_panel(res)
 
 csv = table if table is not None else pd.DataFrame([{'Structure': res['file'], 'Prediction': label,
-                                                      'log10 K_H': round(res['log10_KH'], 3),
-                                                      '±': round(res['std'], 3), 'Agree': f'{agree}/15'}])
-st.download_button('Download CSV', csv.to_csv(index=False).encode(), 'cmonet_predictions.csv', 'text/csv')
+                                                      'log10 K_H (mmol/g/Pa)': round(res['log10_KH'], 3),
+                                                      'Model spread (std)': round(res['std'], 3), 'Models agreeing': f'{agree}/15'}])
+st.download_button('Download CSV', csv.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv')
 
 with st.expander('Pore electrostatic potential'):
     potential_panel(res)
