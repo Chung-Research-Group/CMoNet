@@ -287,12 +287,15 @@ def potential_panel(res):
 import base64  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
+BANNER = base64.b64encode((ASSETS / 'banner_small.png').read_bytes()).decode()
 st.markdown(f'''<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSidebar"],
 [data-testid="collapsedControl"], footer {{display: none !important;}}
 .block-container {{max-width: 940px; padding-top: 2.4rem; padding-bottom: 2rem;}}
-.cm-head {{display:flex; align-items:center; gap:14px;}}
-.cm-head img {{width:80px; height:80px;}}
+.cm-head {{display:flex; align-items:center; justify-content:space-between; gap:18px;}}
+.cm-head img {{height:84px; width:auto; border-radius:10px;}}
+@media (max-width: 640px) {{ .cm-head img {{display:none;}} }}
+.cm-info span {{white-space:nowrap; margin-right:14px;}}
 .cm-title {{font-size:2.4rem; font-weight:750; color:{INK}; line-height:1.0;}}
 .cm-sub {{font-size:1.08rem; color:{MUTED}; margin-top:4px;}}
 .cm-sub b {{color:{INK};}}
@@ -315,7 +318,8 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
 </style>
 <div class="cm-head"><div>
 <div class="cm-title">CMoNet</div>
-<div class="cm-sub"><b>C</b>harge-aware <b>M</b>ulti-m<b>o</b>dal neural <b>Net</b>work</div></div></div>
+<div class="cm-sub"><b>C</b>harge-aware <b>M</b>ulti-m<b>o</b>dal neural <b>Net</b>work</div></div>
+<img src="data:image/png;base64,{BANNER}" alt="CMoNet"/></div>
 <div class="cm-tag">Hydrophilic or hydrophobic? Predict it for a MOF from its CIF.</div>
 ''', unsafe_allow_html=True)
 
@@ -404,8 +408,9 @@ if res['notes']:
 e = res['entry']
 if e:
     u = unseen(res)
-    lines.append(f'<div class="cm-line cm-info">ⓘ In the training data · simulated {num(e["log10_KH_sim"])} · '
-                 f'models that did not see it: {num(u)}</div>')
+    lines.append(f'<div class="cm-line cm-info"><b>ⓘ This MOF is in the training data</b><br>'
+                 f'<span>Simulated: <b>{num(e["log10_KH_sim"])}</b></span>'
+                 f'<span>Models that never saw it: <b>{num(u)}</b></span></div>')
 with st.container(border=True):
     left, right = st.columns([1.1, 1], gap='medium')
     left.markdown(
