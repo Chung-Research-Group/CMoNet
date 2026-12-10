@@ -256,6 +256,11 @@ def structure_panel(res):
     charge = st.session_state.get('mof_charge', False)
     st.plotly_chart(structure_figure(res, bonds, 'Partial charge' if charge else 'Element', height=300),
                     width='stretch', config={'displayModeBar': False}, key='mof_chart')
+    _, sym, _, _ = core.structure_for_plot(res['cif'])     # key always drawn (same height): no layout jump
+    order = sorted(set(sym), key=lambda e: (e not in ('C', 'H'), e != 'C', e))
+    key = ('<span>Colour: partial charge (e), red + / blue −</span>' if charge else ''.join(
+        f'<span><i style="background:{ELEMENT_COLORS.get(e, "#b0b0b0")}"></i>{e}</span>' for e in order))
+    st.markdown(f'<div class="cm-elem">{key}</div>', unsafe_allow_html=True)
     with st.container(horizontal=True, horizontal_alignment='center', gap='large'):
         st.toggle('Bonds', True, key='mof_bonds')
         st.toggle('Charge colours', False, key='mof_charge')
@@ -301,11 +306,18 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
 .cm-head img {{height:84px; width:auto; border-radius:10px;}}
 @media (max-width: 640px) {{ .cm-head img {{display:none;}} }}
 .cm-info span {{white-space:nowrap; margin-right:14px;}}
+.cm-legend {{display:flex; align-items:center; gap:6px; font-size:13px; color:#374151; margin:-6px 0 0 10px;}}
+.cm-legend span {{margin-right:14px;}}
+.st-key-csv_dl button {{min-height:30px; height:30px; padding:0 12px; font-size:13px; border:1px solid #d1d5db; border-radius:6px; background:white;}}
+.st-key-csv_dl button p {{font-size:13px;}}
 .cm-title {{font-size:2.4rem; font-weight:750; color:{INK}; line-height:1.0;}}
 .cm-sub {{font-size:1.08rem; color:{MUTED}; margin-top:4px;}}
 .cm-sub b {{color:{INK};}}
 .cm-tag {{font-size:1.25rem; font-weight:600; color:{INK}; margin:18px 0 10px 0;}}
 .cm-file {{font-size:0.85rem; color:{MUTED}; word-break:break-all;}}
+.cm-name {{font-size:1.02rem; font-weight:600; color:{INK}; word-break:break-all;}}
+.cm-elem {{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:13px; color:#374151; margin:-4px 0 6px 0; min-height:20px;}}
+.cm-elem i {{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; border:0.5px solid #1f2937; vertical-align:-1px;}}
 .cm-class {{font-size:2.1rem; font-weight:750; line-height:1.15; margin-top:2px;}}
 .cm-value {{font-size:1.3rem; color:{INK}; margin-top:2px;}}
 .cm-value span {{color:{MUTED}; font-size:0.8em;}}
@@ -343,10 +355,17 @@ def footer():
         '<div class="cm-foot">Sunghyun Yoon, Juhwan Noh, Yongchul G. Chung. Framework Charges Inform Deep Learning '
         'of Metal–Organic Framework Hydrophobicity through the Pore Electrostatic Potential. '
         'Submitted to <i>Journal of Chemical Information and Modeling</i>.<br>'
-        '<a href="https://github.com/Chung-Research-Group/CMoNet">GitHub</a> · MIT License · '
-        '© 2026 Sunghyun Yoon, Yongchul G. Chung<br>'
-        'Examples: CoRE MOF 2024 (<a href="https://doi.org/10.5281/zenodo.15055758">CC BY 4.0</a>) · '
-        'Charges: PACMAN · Model estimates, not measurements · Do not upload confidential files</div>',
+        '<a href="https://github.com/Chung-Research-Group/CMoNet">GitHub</a> · '
+        '<a href="https://github.com/Chung-Research-Group/CMoNet/blob/main/LICENSE">MIT License</a> '
+        '(includes code adapted from CGCNN, MIT) · © 2026 Sunghyun Yoon, Yongchul G. Chung<br>'
+        'Training data and examples: CoRE MOF 2024, G. Zhao et al., <i>Matter</i> 2025 '
+        '(<a href="https://doi.org/10.1016/j.matt.2025.102140">paper</a>, '
+        '<a href="https://doi.org/10.5281/zenodo.15055758">data</a>), '
+        '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; example CIFs unmodified<br>'
+        'Charges: PACMAN, G. Zhao and Y. G. Chung, <i>J. Chem. Theory Comput.</i> 2024 '
+        '(<a href="https://doi.org/10.1021/acs.jctc.4c00434">paper</a>)<br>'
+        'Model estimates, not measurements; provided as is, without warranty. Uploaded files stay on the app server '
+        'until it restarts, so do not upload confidential files.</div>',
         unsafe_allow_html=True)
 
 
@@ -440,7 +459,7 @@ if e:
 with st.container(border=True):
     left, right = st.columns([1.1, 1], gap='medium')
     left.markdown(
-        f'<div class="cm-file">{res["file"]}</div>'
+        f'<div class="cm-name">{res["file"]}</div>'
         f'<div class="cm-class" style="color:{color}">{label}</div>'
         f'<div class="cm-mean">{MEANING[label]}</div>'
         f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{num(res["log10_KH"])}</b> '
@@ -455,32 +474,39 @@ with st.container(border=True):
     fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor='#FDEBD8', opacity=1, line_width=0, layer='below')
     fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor='#E3EDFB', opacity=1, line_width=0, layer='below')
     fig.add_vline(x=core.THRESHOLD, line=dict(color=INK, width=2, dash='4px,3px'))
-    fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', hovertemplate='one model: %{x:.2f}<extra></extra>',
-                             marker=dict(size=10, color='#6b7280', opacity=0.85, line=dict(color='white', width=1))))
+    jitter = np.random.default_rng(0).uniform(-0.12, 0.12, each.size)   # fixed seed: same picture on every rerun
+    fig.add_trace(go.Scatter(x=each, y=jitter, mode='markers', hovertemplate='one model: %{x:.2f}<extra></extra>',
+                             marker=dict(size=7, color='#6b7280', opacity=0.75)))
     fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', hovertemplate='average: %{x:.2f}<extra></extra>',
-                             marker=dict(size=20, color=color, symbol='diamond', line=dict(color='white', width=1.5))))
+                             marker=dict(size=12, color=color, symbol='diamond', line=dict(color='white', width=1.5))))
     fig.add_annotation(x=lo + 0.12, y=0.78, text='<b>hydrophobic</b>', showarrow=False, xanchor='left',
                        font=dict(size=14, color='#C2410C'))
     fig.add_annotation(x=hi - 0.12, y=0.78, text='<b>hydrophilic</b>', showarrow=False, xanchor='right',
                        font=dict(size=14, color='#1D4ED8'))
     fig.add_annotation(x=core.THRESHOLD, y=1.0, text='<b>threshold −3</b>', showarrow=False, yanchor='bottom',
                        font=dict(size=14, color=INK), bgcolor='white')
-    fig.update_layout(height=210, margin=dict(l=10, r=10, t=26, b=10), plot_bgcolor='white', paper_bgcolor='white',
+    fig.update_layout(height=200, margin=dict(l=10, r=10, t=26, b=4), plot_bgcolor='white', paper_bgcolor='white',
                       showlegend=False,
                       yaxis=dict(visible=False, range=[-0.9, 1.0], fixedrange=True),
                       xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, fixedrange=True,
                                  showline=True, linecolor=INK, linewidth=2, ticks='outside', tickcolor=INK, tickwidth=1.6,
                                  ticklen=6, tickfont=dict(size=15, color=INK), dtick=1,
-                                 title=dict(text='Predicted log<sub>10</sub> K<sub>H</sub> (mmol g<sup>−1</sup> Pa<sup>−1</sup>)'
-                                                 '<br><span style="font-size:13px;color:#4b5563">● each of the 15 models'
-                                                 '   ◆ average</span>',
+                                 title=dict(text='Predicted log<sub>10</sub> K<sub>H</sub> (mmol g<sup>−1</sup> Pa<sup>−1</sup>)',
                                             font=dict(size=15, color=INK), standoff=8)))
     left.plotly_chart(fig, width='stretch', config={'displayModeBar': False})
+    left.markdown(
+        '<div class="cm-legend">'
+        '<svg width="8" height="8"><circle cx="4" cy="4" r="3.5" fill="#6b7280"/></svg><span>each of the 15 models</span>'
+        f'<svg width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" fill="{color}" '
+        'transform="rotate(45 6 6)"/></svg><span>average</span></div>', unsafe_allow_html=True)
 
     with right:
+        with st.container(horizontal=True, horizontal_alignment='right'):
+            st.download_button('⤓ CSV' if len(results) == 1 else f'⤓ CSV (all {len(results)} files)',
+                               table.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv',
+                               key='csv_dl')
         structure_panel(res)
 
-st.download_button('Download CSV', table.to_csv(index=False).encode('utf-8-sig'), 'cmonet_predictions.csv', 'text/csv')
 
 with st.expander('Pore electrostatic potential'):
     potential_panel(res)
