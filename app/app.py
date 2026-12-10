@@ -17,7 +17,7 @@ from pymatgen.core import Structure
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core  # noqa: E402
 
-st.set_page_config(page_title='CMoNet', page_icon=str(Path(__file__).resolve().parent / 'assets' / 'logo.png'),
+st.set_page_config(page_title='CMoNet', page_icon=str(Path(__file__).resolve().parent / 'assets' / 'icon.png'),
                    layout='centered', initial_sidebar_state='collapsed')
 
 BLUE, ORANGE, INK, MUTED, LINE = '#2563eb', '#d97706', '#1f2937', '#6b7280', '#e5e7eb'
@@ -70,7 +70,7 @@ def run_one(name, data):
                 cif = core.assign_pacman(cif)
             except Exception as e:  # noqa: BLE001
                 raise RuntimeError('partial charges could not be assigned to this structure (PACMAN).') from e
-            res['charges'] = 'PACMAN'
+            res['charges'] = 'PACMAN (assigned here)'
         try:
             stats = core.featurize(cif, sid, work)
             mean, std, each = core.predict(models(), [sid], work)[sid]
@@ -138,7 +138,37 @@ def atom_traces(res, atom_color):
         text=[f'{s}  q = {c:+.3f} e' for s, c in zip(sym, q)], hovertemplate='%{text}<extra></extra>')]
 
 
-def field_figure(res, mode, level, show_pore, show_atoms, atom_color, max_points):
+def bond_trace(xyz, sym):
+    """Bonds between atoms closer than 1.25 x the sum of covalent radii (within the drawn cell)."""
+    from pymatgen.analysis.local_env import CovalentRadius
+    from scipy.spatial import cKDTree
+    rad = np.array([CovalentRadius.radius.get(e, 1.5) for e in sym])
+    pairs = cKDTree(xyz).query_pairs(3.2, output_type='ndarray')
+    if len(pairs):
+        d = np.linalg.norm(xyz[pairs[:, 0]] - xyz[pairs[:, 1]], axis=1)
+        pairs = pairs[d < 1.25 * (rad[pairs[:, 0]] + rad[pairs[:, 1]])]
+    x, y, z = [], [], []
+    for a, b in pairs:
+        x += [xyz[a, 0], xyz[b, 0], None]
+        y += [xyz[a, 1], xyz[b, 1], None]
+        z += [xyz[a, 2], xyz[b, 2], None]
+    return go.Scatter3d(x=x, y=y, z=z, mode='lines', line=dict(color='#9aa3ad', width=3), hoverinfo='skip',
+                        showlegend=False)
+
+
+def structure_figure(res, bonds, atom_color, height=330):
+    traces = atom_traces(res, atom_color)
+    if bonds:
+        xyz, sym, _, _ = core.structure_for_plot(res['cif'])
+        traces.insert(1, bond_trace(xyz, sym))
+    fig = go.Figure(traces)
+    axis = dict(visible=False)
+    fig.update_layout(height=height, margin=dict(l=0, r=0, t=0, b=0), showlegend=False, paper_bgcolor='white',
+                      scene=dict(aspectmode='data', xaxis=axis, yaxis=axis, zaxis=axis))
+    return fig
+
+
+def field_figure(res, mode, level, show_pore, show_atoms, atom_color, max_points, bonds=False):
     traces = []
     if mode == 'Points':
         pts, phi, _, _ = core.potential_points(res['grid'], max_points)
@@ -171,6 +201,9 @@ def field_figure(res, mode, level, show_pore, show_atoms, atom_color, max_points
                 x=x, y=y, z=z, value=acc, isomin=0.5, isomax=0.5, surface_count=1,
                 colorscale=[[0, '#9aa5b1'], [1, '#9aa5b1']], showscale=False, opacity=0.12,
                 caps=dict(x_show=False, y_show=False, z_show=False), hoverinfo='skip'))
+    if bonds:
+        xyz, sym, _, _ = core.structure_for_plot(res['cif'])
+        traces.append(bond_trace(xyz, sym))
     if show_atoms:
         traces += atom_traces(res, atom_color)
     else:
@@ -199,7 +232,7 @@ def slice_figure(res, axis, index):
 
 
 # ---------------------------------------------------------------- page
-LOGO = (Path(__file__).resolve().parent / 'assets' / 'logo.svg').read_text()
+ASSETS = Path(__file__).resolve().parent / 'assets'
 st.markdown(f'''<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSidebar"],
 [data-testid="collapsedControl"], footer {{display: none !important;}}
@@ -225,10 +258,15 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
   line-height:1.6;}}
 .cm-foot a {{color:{MUTED};}}
 </style>
-<div class="cm-head">{LOGO}<div><div class="cm-title">CMoNet</div>
-<div class="cm-sub"><b>C</b>harge-aware <b>M</b>ulti-m<b>o</b>dal neural <b>Net</b>work</div></div></div>
-<div class="cm-lead">Is a metal–organic framework hydrophilic or hydrophobic? Upload CIF files to predict it.</div>
 ''', unsafe_allow_html=True)
+st.image(str(ASSETS / 'banner.png'), width='stretch')
+st.markdown('<div class="cm-lead">Is a metal–organic framework hydrophilic or hydrophobic? Upload CIF files to '
+            'predict it.</div>', unsafe_allow_html=True)
+st.markdown(
+    '<div class="cm-info" style="margin:0 0 12px 0"><b>Before uploading.</b> Remove solvent and guest molecules and '
+    'resolve disorder: CMoNet was trained on CoRE MOF 2024 ASR (all solvent removed) structures with PACMAN '
+    '(DDEC6) charges. Charges in the CIF (_atom_site_charge) are used as given; a CIF without charges gets PACMAN '
+    'charges automatically.</div>', unsafe_allow_html=True)
 
 EXAMPLES = sorted((core.ROOT / 'examples' / 'cifs').glob('*.cif'))
 
@@ -270,7 +308,14 @@ def footer():
         '</div>', unsafe_allow_html=True)
 
 
-if not inputs:
+signature = tuple(core.file_hash(d) for _, d in inputs)
+go_clicked = st.button('Predict water affinity', type='primary', disabled=not inputs,
+                       help='Upload CIF files or pick an example, then press to predict.')
+if go_clicked:
+    st.session_state['ran'] = signature
+if not inputs or st.session_state.get('ran') != signature:
+    if inputs:
+        st.caption(f'{len(inputs)} structure(s) ready. Press "Predict water affinity" to start.')
     footer()
     st.stop()
 
@@ -322,13 +367,19 @@ if e:
     extra += (f'<div class="cm-info">This structure is in the paper\'s dataset (CoRE MOF 2024 id {e["coreid"]}). '
               f'Simulated: log<sub>10</sub> K<sub>H</sub> = {e["log10_KH_sim"]:.2f} ({sim_cls}). '
               f'12 of the 15 models were trained on it; the 3 that were not predict {u:.2f}.</div>')
-st.markdown(
+col_card, col_mof = st.columns([3, 2], gap='medium')
+col_card.markdown(
     f'<div class="cm-card"><div class="cm-file">{res["file"]}</div>'
     f'<div class="cm-row"><div class="cm-class" style="color:{color}">{label}</div>'
     f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> = <b>{res["log10_KH"]:.2f}</b> ± {res["std"]:.2f}'
     f' <span style="color:{MUTED};font-size:0.85em">mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div></div>'
     f'<div style="margin-top:10px">' + ''.join(f'<span class="cm-chip">{c}</span>' for c in chips) + '</div>'
     f'{extra}</div>', unsafe_allow_html=True)
+with col_mof:
+    m1, m2 = st.columns(2)
+    mof_bonds = m1.toggle('Bonds', True, key='mof_bonds')
+    mof_color = m2.selectbox('Colour', ['Element', 'Partial charge'], key='mof_color', label_visibility='collapsed')
+    st.plotly_chart(structure_figure(res, mof_bonds, mof_color), width='stretch', config={'displayModeBar': False})
 
 each = np.asarray(res['each'])
 lo = min(-7.0, float(each.min()) - 0.5)
@@ -377,8 +428,10 @@ with st.expander('Pore electrostatic potential (model input)', expanded=False):
                          step=0.005, disabled=mode != 'Isosurfaces')
         show_pore = c.checkbox('Pore surface', True)
         show_atoms = c.checkbox('Atoms', True)
+        show_bonds = c.checkbox('Bonds', True, key='pot_bonds')
         atom_color = d.radio('Atom colour', ['Element', 'Partial charge'])
-        st.plotly_chart(field_figure(res, mode, level, show_pore, show_atoms, atom_color, 0), width='stretch')
+        st.plotly_chart(field_figure(res, mode, level, show_pore, show_atoms, atom_color, 0, show_bonds),
+                        width='stretch')
         st.caption('Red/blue: positive/negative potential in the pore. Drag to rotate.')
     with tslice:
         n = np.load(res['grid'])['n']
