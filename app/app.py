@@ -171,27 +171,14 @@ st.markdown(
     '<h1 style="margin-bottom:0">CMoNet <span style="font-size:0.5em;font-weight:400;color:#555">'
     '<b>C</b>harge-aware <b>M</b>ulti-m<b>o</b>dal neural <b>Net</b>work</span></h1>',
     unsafe_allow_html=True)
-st.markdown(
-    'Predicts the water affinity of a metal–organic framework, as hydrophilic or hydrophobic, from its crystal '
-    "structure and framework partial charges. Upload one CIF file to get the predicted Henry's constant of water.")
+st.markdown('Is a MOF hydrophilic or hydrophobic? Upload a CIF to predict it.')
 
 with st.sidebar:
-    st.header('About')
     st.markdown(
-        "**Prediction.** log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹), as the mean of 15 "
-        'trained models (5 data splits × 3 seeds). Hydrophilic when the mean is −3 or higher. The spread is the '
-        'standard deviation over the 15 models.\n\n'
-        '**Charges.** The partial charges in the CIF (_atom_site_charge) are used. CIFs without charges get '
-        'PACMAN DDEC6 charges first, as in CoRE MOF 2024 used in the paper.\n\n'
-        '**Limits.** One structure at a time, at most 2,000 atoms in the unit cell. For many structures, run '
-        "predict.py from the repository. Structures in the paper's dataset were in the training set of most "
-        'models.')
-    st.divider()
-    st.markdown(
-        '**Paper.** S. Yoon, J. Noh, Y. G. Chung. Framework Charges Inform Deep Learning of Metal–Organic '
-        'Framework Hydrophobicity through the Pore Electrostatic Potential (submitted).\n\n'
-        '**Code and data.** [github.com/Chung-Research-Group/CMoNet]'
-        '(https://github.com/Chung-Research-Group/CMoNet)')
+        "Prediction: log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹), averaged over 15 models. "
+        'Hydrophilic if ≥ −3.\n\n'
+        'Details: S. Yoon, J. Noh, Y. G. Chung (submitted) · '
+        '[GitHub](https://github.com/Chung-Research-Group/CMoNet)')
 
 st.session_state['use_pacman'] = core.pacman_available()
 EXAMPLES = sorted((core.ROOT / 'examples' / 'cifs').glob('*.cif'))
@@ -224,10 +211,8 @@ card = (
     f'<div style="font-size:2.4em;font-weight:700;color:{color}">{label}</div>'
     f'<div style="font-size:1.25em">log<sub>10</sub> K<sub>H</sub> = <b>{res["log10_KH"]:.2f}</b>'
     f' &plusmn; {res["std"]:.2f}</div>'
-    '<div style="font-size:1.0em;color:#555">K<sub>H</sub> in mmol g<sup>−1</sup> Pa<sup>−1</sup>; '
-    'hydrophilic when log<sub>10</sub> K<sub>H</sub> ≥ −3</div></div>'
-    f'<div style="font-size:0.95em;color:#555;margin-top:8px">Charges: {res["charges"]} &nbsp;·&nbsp; '
-    f'{res["n_atoms"]} atoms in the unit cell &nbsp;·&nbsp; ± : standard deviation over the 15 models</div></div>')
+    '</div>'
+    f'<div style="font-size:0.9em;color:#777;margin-top:6px">Charges: {res["charges"]}</div></div>')
 st.markdown(card, unsafe_allow_html=True)
 
 each = np.asarray(res['each'])
@@ -250,7 +235,7 @@ fig.add_annotation(x=(core.THRESHOLD + hi) / 2, y=0.85, text='hydrophilic', show
                    font=dict(color='#2166ac'))
 fig.update_layout(height=180, margin=dict(l=10, r=10, t=10, b=45), showlegend=False, plot_bgcolor='white',
                   xaxis=dict(range=[lo, hi], showgrid=True, gridcolor='#eee', zeroline=False,
-                             title='log10 K_H (mmol g⁻¹ Pa⁻¹): mean (diamond) and the 15 models (grey)'),
+                             title='log10 K_H (mmol g⁻¹ Pa⁻¹)'),
                   yaxis=dict(visible=False, range=[-1, 1.2]))
 st.plotly_chart(fig, width='stretch')
 
@@ -261,7 +246,7 @@ st.download_button('Download result (CSV)', table.to_csv(index=False).encode(),
                    f'cmonet_{core.safe_id(name)}.csv', 'text/csv')
 
 # ---- details (secondary)
-with st.expander('Pore electrostatic potential: the grid that CMoNet reads', expanded=False):
+with st.expander('Pore electrostatic potential (model input)', expanded=False):
     t3d, tslice = st.tabs(['3D view', 'Slices'])
     with t3d:
         x, y, z, rel, acc, ref = volume_data(res['grid'])
@@ -276,10 +261,7 @@ with st.expander('Pore electrostatic potential: the grid that CMoNet reads', exp
         show_atoms = c.checkbox('Atoms', True)
         atom_color = d.radio('Atom colour', ['Element', 'Partial charge'])
         st.plotly_chart(field_figure(res, mode, level, show_pore, show_atoms, atom_color, 0), width='stretch')
-        st.caption(f'Δφ: electrostatic potential of the framework charges minus its mean over the pore '
-                   f'({ref:+.3f} V). Isosurfaces: red Δφ = +level, blue Δφ = −level. Volume: stronger colour '
-                   'where |Δφ| is larger. Grey: surface of the space accessible to a 1.4 Å probe. '
-                   'Drag to rotate, scroll to zoom.')
+        st.caption('Red/blue: positive/negative potential in the pore. Drag to rotate.')
     with tslice:
         n = np.load(res['grid'])['n']
         a, b = st.columns([1, 3])
