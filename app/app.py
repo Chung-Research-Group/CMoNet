@@ -74,6 +74,10 @@ def run_one(name, data):
         res['notes'] = notes
         if any(n.startswith('partial occupancy') for n in notes):
             raise RuntimeError('this CIF has partial occupancy (disorder). Resolve the disorder and upload it again.')
+        solvent = [n for n in notes if 'solvent' in n]
+        if solvent:
+            raise RuntimeError(f'{solvent[0].replace(", possibly guests or solvent", "")} found (likely solvent or guests). '
+                               'Remove them and upload the solvent-free structure again.')
         if n_atoms > MAX_ATOMS:
             raise RuntimeError(f'{n_atoms:,} atoms in the unit cell. The web app takes up to {MAX_ATOMS:,}; '
                                'use predict.py from GitHub for larger cells.')
@@ -429,8 +433,7 @@ lines = []
 if borderline:
     lines.append('<div class="cm-line cm-warn">⚠ Borderline: near −3 or the models disagree</div>')
 if res['notes']:
-    lines.append('<div class="cm-line cm-warn">⚠ ' + '; '.join(res['notes']).capitalize() +
-                 ' — remove them and run again</div>')
+    lines.append('<div class="cm-line cm-warn">⚠ ' + '; '.join(res['notes']).capitalize() + '</div>')
 e = res['entry']
 if e:
     lines.append('<div class="cm-line cm-info">ⓘ This MOF was in the training data, so this is not a test on a new MOF</div>')
