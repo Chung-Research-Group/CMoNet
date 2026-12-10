@@ -294,8 +294,8 @@ def potential_panel(res):
             with st.spinner('Processing… drawing the 3D potential'):
                 fig3d = field_figure(res, mode, level, True, show_atoms, 'Element', 0, show_bonds)
                 st.plotly_chart(fig3d, width='stretch', key='pot3d')
-            if show_atoms:
-                st.markdown(f'<div class="cm-elem">{element_key(res)}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="cm-elem">{element_key(res) if show_atoms else ""}</div>',
+                        unsafe_allow_html=True)                 # always drawn: no layout jump
     with tslice:
         n = np.load(res['grid'])['n']
         a, b = st.columns([1, 3])
@@ -360,12 +360,17 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSideb
 <div class="cm-tag">Hydrophilic or hydrophobic? Predict it for a MOF from its CIF.</div>
 ''', unsafe_allow_html=True)
 
-EXAMPLES = sorted((core.ROOT / 'examples' / 'cifs').glob('*.cif'))
+# Well-known MOFs from CoRE MOF 2024 (unmodified CIFs); class = CoRE MOF 2024 simulated label (log10 K_H vs -3)
+_EX = Path(__file__).resolve().parent / 'examples'
+_NAMES = dict(pd.read_csv(_EX / 'names.csv').values)
+EXAMPLES = sorted(_EX.glob('*.cif'), key=lambda p: (core.dataset_entry(p.name)['log10_KH_sim'] >= core.THRESHOLD,
+                                                       _NAMES.get(p.stem, p.stem)))
 
 
 def example_label(p):
-    m = re.match(r'\d{4}\[(.+?)\]\[(.+?)\]', p.stem)
-    return f'{m.group(1)} · {m.group(2)} — {p.stem}' if m else p.stem
+    e = core.dataset_entry(p.name)
+    kind = 'hydrophilic' if e and e['log10_KH_sim'] >= core.THRESHOLD else 'hydrophobic'
+    return f'{_NAMES.get(p.stem, p.stem)} ({kind})'
 
 
 def footer():
@@ -417,7 +422,11 @@ results = []
 bar = st.progress(0.0, text='Starting')
 for k, (name, data) in enumerate(inputs):
     bar.progress(k / len(inputs), text=f'Predicting {name} ({k + 1}/{len(inputs)}), usually under a minute')
-    results.append(run_one(name, data))
+    r = run_one(name, data)
+    stem = Path(name).stem
+    if stem in _NAMES:                                     # examples: show the common name
+        r = dict(r, file=f'{_NAMES[stem]} ({stem})')
+    results.append(r)
 bar.empty()
 ok = [r for r in results if r['status'] == 'ok']
 for r in results:
@@ -475,6 +484,9 @@ if res['notes']:
 e = res['entry']
 if e:
     lines.append('<div class="cm-line cm-info">ⓘ This MOF was in the training data, so this is not a test on a new MOF</div>')
+with st.expander(f'Pore electrostatic potential · {res["file"]}'):
+    potential_panel(res)
+
 with st.container(border=True):
     left, right = st.columns([1.1, 1], gap='medium')
     left.markdown(
@@ -527,9 +539,6 @@ with st.container(border=True):
     with right:
         structure_panel(res)
 
-
-with st.expander('Pore electrostatic potential'):
-    potential_panel(res)
 
 with st.expander('15 model predictions'):
     st.dataframe(pd.DataFrame({'Model': [model_name(n) for n in res['names']],
