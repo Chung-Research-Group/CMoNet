@@ -212,7 +212,11 @@ def field_figure(res, mode, level, show_pore, show_atoms, atom_color, max_points
     else:
         traces.append(atom_traces(res, atom_color)[0])
     fig = go.Figure(traces)
-    fig.update_layout(height=650, margin=dict(l=0, r=0, t=10, b=0), showlegend=False,
+    note = ('<span style="color:#c0392b"><b>red</b></span>: higher than the pore average · '
+            '<span style="color:#2166ac"><b>blue</b></span>: lower · grey: pore surface') if mode == 'Isosurfaces' \
+        else 'Colour: potential relative to the pore average (V)'
+    fig.update_layout(height=650, margin=dict(l=0, r=0, t=40, b=0), showlegend=False, font=dict(size=13, color=INK),
+                      title=dict(text=note, font=dict(size=14, color=INK), x=0, xanchor='left'),
                       scene=dict(aspectmode='data', xaxis_title='x (Å)', yaxis_title='y (Å)', zaxis_title='z (Å)'))
     return fig
 
@@ -223,11 +227,12 @@ def slice_figure(res, axis, index):
     names = 'abc'
     other = [names[i] for i in range(3) if i != axis]
     fig = go.Figure(go.Heatmap(z=plane.T, colorscale='RdBu_r', zmin=-lim, zmax=lim,
-                               colorbar=dict(title='φ (V)', thickness=14),
+                               colorbar=dict(title='Potential φ (V)', thickness=14),
                                hovertemplate=f'{other[0]} %{{x}}, {other[1]} %{{y}}: φ = %{{z:.3f}} V<extra></extra>'))
     fig.update_layout(height=460, margin=dict(l=0, r=0, t=30, b=0), plot_bgcolor='#d9d9d9',
-                      title=f'plane {names[axis]} = {index}/{n[axis]} (grey: framework, not accessible)',
-                      xaxis_title=f'grid index along {other[0]}', yaxis_title=f'grid index along {other[1]}')
+                      title=dict(text=f'Slice {index} of {n[axis]} along {names[axis]}  ·  grey = framework (no water access)', font=dict(size=14, color=INK)),
+                      font=dict(size=13, color=INK),
+                      xaxis_title=f'grid point along cell axis {other[0]}', yaxis_title=f'grid point along cell axis {other[1]}')
     h, w = plane.T.shape
     fig.update_xaxes(range=[-0.5, w - 0.5], constrain='domain', showgrid=False)
     fig.update_yaxes(range=[-0.5, h - 0.5], scaleanchor='x', constrain='domain', showgrid=False)
@@ -410,22 +415,33 @@ with st.container(border=True):
     fig = go.Figure()
     fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor=ORANGE, opacity=0.08, line_width=0)
     fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor=BLUE, opacity=0.08, line_width=0)
-    fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', hovertemplate='%{x:.2f}<extra></extra>',
-                             marker=dict(size=7, color='#9ca3af', opacity=0.7)))
-    fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', hovertemplate='%{x:.2f}<extra></extra>',
-                             marker=dict(size=15, color=color, symbol='diamond')))
+    fig.add_vline(x=core.THRESHOLD, line=dict(color=INK, width=1.2, dash='dash'))
+    fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', name='each model (15)',
+                             hovertemplate='one model: %{x:.2f}<extra></extra>',
+                             marker=dict(size=8, color='#9ca3af', opacity=0.8)))
+    fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', name='average',
+                             hovertemplate='average: %{x:.2f}<extra></extra>',
+                             marker=dict(size=16, color=color, symbol='diamond', line=dict(color='white', width=1))))
     if e:
-        fig.add_trace(go.Scatter(x=[e['log10_KH_sim']], y=[0.55], mode='markers', marker=dict(size=9, color=INK,
-                                 symbol='x'), hovertemplate='simulated %{x:.2f}<extra></extra>'))
-    fig.add_annotation(x=lo + 0.1, y=0.92, text='hydrophobic', showarrow=False, xanchor='left',
+        fig.add_trace(go.Scatter(x=[e['log10_KH_sim']], y=[0], mode='markers', name='simulated (GCMC)',
+                                 marker=dict(size=11, color=INK, symbol='x'),
+                                 hovertemplate='simulated: %{x:.2f}<extra></extra>'))
+    fig.add_annotation(x=lo + 0.1, y=0.85, text='<b>hydrophobic</b>', showarrow=False, xanchor='left',
                        font=dict(size=13, color=ORANGE))
-    fig.add_annotation(x=hi - 0.1, y=0.92, text='hydrophilic', showarrow=False, xanchor='right',
+    fig.add_annotation(x=hi - 0.1, y=0.85, text='<b>hydrophilic</b>', showarrow=False, xanchor='right',
                        font=dict(size=13, color=BLUE))
-    fig.update_layout(height=135, margin=dict(l=4, r=4, t=4, b=40), showlegend=False, plot_bgcolor='white',
-                      paper_bgcolor='white', yaxis=dict(visible=False, range=[-0.7, 1]),
-                      xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, tickfont=dict(size=12, color=INK),
-                                 tickvals=[-6, -4, core.THRESHOLD, -2, 0],
-                                 title=dict(text='log₁₀ K_H  ·  dots: 15 models  ·  ◆ mean', font=dict(size=12, color=MUTED))))
+    fig.add_annotation(x=core.THRESHOLD + 0.08, y=-0.8, text='threshold −3', showarrow=False, xanchor='left',
+                       font=dict(size=11, color=INK))
+    fig.update_layout(height=215, margin=dict(l=8, r=8, t=8, b=8), plot_bgcolor='white', paper_bgcolor='white',
+                      showlegend=True,
+                      legend=dict(orientation='h', x=0, y=-0.62, xanchor='left', yanchor='top',
+                                  font=dict(size=12, color=INK)),
+                      yaxis=dict(visible=False, range=[-1.05, 1.15], fixedrange=True),
+                      xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, fixedrange=True,
+                                 showline=True, linecolor=LINE, ticks='outside', tickcolor=LINE,
+                                 tickfont=dict(size=13, color=INK), dtick=1,
+                                 title=dict(text='Predicted log<sub>10</sub> K<sub>H</sub> (mmol g<sup>−1</sup> Pa<sup>−1</sup>)',
+                                            font=dict(size=14, color=INK), standoff=6)))
     left.plotly_chart(fig, width='stretch', config={'displayModeBar': False})
 
     with right:
