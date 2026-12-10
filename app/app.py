@@ -1,4 +1,4 @@
-"""CMoNet app: drop CIF files, get the predicted water Henry's constant and see the pore electrostatic potential.
+"""CMoNet app: drop a CIF file, get the predicted water Henry's constant and see the pore electrostatic potential.
 
 Run from the repository folder:
     streamlit run app/app.py
@@ -59,7 +59,7 @@ def run_one(name, data):
                                'Run predict.py from the repository for larger cells.')
         if not core.has_charges(text):
             if not st.session_state.get('use_pacman', True):
-                raise RuntimeError('no _atom_site_charge in the CIF (turn on PACMAN charges in the sidebar)')
+                raise RuntimeError('no _atom_site_charge in the CIF, and PACMAN is not available to assign charges')
             cif = core.assign_pacman(cif)
             res['charges'] = 'PACMAN (DDEC6)'
         stats = core.featurize(cif, sid, work)
@@ -167,27 +167,25 @@ def slice_figure(res, axis, index):
 
 
 # ---------------------------------------------------------------- page
-st.title('CMoNet')
-st.caption('Charge-aware Multi-modal neural Network: water affinity of metal–organic frameworks from the framework '
-           'partial charges')
+st.markdown(
+    '<h1 style="margin-bottom:0">CMoNet <span style="font-size:0.5em;font-weight:400;color:#555">'
+    '<b>C</b>harge-aware <b>M</b>ulti-m<b>o</b>dal neural <b>Net</b>work</span></h1>',
+    unsafe_allow_html=True)
+st.markdown(
+    'Predicts the water affinity of a metal–organic framework, as hydrophilic or hydrophobic, from its crystal '
+    "structure and framework partial charges. Upload one CIF file to get the predicted Henry's constant of water.")
 
 with st.sidebar:
-    st.header('Settings')
-    st.session_state['use_pacman'] = st.toggle(
-        'Assign PACMAN charges when a CIF has none', value=True, disabled=not core.pacman_available(),
-        help='CIFs without _atom_site_charge get PACMAN DDEC6 charges (pip install PACMAN-charge). '
-             'The paper used the PACMAN charges of CoRE MOF 2024.')
-    if not core.pacman_available():
-        st.warning('PACMAN is not installed: only CIFs with _atom_site_charge can be used.')
-    max_points = st.slider('Points in the "Points" view', 2000, 60000, 20000, 2000)
-    st.divider()
+    st.header('About')
     st.markdown(
-        '**Prediction.** log10 of the Henry\'s constant of water, K_H (mmol g⁻¹ Pa⁻¹), as the mean of the 15 '
-        'trained models (5 data splits × 3 seeds); hydrophilic when the mean is −3 or higher. The spread is '
-        'the standard deviation over the 15 models.\n\n'
-        '**Potential.** Ewald electrostatic potential of the framework charges on a 0.5 Å grid, at the points '
-        'accessible to a 1.4 Å probe — the grid that CMoNet reads.\n\n'
-        'Structures in the paper\'s dataset were in the training set of most models.')
+        "**Prediction.** log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹), as the mean of 15 "
+        'trained models (5 data splits × 3 seeds). Hydrophilic when the mean is −3 or higher. The spread is the '
+        'standard deviation over the 15 models.\n\n'
+        '**Charges.** The partial charges in the CIF (_atom_site_charge) are used. CIFs without charges get '
+        'PACMAN DDEC6 charges first, as in CoRE MOF 2024 used in the paper.\n\n'
+        '**Limits.** One structure at a time, at most 2,000 atoms in the unit cell. For many structures, run '
+        "predict.py from the repository. Structures in the paper's dataset were in the training set of most "
+        'models.')
     st.divider()
     st.markdown(
         '**Paper.** S. Yoon, J. Noh, Y. G. Chung. Framework Charges Inform Deep Learning of Metal–Organic '
@@ -195,76 +193,100 @@ with st.sidebar:
         '**Code and data.** [github.com/Chung-Research-Group/CMoNet]'
         '(https://github.com/Chung-Research-Group/CMoNet)')
 
+st.session_state['use_pacman'] = core.pacman_available()
 EXAMPLES = sorted((core.ROOT / 'examples' / 'cifs').glob('*.cif'))
-file = st.file_uploader('Drop a CIF file here (one structure at a time)', type=['cif'])
+c_up, c_ex = st.columns([3, 2])
+file = c_up.file_uploader('CIF file (one structure)', type=['cif'])
 inputs = [(file.name, file.getvalue())] if file is not None else []
 if not inputs and EXAMPLES:
-    pick = st.selectbox('…or try an example from CoRE MOF 2024', ['(none)'] + [p.name for p in EXAMPLES])
+    pick = c_ex.selectbox('…or try an example from CoRE MOF 2024', ['(none)'] + [p.name for p in EXAMPLES])
     if pick != '(none)':
         inputs = [(pick, (core.ROOT / 'examples' / 'cifs' / pick).read_bytes())]
 if not inputs:
-    st.info('Drop one CIF file. CIFs with _atom_site_charge (for example CoRE MOF 2024) are used as they are; '
-            'others get PACMAN charges first. For many structures, run predict.py from '
-            '[the repository](https://github.com/Chung-Research-Group/CMoNet).')
     st.stop()
 
-rows = []
-progress = st.progress(0.0, text='Running')
-for k, (name, data) in enumerate(inputs):
-    progress.progress(k / len(inputs), text=f'{name}: charges, graph, grid, prediction')
-    rows.append(run_one(name, data))
-progress.empty()
+name, data = inputs[0]
+with st.spinner(f'{name}: charges, graph, grid and prediction...'):
+    res = run_one(name, data)
 
-ok = [r for r in rows if r['status'] == 'ok']
-table = pd.DataFrame([{
-    'file': r['file'],
-    'log10 K_H (pred.)': round(r['log10_KH'], 3) if r['status'] == 'ok' else None,
-    'spread (15 models)': round(r['std'], 3) if r['status'] == 'ok' else None,
-    'class': ('hydrophilic' if r['log10_KH'] >= core.THRESHOLD else 'hydrophobic') if r['status'] == 'ok' else '',
-    'charges': r['charges'],
-    'atoms': r.get('n_atoms'),
-    'accessible fraction': round(r['accessible'], 3) if r['status'] == 'ok' else None,
-    'status': r['status'],
-} for r in rows])
+if res['status'] != 'ok':
+    st.error(f'{name}: {res["status"]}')
+    st.stop()
 
-st.subheader('Predictions')
-st.dataframe(table, hide_index=True, width='stretch')
-st.download_button('Download CSV', table.to_csv(index=False).encode(), 'cmonet_predictions.csv', 'text/csv')
+# ---- result (main)
+hydrophilic = res['log10_KH'] >= core.THRESHOLD
+label = 'Hydrophilic' if hydrophilic else 'Hydrophobic'
+color = '#2166ac' if hydrophilic else '#c0392b'
+card = (
+    '<div style="border:1px solid #ddd;border-radius:12px;padding:18px 22px;margin:8px 0 4px 0">'
+    f'<div style="font-size:0.95em;color:#666;word-break:break-all">{name}</div>'
+    '<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:28px;margin-top:6px">'
+    f'<div style="font-size:2.4em;font-weight:700;color:{color}">{label}</div>'
+    f'<div style="font-size:1.25em">log<sub>10</sub> K<sub>H</sub> = <b>{res["log10_KH"]:.2f}</b>'
+    f' &plusmn; {res["std"]:.2f}</div>'
+    '<div style="font-size:1.0em;color:#555">K<sub>H</sub> in mmol g<sup>−1</sup> Pa<sup>−1</sup>; '
+    'hydrophilic when log<sub>10</sub> K<sub>H</sub> ≥ −3</div></div>'
+    f'<div style="font-size:0.95em;color:#555;margin-top:8px">Charges: {res["charges"]} &nbsp;·&nbsp; '
+    f'{res["n_atoms"]} atoms in the unit cell &nbsp;·&nbsp; ± : standard deviation over the 15 models</div></div>')
+st.markdown(card, unsafe_allow_html=True)
 
-if ok:
-    st.subheader('Pore electrostatic potential')
-    pick = st.selectbox('Structure', [r['file'] for r in ok])
-    res = next(r for r in ok if r['file'] == pick)
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric('log10 K_H', f'{res["log10_KH"]:.2f}', help='mean of the 15 models')
-    c2.metric('Class', 'hydrophilic' if res['log10_KH'] >= core.THRESHOLD else 'hydrophobic')
-    c3.metric('Spread', f'± {res["std"]:.2f}')
-    c4.metric('Charges', res['charges'])
+each = np.asarray(res['each'])
+lo = min(-7.0, float(each.min()) - 0.5)
+hi = max(1.0, float(each.max()) + 0.5)
+fig = go.Figure()
+fig.add_vrect(x0=lo, x1=core.THRESHOLD, fillcolor='#c0392b', opacity=0.07, line_width=0)
+fig.add_vrect(x0=core.THRESHOLD, x1=hi, fillcolor='#2166ac', opacity=0.07, line_width=0)
+fig.add_vline(x=core.THRESHOLD, line=dict(color='#333', dash='dash', width=1.5))
+fig.add_trace(go.Scatter(x=each, y=np.zeros_like(each), mode='markers', name='each model',
+                         marker=dict(size=9, color='#999', opacity=0.7),
+                         hovertemplate='%{x:.2f}<extra>model</extra>'))
+fig.add_trace(go.Scatter(x=[res['log10_KH']], y=[0], mode='markers', name='mean',
+                         error_x=dict(type='constant', value=res['std'], thickness=2, width=8, color=color),
+                         marker=dict(size=18, color=color, symbol='diamond'),
+                         hovertemplate='mean %{x:.2f}<extra></extra>'))
+fig.add_annotation(x=(lo + core.THRESHOLD) / 2, y=0.85, text='hydrophobic', showarrow=False,
+                   font=dict(color='#c0392b'))
+fig.add_annotation(x=(core.THRESHOLD + hi) / 2, y=0.85, text='hydrophilic', showarrow=False,
+                   font=dict(color='#2166ac'))
+fig.update_layout(height=180, margin=dict(l=10, r=10, t=10, b=45), showlegend=False, plot_bgcolor='white',
+                  xaxis=dict(range=[lo, hi], showgrid=True, gridcolor='#eee', zeroline=False,
+                             title='log10 K_H (mmol g⁻¹ Pa⁻¹): mean (diamond) and the 15 models (grey)'),
+                  yaxis=dict(visible=False, range=[-1, 1.2]))
+st.plotly_chart(fig, width='stretch')
 
-    t3d, tslice, tmodels = st.tabs(['3D view', 'Slices', '15 models'])
+table = pd.DataFrame([{'file': name, 'log10_KH_pred': round(res['log10_KH'], 3),
+                       'spread_15_models': round(res['std'], 3), 'class': label.lower(),
+                       'charges': res['charges'], 'atoms': res['n_atoms']}])
+st.download_button('Download result (CSV)', table.to_csv(index=False).encode(),
+                   f'cmonet_{core.safe_id(name)}.csv', 'text/csv')
+
+# ---- details (secondary)
+with st.expander('Pore electrostatic potential: the grid that CMoNet reads', expanded=False):
+    t3d, tslice = st.tabs(['3D view', 'Slices'])
     with t3d:
         x, y, z, rel, acc, ref = volume_data(res['grid'])
         pore_vals = np.abs(rel[acc >= 0.5])
         top = float(np.percentile(pore_vals, 99)) if pore_vals.size else 0.1
-        a, b, c, d = st.columns([1.3, 1.6, 1, 1.4])
-        mode = a.radio('View', ['Isosurfaces', 'Volume', 'Points'], horizontal=False)
+        a, b, c, d = st.columns([1.2, 1.8, 1, 1.4])
+        mode = a.radio('View', ['Isosurfaces', 'Volume'])
         level = b.slider('Isosurface level |Δφ| (V)', 0.0, round(max(top, 0.02), 3),
                          round(float(np.percentile(pore_vals, 80)) if pore_vals.size else 0.05, 3),
                          step=0.005, disabled=mode != 'Isosurfaces')
-        show_pore = c.checkbox('Pore surface', True, disabled=mode == 'Points')
+        show_pore = c.checkbox('Pore surface', True)
         show_atoms = c.checkbox('Atoms', True)
         atom_color = d.radio('Atom colour', ['Element', 'Partial charge'])
-        st.plotly_chart(field_figure(res, mode, level, show_pore, show_atoms, atom_color, max_points), width='stretch')
+        st.plotly_chart(field_figure(res, mode, level, show_pore, show_atoms, atom_color, 0), width='stretch')
         st.caption(f'Δφ: electrostatic potential of the framework charges minus its mean over the pore '
-                   f'({ref:+.3f} V); a constant shift of φ does not change the forces on a molecule. '
-                   'Isosurfaces: red Δφ = +level, blue Δφ = −level. Volume: stronger colour where |Δφ| is larger. '
-                   'Grey: surface of the space accessible to a 1.4 Å probe. Drag to rotate, scroll to zoom.')
+                   f'({ref:+.3f} V). Isosurfaces: red Δφ = +level, blue Δφ = −level. Volume: stronger colour '
+                   'where |Δφ| is larger. Grey: surface of the space accessible to a 1.4 Å probe. '
+                   'Drag to rotate, scroll to zoom.')
     with tslice:
         n = np.load(res['grid'])['n']
         a, b = st.columns([1, 3])
         axis = 'abc'.index(a.radio('Plane normal to', ['a', 'b', 'c'], index=2, horizontal=True))
         index = b.slider('Plane', 0, int(n[axis]) - 1, int(n[axis]) // 2)
         st.plotly_chart(slice_figure(res, axis, index), width='stretch')
-    with tmodels:
-        names = [m[0] for m in models()]
-        st.dataframe(pd.DataFrame({'model': names, 'log10 K_H': np.round(res['each'], 3)}), hide_index=True)
+
+with st.expander('Predictions of the 15 models', expanded=False):
+    names = [m[0] for m in models()]
+    st.dataframe(pd.DataFrame({'model': names, 'log10 K_H': np.round(each, 3)}), hide_index=True)
