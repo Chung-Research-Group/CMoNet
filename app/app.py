@@ -43,6 +43,8 @@ def workdir():
 
 MAX_ATOMS = int(os.environ.get('CMONET_APP_MAX_ATOMS', 2000))  # memory of free hosting (about 2.7 GB)
 MAX_FILES = 5
+MEANING = {'Hydrophobic': 'weak affinity for water at low humidity',
+           'Hydrophilic': 'strong affinity for water at low humidity'}
 
 
 def run_one(name, data):
@@ -275,9 +277,11 @@ def example_label(p):
 
 def footer():
     st.markdown(
-        '<div class="cm-foot">S. Yoon, J. Noh, Y. G. Chung (submitted) · '
+        '<div class="cm-foot">Sunghyun Yoon, Juhwan Noh, Yongchul G. Chung. Framework Charges Inform Deep Learning '
+        'of Metal–Organic Framework Hydrophobicity through the Pore Electrostatic Potential. '
+        'Submitted to <i>Journal of Chemical Information and Modeling</i>.<br>'
         '<a href="https://github.com/Chung-Research-Group/CMoNet">GitHub</a> · MIT License · '
-        '© 2026 S. Yoon, Y. G. Chung<br>'
+        '© 2026 Sunghyun Yoon, Yongchul G. Chung<br>'
         'Examples: CoRE MOF 2024 (<a href="https://doi.org/10.5281/zenodo.15055758">CC BY 4.0</a>) · '
         'Charges: PACMAN · Model estimates, not measurements · Do not upload confidential files</div>',
         unsafe_allow_html=True)
@@ -285,17 +289,20 @@ def footer():
 
 with st.container(border=True):
     c_up, c_ex = st.columns([3, 2], gap='medium')
-    files = c_up.file_uploader('CIF files (up to 5)', type=['cif'], accept_multiple_files=True)
+    files = c_up.file_uploader('Upload your CIF files here (up to 5)', type=['cif'], accept_multiple_files=True,
+                               help='Drag files into the box, or click Browse files. One MOF per file.')
     inputs = [(f.name, f.getvalue()) for f in files or []]
     labels = {example_label(p): p for p in EXAMPLES}
-    pick = c_ex.selectbox('or an example', ['—'] + list(labels), disabled=bool(inputs))
+    pick = c_ex.selectbox('No file? Try an example', ['—'] + list(labels), disabled=bool(inputs),
+                       help='Remove the uploaded files to use an example.')
     if not inputs and pick != '—':
         inputs = [(labels[pick].name, labels[pick].read_bytes())]
     if len(inputs) > MAX_FILES:
         st.warning(f'Only the first {MAX_FILES} files are used.')
         inputs = inputs[:MAX_FILES]
     h, b = st.columns([3, 1])
-    h.caption('Use solvent-free (ASR) structures. Charges: from the CIF, otherwise PACMAN.')
+    h.caption('Please remove solvent first: the model was trained on solvent-free (ASR) structures. '
+              'No charges in the file? We add them for you (PACMAN).')
     clicked = b.button('Predict', type='primary', disabled=not inputs, width='stretch')
 
 signature = tuple(core.file_hash(d) for _, d in inputs)
@@ -308,7 +315,7 @@ if not inputs or st.session_state.get('ran') != signature:
 results = []
 bar = st.progress(0.0, text='Starting')
 for k, (name, data) in enumerate(inputs):
-    bar.progress(k / len(inputs), text=f'{name} ({k + 1}/{len(inputs)})')
+    bar.progress(k / len(inputs), text=f'Predicting {name} ({k + 1}/{len(inputs)}), usually under a minute')
     results.append(run_one(name, data))
 bar.empty()
 ok = [r for r in results if r['status'] == 'ok']
@@ -327,7 +334,7 @@ if len(results) > 1:
                      'log10 K_H': round(r['log10_KH'], 2), '±': round(r['std'], 2), 'Agree': f'{agree}/15'})
     table = pd.DataFrame(rows)
     st.dataframe(table, hide_index=True, width='stretch')
-    res = next(r for r in ok if r['file'] == st.selectbox('Show', [r['file'] for r in ok]))
+    res = next(r for r in ok if r['file'] == st.selectbox('Show details for', [r['file'] for r in ok]))
 else:
     res = ok[0]
     table = None
@@ -350,6 +357,7 @@ with st.container(border=True):
     left.markdown(
         f'<div class="cm-file">{res["file"]}</div>'
         f'<div class="cm-class" style="color:{color}">{label}</div>'
+        f'<div class="cm-file">{MEANING[label]}</div>'
         f'<div class="cm-value">log<sub>10</sub> K<sub>H</sub> <b>{res["log10_KH"]:.2f}</b> ± {res["std"]:.2f} '
         f'<span>mmol g<sup>−1</sup> Pa<sup>−1</sup></span></div>'
         f'<span class="cm-chip">{agree}/15 models agree</span><span class="cm-chip">charges: {res["charges"]}</span>'
@@ -371,10 +379,11 @@ with st.container(border=True):
                        font=dict(size=10, color=ORANGE))
     fig.add_annotation(x=hi - 0.1, y=0.92, text='hydrophilic', showarrow=False, xanchor='right',
                        font=dict(size=10, color=BLUE))
-    fig.update_layout(height=105, margin=dict(l=4, r=4, t=4, b=26), showlegend=False, plot_bgcolor='white',
+    fig.update_layout(height=120, margin=dict(l=4, r=4, t=4, b=40), showlegend=False, plot_bgcolor='white',
                       paper_bgcolor='white', yaxis=dict(visible=False, range=[-0.7, 1]),
                       xaxis=dict(range=[lo, hi], showgrid=False, zeroline=False, tickfont=dict(size=10, color=MUTED),
-                                 tickvals=[-6, -4, core.THRESHOLD, -2, 0]))
+                                 tickvals=[-6, -4, core.THRESHOLD, -2, 0],
+                                 title=dict(text='log₁₀ K_H  ·  dots: 15 models  ·  ◆ mean', font=dict(size=10, color=MUTED))))
     left.plotly_chart(fig, width='stretch', config={'displayModeBar': False})
 
     with right:
