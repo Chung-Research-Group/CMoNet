@@ -153,3 +153,52 @@ def new_workdir():
 
 def remove_workdir(path):
     shutil.rmtree(path, ignore_errors=True)
+
+
+def check_structure(cif_text):
+    """Parse a CIF and look for things that change the prediction: partial occupancy and small isolated molecules
+    (guests or solvent). Returns (n_atoms, notes). Raises ValueError with a plain message if the CIF cannot be read."""
+    import warnings
+    from pymatgen.core import Structure
+    from pymatgen.analysis.local_env import CovalentRadius
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            st = Structure.from_str(cif_text, fmt='cif')
+    except Exception as e:  # noqa: BLE001
+        raise ValueError('this file could not be read as a crystal structure (CIF)') from e
+    notes = []
+    if not st.is_ordered:
+        notes.append('partial occupancy (disorder) in the CIF')
+    n = len(st)
+    rad = np.array([CovalentRadius.radius.get(site.species.elements[0].symbol, 1.5) for site in st])
+    i, j, _, d = st.get_neighbor_list(3.5)
+    bond = d < 1.25 * (rad[i] + rad[j])
+    if n:
+        adj = coo_matrix((np.ones(bond.sum()), (i[bond], j[bond])), shape=(n, n))
+        _, comp = connected_components(adj, directed=False)
+        sizes = np.bincount(comp)
+        small = sizes[sizes <= max(30, int(0.05 * n))]
+        if len(small) and sizes.max() > small.max():
+            notes.append(f'{len(small)} small isolated molecule(s), possibly guests or solvent')
+    return n, notes
+
+
+_INDEX = None
+
+
+def dataset_entry(name):
+    """Row of the paper's dataset for a file named like a CoRE MOF 2024 id, or None."""
+    global _INDEX
+    if _INDEX is None:
+        import csv
+        with open(Path(__file__).with_name('dataset_index.csv')) as f:
+            _INDEX = {r['coreid']: r for r in csv.DictReader(f)}
+    stem = Path(name).stem
+    for key in (stem, re.sub(r'_pacman$', '', stem)):
+        if key in _INDEX:
+            r = _INDEX[key]
+            return dict(coreid=key, log10_KH_sim=float(r['log10_KH_sim']), test_split=int(r['test_split']))
+    return None
