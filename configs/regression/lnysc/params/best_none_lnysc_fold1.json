@@ -16,6 +16,6 @@
     "grid_hidden_dim": 128,
     "charge_embed_dim": 16
   },
-  "source": "configs/regression/params_final2/tune_T1_none_f1.json",
+  "source": "configs/regression/params_tuned/tune_T1_none_f1.json",
   "split_file": "data/splits/split_lnysc/split_fold1.json"
 }

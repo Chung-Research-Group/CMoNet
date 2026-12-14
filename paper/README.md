@@ -54,6 +54,3 @@ repository root (`bash paper/build_all.sh`, `bash paper/build_final_figures.sh`;
   `TableS6` = Table S12, `TableS7` = Table S13, `TableS8` = Table S15.
 - The figures of the submitted manuscript were restyled (fonts and colors), and Scheme 1a and the TOC graphic were
   rendered separately; the scripts here reproduce their content and data, not their final styling.
-- `paper/tables/Table1.csv` holds the values of the submitted manuscript. Rebuilding it from the stored random-forest
-  runs gives slightly different Descriptor RF values (accuracy 0.73, MCC 0.39, recall 0.51) and adds the two
-  "Descriptor RF + charge statistics" rows; the ROC-AUC (0.79) is the same.

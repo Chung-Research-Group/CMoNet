@@ -2,7 +2,11 @@
 
 **Manuscript:** Table S21 (screening for hydrophobic MOFs), Section 3.2
 
-Validation thresholds and skipped simulations for gas separation under humid conditions; validation re-prediction.
+Screening for gas separation under humid conditions: MOFs predicted hydrophilic are skipped, with the threshold
+chosen on the validation set for a target recall of hydrophobic MOFs; number of skipped simulations and missed
+hydrophobic MOFs. The stored runs keep test predictions only, so the validation predictions were computed again from
+the saved weights (`val_predictions/`); `check_test_repredict_vs_stored.csv` compares the recomputed test predictions
+with the stored ones (largest difference 0.0015 in log10 K_H; 1 class change in 15 runs, from GPU non-determinism).
 
 Files:
 - `check_test_repredict_vs_stored.csv`

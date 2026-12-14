@@ -8,8 +8,8 @@ Sources (nothing is recomputed here):
                3 seeds; class at log10 K_H >= -3. Regression metrics (MAE, RMSE, R2, Spearman of log10 K_H) from
                <analysis>/summary_tables -> extra/Table1_regression.*, extra/Table2_regression.*
   TableS6, S7  <analysis>/main_comparison/tables/TableS6.csv, TableS7.csv (SI Tables S12, S13)
-  TableS4, S5, S8   tuned hyperparameters (SI Tables S10, S11, S15) from configs/regression/params_final2, else
-               configs/regression/params_final; the batch sizes used by the runs are checked against their config.json
+  TableS4, S5, S8   tuned hyperparameters (SI Tables S10, S11, S15) from configs/regression/params_tuned and
+               configs/regression/gcca_main/params_tuned; the batch sizes used by the runs are checked against their config.json
                (hyperparameter_check.csv).
 The .tex files take caption, header and column layout from table_frames/ and hold the regenerated rows."""
 import json
@@ -209,7 +209,7 @@ except FileNotFoundError:
 
 # ---------------------------------------------------------------- Tables S4, S5, S8 (hyperparameters)
 def params(study):
-    for d in ('params_final2', 'gcca_main/params_final', 'params_final'):
+    for d in ('params_tuned', 'gcca_main/params_tuned'):
         p = CFG / d / f'{study}.json'
         if p.exists():
             return json.loads(p.read_text())['best_params'], f'{d}/{study}.json'

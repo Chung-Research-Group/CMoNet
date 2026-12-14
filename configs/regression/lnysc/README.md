@@ -2,9 +2,9 @@
 
 Parameter files for the runs trained, validated and tested without the 281 Ln/Y/Sc structures (SI Table S23).
 
-- Models: `best_none` = CMoNet (Mean), `--fusion_type none`, parameters from `params_final2/tune_T1_none_f{k}.json`;
+- Models: `best_none` = CMoNet (Mean), `--fusion_type none`, parameters from `params_tuned/tune_T1_none_f{k}.json`;
   `abl_graphonly` = Graph only, `--fusion_type gate --no_grid --no_volume`, parameters from
-  `params_final2/tune_T4_nogrid_f{k}.json`. Seeds 22, 32 and 42.
+  `params_tuned/tune_T4_nogrid_f{k}.json`. Seeds 22, 32 and 42.
 - `params/{name}_lnysc_fold{k}.json`: the tuned parameters unchanged; the class counts (`n_strong`, `n_weak`) are
   recomputed on the Ln/Y/Sc-free training set.
 - Folds: `data/splits/split_lnysc/split_fold{k}.json`; grid normalisation: `data/norm_stats/norm_lnysc/lnysc_fold{k}.json`.

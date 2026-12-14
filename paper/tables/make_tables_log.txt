@@ -1,4 +1,4 @@
-wrote Table1.csv/.tex (7 rows)
+wrote Table1.csv/.tex (9 rows)
 wrote Table2.csv/.tex (8 rows)
 wrote extra/Table1_regression.csv/.tex (7 rows)
 wrote extra/Table2_regression.csv/.tex (8 rows)

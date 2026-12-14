@@ -219,7 +219,7 @@ trained the model of split 1, seed 22 (`results/runs/regression/group/best_gcca_
 
 ```bash
 python paper/training/train_paper.py --run_name best_gcca_f0_s22 --seed 22 --fusion_type gcca \
-    --params_json configs/regression/params_exp2/group/best_gcca_fold0.json \
+    --params_json configs/regression/params_runs/group/best_gcca_fold0.json \
     --label_file data/labels.csv --target_file data/target.csv \
     --graph_dir data/inputs/graphs --grid_dir data/inputs/grids --grid_format fixed05 \
     --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
@@ -343,7 +343,7 @@ Model and training:
 |---|---|---|
 | `--fusion_type` | `gcca` | Grid pooling: `gcca` (graph-conditioned cross-attention, final CMoNet), `gate` (graph-conditioned gate), `none` (mean pooling). |
 | `--no_grid`, `--no_graph`, `--no_volume`, `--no_charge` | off | Ablations: remove the grid branch, the graph branch, the volume input, or the partial-charge embedding. |
-| `--params_json` | paper, split 1 | `best_params.json` from `tune.py`, or a file in `configs/regression/params_exp2/`. |
+| `--params_json` | paper, split 1 | `best_params.json` from `tune.py`, or a file in `configs/regression/params_runs/`. |
 | `--batch_size` | from `--params_json` | Structures per batch. |
 | `--max_epochs`, `--patience` | `300`, `30` | Epoch budget and early stopping. |
 | `--select_by` | `auc` | Epoch selection by the material-level validation ROC-AUC (paper) or MAE. With one class in the validation set, MAE is used. |

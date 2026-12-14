@@ -20,9 +20,9 @@ its own (`--help`).
 
 | File | Content | Source |
 |---|---|---|
-| `ASR_data.csv` | CoRE MOF 2024 table of the all-solvent-removed (ASR) structures: `coreid`, `refcode`, `Metal Types`, `Has OMS`, `mofid-v1`, `mofid-v2`, `KH_Classes`, ... (8,856 rows) | CoRE MOF 2024 |
+| `ASR_data.csv` | CoRE MOF 2024 table of the all-solvent-removed (ASR) structures: `coreid`, `refcode`, `Metal Types`, `Has OMS`, `mofid-v1`, `mofid-v2`, `KH_Classes`, ... (8,856 rows; the public release holds the Supporting-Information subset) | CoRE MOF 2024 |
 | `ASR_water.csv` | water Henry's constants (`coreid`, `K_H(mmol/g) Pa)`); a copy is in `data/dataset_earlier/raw/` | CoRE MOF 2024 |
-| `checkers/<MOSAEC, MOFChecker, Chen-Manz>/CoREMOF_v8.csv` | per-structure results of the three structure checkers | CoRE MOF 2024 team |
+| `checkers/<MOSAEC, MOFChecker, Chen-Manz, MOFClassifier>/CoREMOF_v8.csv` | per-structure results of the structure checkers | CoRE MOF 2024 team (not included here) |
 | `CoREMOF2024DB/` | the unpacked database; CIF files with PACMAN charges | CoRE MOF 2024 |
 
 The public CoRE MOF 2024 release on Zenodo (https://zenodo.org/records/15055758) holds only the structures taken from
@@ -60,7 +60,7 @@ python scripts/dataset/step5_groups.py --table work/earlier/ASR_data_without_err
 python scripts/dataset/step6_splits.py --groups work/earlier/groups.csv --outdir work/earlier/splits
 # final data set (2,674): steps 0-5 of build_dataset.sh, then
 python scripts/dataset/step6b_extend_splits.py --groups work/groups.csv --previous work/earlier/splits \
-    --previous_811 data/splits/earlier/legacy/split_assignment_old.csv --outdir work/splits_paper
+    --previous_811 data/splits/earlier/split_8_1_1/split_assignment.csv --outdir work/splits_paper
 ```
 
 Topology and formula must cover the structures of both data sets (run steps 3 and 4 on the union of their ids).
@@ -73,10 +73,10 @@ Checked against the stored data (`data/`), with the database files of the CoRE M
 | step 2 with the stored step 1 scores | `data/filtered/dataset/*.csv`, `data/labels.csv`, `data/target.csv` | identical (2,674 structures) |
 | step 2 with the checker-file MOFClassifier scores | the 2,611 structures of the earlier data set | identical |
 | step 4 on the 20 example CIFs | stored reduced formulas | identical |
-| step 5 with the stored topologies and formulas | `data/groups/groups_2676/` (2,674 structures), `data/groups/earlier/final/` (2,611) | identical groups |
+| step 5 with the stored topologies and formulas | `data/groups/groups_2676/` (2,674 structures), `data/groups/earlier/groups/` (2,611) | identical groups |
 | step 6 on the earlier data set | `data/splits/earlier/group/` | identical folds |
 | step 6b | `data/splits/split_group/cv5_folds/`, `split_8_1_1/` | identical folds |
 
 Not run here: step 3 (CrystalNets; the stored outputs are in `data/groups/earlier/crystalnets_singlenodes/` and
 `data/groups/cn_65/`), and steps 0 and 1 on the full database. The 8:1:1 split of the earlier data set
-(`data/splits/earlier/legacy/`) is an input of step 6b and is not rebuilt.
+(`data/splits/earlier/split_8_1_1/`) is an input of step 6b and is not rebuilt.

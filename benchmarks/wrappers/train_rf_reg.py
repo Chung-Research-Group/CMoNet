@@ -34,7 +34,7 @@ m = a[a.coreid.isin(lab)].reset_index(drop=True); assert len(m) == len(lab) == 2
 assert all((TG[i] > -3) == bool(lab[i]) for i in m.coreid)
 assert set(m.coreid) <= set(groups)
 
-# --------------- features (paper code, unchanged apart from the input table)
+# --------------- features
 geo = ['LCD (Å)', 'PLD (Å)', 'Density (g/cm3)', 'ASA (m2/g)', 'PV (cm3/g)', 'VF']
 X = m[geo].copy()
 metals = m['Metal Types'].fillna('').str.split(',').apply(lambda l: [x.strip() for x in l if x.strip()])
@@ -45,8 +45,9 @@ X['M_LnYSc'] = metals.apply(lambda l: int(any(x in LN for x in l)))
 smi = m['mofid-v1'].fillna('').str.split(' ').str[0]
 pats = {'N': r'N|n', 'O': r'O|o', 'S': r'S(?!i|c|n|r|b|m)|s', 'F': r'F(?!e)', 'Cl': r'Cl', 'Br': r'Br',
         'Oneg': r'\[O-\]', 'OH': r'\[OH\]', 'NH': r'\[nH\]|\[NH', 'arom_n': r'n', 'C': r'C(?!l|o|u|d|e|r|s|a)|c', 'frag': r'\.'}
+cnt = smi.where(smi != 'unknown', '')   # MOFid-v1 'unknown' (no linker found): no linker counts
 for k, p in pats.items():
-    X['L_' + k] = smi.apply(lambda t: len(re.findall(p, t)))
+    X['L_' + k] = cnt.apply(lambda t: len(re.findall(p, t)))
 X['L_none'] = (smi == '').astype(int)
 topo = m['topology(SingleNodes)'].fillna('unk')
 for t in topo.value_counts().index[:15]:

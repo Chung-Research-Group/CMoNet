@@ -26,7 +26,7 @@ TRANSFORM=(
   --transform='s,split_v2keep_cn,split_group,g' --transform='s,norm_v2keep_cn,norm_group,g'
   --transform='s,grids_v3_all,grids,g' --transform='s,graphs_v3_all,graphs,g' --transform='s,dataset_v3,filtered,g'
   --transform='s,source_dataset_v1,dataset_earlier,g' --transform='s,groups/source_v1,groups/earlier,g'
-  --transform='s,splits/source_v1,splits/earlier,g'
+  --transform='s,splits/source_v1,splits/earlier,g' --transform='s,/r64new,/new,g'
 )
 mkdir -p "${ROOT}/.downloads"
 tail -n +2 "$MANIFEST" | while IFS=$'\t' read -r file sha bytes group dest; do

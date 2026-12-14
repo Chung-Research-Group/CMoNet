@@ -15,6 +15,6 @@
     "graph_hidden_dim": 512,
     "charge_embed_dim": 16
   },
-  "source": "configs/regression/params_final2/tune_T4_nogrid_f0.json",
+  "source": "configs/regression/params_tuned/tune_T4_nogrid_f0.json",
   "split_file": "data/splits/split_lnysc/split_fold0.json"
 }

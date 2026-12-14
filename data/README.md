@@ -10,8 +10,7 @@ Data of the paper; how it was built from CoRE MOF 2024: [`scripts/dataset/`](../
 | `target_clip6_0.csv` | K_H with log10 K_H clipped to [−6, 0] (clipping control, `analysis/clipping/`) |
 | `filtered/` | The filtered data set: tables after each filtering stage, MOFClassifier scores, lists of added and removed structures ([README](filtered/README.md)) |
 | `dataset_earlier/` | The earlier 2,611-structure data set (the final folds keep its fold assignment); `raw/ASR_water.csv` = water Henry's constants of CoRE MOF 2024 |
-| `groups/groups_2676/` | Duplicate groups (metal, linker, CrystalNets topology) used for all splits; `groups_withOMS/` for the data set with open metal sites |
-| `groups/earlier/`, `groups/cn_65/` | CrystalNets topology runs (2,611 + 65 structures) and reduced formulas; `groups/crystalnets/`, `groups_paper_check/`, `cn_check5/`, `check5_ids.txt` = checks of the grouping |
+| `groups/` | Duplicate groups used for all splits, CrystalNets topologies and reduced formulas ([README](groups/README.md)) |
 | `splits/split_group/cv5_folds/` | The five grouped splits of the paper (70:10:20); `splits/earlier/` = folds of the earlier data set |
 | `splits/split_other/`, `splits/split_lnysc/`, `splits/split_withOMS_cn/`, `splits/time_split_control/` | Ungrouped and deposition-year splits, splits without Ln/Y/Sc, with open metal sites, and the old-to-new control |
 | `norm_stats/` | Mean and standard deviation of the grid channels over the training structures of each split |

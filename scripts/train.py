@@ -2,7 +2,7 @@
 """Train CMoNet on log10 K_H of water and evaluate it on the test set of the split.
 
 Defaults are the final CMoNet of the paper: GCCA pooling, hyperparameters of split 1
-(configs/regression/params_exp2/group/best_gcca_fold0.json), up to 300 epochs with patience 30, epoch chosen by the
+(configs/regression/params_runs/group/best_gcca_fold0.json), up to 300 epochs with patience 30, epoch chosen by the
 material-level validation ROC-AUC. Outputs in <result_dir>/<run_name>/: best.pt, config.json, norm_stats.json,
 history.json, results.json, test_predictions.csv.
 

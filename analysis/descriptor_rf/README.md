@@ -2,18 +2,14 @@
 
 **Manuscript:** Table 1 (three descriptor RF rows), Section 3.1
 
-Random forest on geometric descriptors, with PACMAN or EQeq charge statistics (corrected descriptors).
+Random forest on 60 descriptors (6 Zeo++ pore descriptors, metal one-hot with an Ln/Y/Sc flag, element counts of the
+MOFid-v1 linker SMILES, topology one-hot; `benchmarks/wrappers/train_rf_reg.py`), alone and with statistics of the
+partial charges (PACMAN or EQeq). Structures whose MOFid-v1 is `unknown` (404) get zero linker counts.
 
 Files:
-- `charge_stats_eqeq.csv`
-- `charge_stats_pacman.csv`
-- `descriptor_features_2674_fixed.csv`
-- `fix_info.json`
-- `nb_tests.csv`
-- `per_run.csv`
-- `per_split.csv`
-- `table1_rows.csv`
-- `before_fix/`
-  - `before_fix/descriptor_features_2674.csv`
-  - `before_fix/rf_runs.csv`
-- `before_fix_charge/` (36 files)
+- `descriptor_features_2674.csv`: the 60 descriptors of each structure
+- `charge_stats_pacman.csv`, `charge_stats_eqeq.csv`: charge statistics added for the "+ PACMAN" / "+ EQeq" models
+- `rf_runs.csv`: metrics of each descriptor RF run (5 grouped splits and the deposition-year split, 3 seeds)
+- `per_run.csv`, `per_split.csv`: grouped-CV metrics per run and per split (mean of 3 seeds), with CMoNet (GCCA) for reference
+- `table1_rows.csv`: mean (SD) over the 5 splits, as in Table 1
+- `nb_tests.csv`: pairwise Nadeau-Bengio corrected t tests of the split-wise ROC-AUC

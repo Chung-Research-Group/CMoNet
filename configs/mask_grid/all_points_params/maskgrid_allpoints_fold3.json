@@ -17,6 +17,6 @@
     "n_attn_heads": 4,
     "charge_embed_dim": 16
   },
-  "source": "configs/regression/gcca_main/params_final/tune_T8_nochg_gcca_f3.json",
+  "source": "configs/regression/gcca_main/params_tuned/tune_T8_nochg_gcca_f3.json",
   "split_file": "data/splits/split_group/cv5_folds/split_fold3.json"
 }

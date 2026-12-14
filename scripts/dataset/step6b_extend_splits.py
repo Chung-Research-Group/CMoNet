@@ -16,7 +16,7 @@ split with the largest deficit against 0.8 / 0.1 / 0.1 for the group's majority 
 drawn after the test fold). The paper folds need this option, because it changes the random draws.
 
   python scripts/dataset/step6b_extend_splits.py --groups work/groups.csv --previous data/splits/earlier/group \
-      --previous_811 data/splits/earlier/legacy/split_assignment_old.csv --outdir work/splits_extended
+      --previous_811 data/splits/earlier/split_8_1_1/split_assignment.csv --outdir work/splits_extended
 
 Writes split_fold{0..4}.json and assignment_added.csv (rule and folds of each added structure).
 """

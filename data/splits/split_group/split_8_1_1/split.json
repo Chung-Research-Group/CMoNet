@@ -4,7 +4,7 @@
  "group_file": "data/groups/groups_2676/split_assignment_new.csv",
  "n_structures": 2674,
  "ratio": "8:1:1",
- "source": "data/splits/earlier/legacy/split_assignment_old.csv",
+ "source": "data/splits/earlier/split_8_1_1/split_assignment.csv",
  "counts": {
   "train": 2139,
   "val": 267,

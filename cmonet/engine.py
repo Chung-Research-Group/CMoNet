@@ -33,8 +33,8 @@ from models.model import GraphElectrostaticModel, patch_aux_loss  # noqa: E402
 
 THRESHOLD = -3.0
 ID_COLS = ('id', 'mof_id', 'coreid', 'name')
-# hyperparameters of the final CMoNet (GCCA) on split 1 of the paper (configs/regression/params_exp2/group/best_gcca_fold0.json)
-PAPER_PARAMS = ROOT / 'configs/regression/params_exp2/group/best_gcca_fold0.json'
+# hyperparameters of the final CMoNet (GCCA) on split 1 of the paper (configs/regression/params_runs/group/best_gcca_fold0.json)
+PAPER_PARAMS = ROOT / 'configs/regression/params_runs/group/best_gcca_fold0.json'
 
 
 # ----------------------------------------------------------------- inputs
@@ -144,7 +144,7 @@ def check_norm_stats(stats, train_ids, other_ids):
 
 # ----------------------------------------------------------------- model
 def apply_params(config, params_json):
-    """Set the hyperparameters of best_params.json (tune.py, or configs/regression/params_exp2/...)."""
+    """Set the hyperparameters of best_params.json (tune.py, or configs/regression/params_runs/...)."""
     with open(params_json, encoding='utf-8') as f:
         p = json.load(f)
     for k, v in {**p.get('fixed_params', {}), **p.get('best_params', p)}.items():

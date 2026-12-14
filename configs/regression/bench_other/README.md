@@ -7,7 +7,7 @@ and `results/runs/regression/time_bench/`.
 
 - Target: log10 K_H regression on the 2,674 structures; a MOF is hydrophilic if its predicted log10 K_H is at least -3.
 - Seeds 22, 32 and 42.
-- CGCNN: ungrouped fold k uses the tuned parameters of grouped fold k (`params_final2/tune_C_cgcnn_f{k}.json`);
+- CGCNN: ungrouped fold k uses the tuned parameters of grouped fold k (`params_tuned/tune_C_cgcnn_f{k}.json`);
   the deposition-year split uses those of fold 0.
 - MOFormer and PMTransformer: the original settings of each model (MOFormer: learning rate 0.01, weight decay 1e-6,
   batch 64, dropout 0.1, backbone learning rate x0.005, 200 epochs, patience 10).
@@ -25,5 +25,5 @@ weight of 1/n per (duplicate group, label) unit, seeds 22, 32 and 42.
 
 | split | test ROC-AUC (MOF level) |
 |---|---|
-| grouped 5-fold CV, mean ± SD of 15 runs | 0.787 ± 0.025 |
-| deposition-year split (454 MOFs) | 0.716 ± 0.001 |
+| grouped 5-fold CV, mean ± SD of 15 runs | 0.785 ± 0.025 |
+| deposition-year split (454 MOFs) | 0.713 ± 0.001 |

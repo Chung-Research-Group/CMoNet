@@ -4,11 +4,9 @@ Hyperparameters of every run in `results/runs/`.
 
 | Folder | Content |
 |---|---|
-| `regression/params_final2/` | Tuned parameters per study `tune_<model>_f<k>` (100 finished Optuna trials per split; used for the final runs) |
-| `regression/params_final/` | The same studies before they were completed to 100 trials (kept for the record) |
-| `regression/params_exp2/`, `regression/params_exp/` | Parameter file of each training run (`source` = the study it comes from), by split type: `group`, `ungrouped`, `time`, `withoms` |
-| `regression/gcca_main/` | The same for the CMoNet (GCCA) main model and its variant without charges |
-| `regression/gcca_T8_fill/` | Study of CMoNet (GCCA) without charges and its completion summary |
+| `regression/params_tuned/` | Tuned parameters per study `tune_<model>_f<k>` (100 completed Optuna trials per split) |
+| `regression/params_runs/` | Parameter file of each training run (`source` = the study it comes from), by split type: `group`, `ungrouped`, `time`, `withoms` |
+| `regression/gcca_main/` | Run files of the further CMoNet (GCCA) runs (w/o charge, w/o volume, ungrouped, deposition year, with OMS, without Ln/Y/Sc) and the tuned parameters of GCCA w/o charge (T8) |
 | `regression/tune_summary/` | Best validation ROC-AUC of every study |
 | `regression/lnysc/` | Runs without Ln/Y/Sc structures |
 | `regression/bench_other/` | Benchmarks on the ungrouped and deposition-year splits |
@@ -18,3 +16,6 @@ Hyperparameters of every run in `results/runs/`.
 
 Study names: T1 = CMoNet (Mean), T2 = CMoNet (GCCA), T3 = CMoNet (Gate), T4 = w/o grid (Graph only), T5 = w/o graph,
 T6 = Mean w/o charge, T7 = Graph only w/o charge, T8 = GCCA w/o charge, C = CGCNN.
+
+Run files ending in `_bs128x2` or `_bs64x2` use the same parameters with gradient accumulation (2 micro batches of
+128 or 64), for runs that did not fit in GPU memory with the full batch.

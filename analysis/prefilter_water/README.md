@@ -2,7 +2,9 @@
 
 **Manuscript:** Table S21 (screening for hydrophilic MOFs, water harvesting), Section 3.2
 
-Same procedure with the hydrophilic class kept; validation predictions of CGCNN and PMTransformer re-predicted.
+The same procedure for water harvesting (MOFs predicted hydrophobic are skipped, hydrophilic MOFs kept), for CMoNet,
+CGCNN and PMTransformer; validation predictions computed again from the saved weights (`repredicted/`).
+`check_t_from_test.csv`: the same comparison with thresholds taken from the test set, as a check.
 
 Files:
 - `check_t_from_test.csv`

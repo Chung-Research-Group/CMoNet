@@ -13,5 +13,5 @@ Files:
   - `tables/Table1_2_numeric.csv`
   - `tables/Table2.csv`
   - `tables/TableS6.csv`
-  - `tables/TableS6_R36_nb_foldcluster.csv`
+  - `tables/TableS6_nb_foldcluster.csv`
   - `tables/TableS7.csv`
