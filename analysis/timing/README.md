@@ -4,6 +4,10 @@
 
 Per-structure CPU time of grid, graph, inference and Widom simulation for 30 random structures.
 
-**Script(s):** code/time_stageB.py, code/run_timing.sh; widom_and_feature_cost/scripts
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `grid_time_stored_all.csv`
+- `time_grid_cpu1.csv`
+- `time_infer_gcca_cpu1.csv`
+- `time_summary.csv`
+- `time_table_30.csv`
+- `widom_and_feature_cost/` (14 files)

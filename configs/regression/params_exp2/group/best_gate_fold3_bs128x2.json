@@ -16,8 +16,8 @@
     "grid_hidden_dim": 256,
     "charge_embed_dim": 16
   },
-  "source": "configs/regression/params_final2/tuneB_T3_gate_f3.json",
+  "source": "configs/regression/params_final2/tune_T3_gate_f3.json",
   "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold3.json",
   "grad_accum": 2,
-  "note_oom": "batch_size 256 -> 128 x 2 gradient accumulation after CUDA OOM (instruction 25); other values unchanged"
+  "note_oom": "batch_size 256 -> 128 x 2 gradient accumulation after CUDA out-of-memory errors; other values unchanged"
 }

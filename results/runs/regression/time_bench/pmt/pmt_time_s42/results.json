@@ -2,7 +2,7 @@
   "run_name": "pmt_time_s42",
   "model": "PMTransformer regression",
   "seed": 42,
-  "checkpoint": "configs/regression/bench_other_jobs/pmt_checkpoints/time/pmt_time_s42/pmt_time_s42_seed42_from_pmtransformer/version_0/checkpoints/best.ckpt",
+  "checkpoint": "configs/regression/bench_other/pmt_checkpoints/time/pmt_time_s42/pmt_time_s42_seed42_from_pmtransformer/version_0/checkpoints/best.ckpt",
   "best_val_auc_material": 0.8313043478260871,
   "target_mean": -3.6952691891074805,
   "target_sd": 1.7253272386323262,

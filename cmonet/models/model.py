@@ -1,4 +1,4 @@
-"""MEFNet (CMoNet) - revision version (masked variable-length grid tokens): fuses the charged crystal graph, electrostatic grid and cell volume for classification."""
+"""CMoNet: fuses the charged crystal graph, the electrostatic grid (variable-length set of valid patch tokens) and the cell volume."""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -18,13 +18,13 @@ def pool_by_crystal(atom_tokens: torch.Tensor, crystal_atom_idx: torch.Tensor, b
 
 
 def masked_mean(tokens: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
-    """Mean over valid tokens; a structure with no valid token gets the zero vector (decision 1)."""
+    """Mean over valid tokens; a structure with no valid token gets the zero vector."""
     m = mask.unsqueeze(-1).to(tokens.dtype)
     return (tokens * m).sum(dim=1) / m.sum(dim=1).clamp_min(1.0)
 
 
 def patch_aux_loss(pred: torch.Tensor, target: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
-    """Smooth-L1 on accessible patches only (decision 5): mean over channels and valid patches of each
+    """Smooth-L1 on accessible patches only: mean over channels and valid patches of each
     structure, then mean over structures that have >= 1 valid patch (large structures do not dominate).
     With every patch valid and equal T this equals the original F.smooth_l1_loss(pred, target) (mean)."""
     per = F.smooth_l1_loss(pred, target, reduction='none').mean(dim=-1)          # (B, T)
@@ -52,7 +52,7 @@ class ClassificationHead(nn.Module):
 
 
 class GraphElectrostaticModel(nn.Module):
-    """MEFNet with gate / gcca / none (mean) grid pooling."""
+    """CMoNet with gate / gcca / none (mean) grid pooling."""
     def __init__(self, config):
         super().__init__()
         self.config = config
@@ -147,7 +147,7 @@ class GraphElectrostaticModel(nn.Module):
         else:
             query = self.query_proj(graph_summary).unsqueeze(1)
             # key_padding_mask: True = ignore. A row with every key masked would give NaN (softmax of all -inf),
-            # so for those structures key 0 is left open and the output is replaced by the zero vector (decision 2).
+            # so for those structures key 0 is left open and the output is replaced by the zero vector.
             kpm = ~token_mask
             if not bool(has.all()):
                 kpm = kpm.clone()

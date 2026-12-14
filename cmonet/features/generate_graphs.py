@@ -1,9 +1,6 @@
 """Build charged crystal graphs (.npz) from CIF files with partial charges.
-Revision copy of MEFNet_package/code/3_features/generate_graphs.py with the R18 fix (charges paired to the
-pymatgen sites by coordinates, charge_align.py)."""
+Charges are paired with the pymatgen sites by position (charge_align.py)."""
 from __future__ import annotations
-import importlib.util as _iu, os as _os; from pathlib import Path as _P  # [release: path map]
-_s = _iu.spec_from_file_location('release_paths', _P(_os.environ.get('CMONET_ROOT') or next(p for p in _P(__file__).resolve().parents if (p / '.cmonet_root').exists())) / 'cmonet/release_paths.py'); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); legacy = _m.legacy  # [release: path map]
 import json
 import os
 import sys
@@ -14,7 +11,7 @@ from tqdm import tqdm
 from pymatgen.core.structure import Structure
 from pymatgen.io.cif import CifParser
 
-sys.path.insert(0, str(legacy('revision/code/features')))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from charge_align import aligned_charges  # noqa: E402
 
 
@@ -40,7 +37,7 @@ class AtomInitializer:
 
 
 def get_charges_from_cif(cif_path, structure, strict=True):
-    """Read _atom_site_charge from the CIF and attach it to the structure sites by coordinates (R18 fix,
+    """Read _atom_site_charge from the CIF and attach it to the structure sites by coordinates (fix,
     charge_align: 1:1 within 0.01 A, equal elements, else error). Missing charges fail unless strict=False."""
     n_atoms = len(structure)
     try:

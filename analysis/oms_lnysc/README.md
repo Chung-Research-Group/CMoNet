@@ -4,6 +4,8 @@
 
 Runs trained and tested without rare-earth structures.
 
-**Script(s):** r33_lnysc_B.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `lnysc.md`
+- `lnysc_per_run.csv`
+- `lnysc_summary.csv`
+- `lnysc_tests.csv`

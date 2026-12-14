@@ -1,7 +1,7 @@
 """Training, evaluation and prediction of CMoNet on user data (used by train.py, tune.py and predict.py).
 
 Same model, grid handling, loss and epoch selection as the final CMoNet of the paper
-(scripts/train_tune/train_reg_B.py): regression of log10 K_H with a SmoothL1 loss (beta 1) weighted by the inverse
+(scripts/train_paper.py): regression of log10 K_H with a SmoothL1 loss (beta 1) weighted by the inverse
 size of each (group, class) unit, the masked patch auxiliary loss, AdamW with a cosine schedule, gradient clipping 1,
 and the epoch chosen by the material-level validation ROC-AUC of the predicted log10 K_H. A material is the mean over
 the structures of one (group, class) pair. The class is hydrophilic when log10 K_H >= threshold (default -3).
@@ -37,7 +37,7 @@ ID_COLS = ('id', 'mof_id', 'coreid', 'name')
 PAPER_PARAMS = ROOT / 'configs/regression/params_exp2/group/best_gcca_fold0.json'
 
 
-# ------------------------------------------------------------------ inputs
+# ----------------------------------------------------------------- inputs
 def read_targets(label_file, target_col=None, log10=False):
     """Label CSV -> {id: log10 K_H}. The id column is one of id/mof_id/coreid/name; the target column is --target_col
     or the first other numeric column. log10=True takes log10 of the column (raw K_H)."""
@@ -96,7 +96,7 @@ def available(ids, graph_dir, grid_dir, use_grid=True):
     return keep, drop
 
 
-# ------------------------------------------------------------------ grid statistics
+# ----------------------------------------------------------------- grid statistics
 def _moments(path):
     z = np.load(path)
     v = z['grid'][:, z['accessible']].astype(np.float64)
@@ -142,7 +142,7 @@ def check_norm_stats(stats, train_ids, other_ids):
         sys.exit('validation or test structures are in the grid statistics')
 
 
-# ------------------------------------------------------------------ model
+# ----------------------------------------------------------------- model
 def apply_params(config, params_json):
     """Set the hyperparameters of best_params.json (tune.py, or configs/regression/params_exp2/...)."""
     with open(params_json, encoding='utf-8') as f:

@@ -4,6 +4,9 @@
 
 Convergence of the real-space Ewald sum of the grid potential.
 
-**Script(s):** code/
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `cell_widths.csv`
+- `ewald_nmax_comparison.csv`
+- `code/`
+  - `code/radii_zeopp_ccdc.json`
+- `raw/` (26 files)

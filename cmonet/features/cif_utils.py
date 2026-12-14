@@ -1,5 +1,5 @@
 """Read a CIF structure and its per-site partial charges.
-Revision copy of MEFNet_package/code/3_features/physics/cif_utils.py with the R18 fix (charge_align)."""
+Charges are paired with the pymatgen sites by position (charge_align.py), not by list order."""
 from __future__ import annotations
 
 import numpy as np
@@ -40,7 +40,7 @@ def extract_cif_charges(parser: CifParser) -> np.ndarray | None:
 
 def load_structure_and_charges(cif_path: str):
     """Load a structure and the per-site partial charges written in the CIF (_atom_site_charge).
-    R18 fix: charges are attached to the pymatgen sites by coordinates (charge_align), not by list order."""
+    fix: charges are attached to the pymatgen sites by coordinates (charge_align), not by list order."""
     parser, structure = load_structure(cif_path)
     if extract_cif_charges(parser) is None:
         raise ValueError(f"No charges found in {cif_path}")

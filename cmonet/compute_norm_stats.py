@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Decision 3: split-wise global grid normalisation statistics.
+"""Grid standardization statistics of each split.
 For every split (group fold 0-4, ungrouped fold 0-4): channel mean / std (population) over ALL accessible points
 of that split's TRAIN structures only (val and test excluded). Written to <out>/<kind>_fold<k>.json together with
-the train id list and its sha256 (checked by data.dataset.load_norm_stats; test T5).
+the train id list and its sha256 (checked by data.dataset.load_norm_stats).
 Per-structure moments (n, mean, M2) are combined exactly (Chan et al.) in float64."""
-import importlib.util as _iu, os as _os; from pathlib import Path as _P  # [release: path map]
-_s = _iu.spec_from_file_location('release_paths', _P(_os.environ.get('CMONET_ROOT') or next(p for p in _P(__file__).resolve().parents if (p / '.cmonet_root').exists())) / 'cmonet/release_paths.py'); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); legacy = _m.legacy  # [release: path map]
 import argparse, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, str(legacy('revision/code')))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from data.dataset import load_split, ids_sha256   # noqa: E402
 
 

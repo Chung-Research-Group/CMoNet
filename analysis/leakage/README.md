@@ -4,6 +4,9 @@
 
 Leakage between duplicate structures under the ungrouped split; bootstrap intervals of the change in ROC-AUC.
 
-**Script(s):** r15_leakage_B.py, lookup_pairs_B.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `each_mof_once.csv`
+- `fig4_delta_ci.csv`
+- `fig4_per_split.csv`
+- `lookup_pairs.csv`
+- `lookup_vs_models.csv`

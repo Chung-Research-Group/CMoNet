@@ -4,6 +4,9 @@
 
 Validation and test ROC-AUC of the three pooling strategies per split.
 
-**Script(s):** instr27_main_model.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `per_run.csv`
+- `per_run_ranked.csv`
+- `per_split.csv`
+- `summary.csv`
+- `tests.csv`

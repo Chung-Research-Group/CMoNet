@@ -16,6 +16,14 @@ command -v curl >/dev/null || { echo "curl is required" >&2; exit 1; }
 command -v sha256sum >/dev/null || { echo "sha256sum is required" >&2; exit 1; }
 [[ -f "$MANIFEST" ]] || { echo "missing $MANIFEST" >&2; exit 1; }
 
+# The release bundles were packed with earlier folder names; map them to the folder names of this repository.
+TRANSFORM=(
+  --transform='s,R33_lnysc,lnysc_removed,g' --transform='s,R33_withoms,withoms,g'
+  --transform='s,regression/R48/,regression/charge_controls/,' --transform='s,/r72b_,/maskgrid_allpoints_,g'
+  --transform='s,/r72_,/maskgrid_,g' --transform='s,/r64old_,/old_,g' --transform='s,tuneB_,tune_,g'
+  --transform='s,prefilter_water/r76/,prefilter_water/repredicted/,' --transform='s,/r28/,/range_ext/,'
+  --transform='s,bench_other_jobs,bench_other,g'
+)
 mkdir -p "${ROOT}/.downloads"
 tail -n +2 "$MANIFEST" | while IFS=$'\t' read -r file sha bytes group dest; do
   [[ -n "$ONLY" && "$group" != "$ONLY" ]] && continue
@@ -28,6 +36,6 @@ tail -n +2 "$MANIFEST" | while IFS=$'\t' read -r file sha bytes group dest; do
     echo "${sha}  ${out}" | sha256sum -c --status || { echo "checksum mismatch: ${file}" >&2; exit 1; }
   fi
   mkdir -p "${ROOT}/${dest}"
-  tar -xzf "$out" -C "${ROOT}/${dest}"
+  tar -xzf "$out" -C "${ROOT}/${dest}" "${TRANSFORM[@]}"
 done
 echo "done. Set: export CMONET_ROOT=${ROOT}"

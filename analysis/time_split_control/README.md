@@ -4,6 +4,11 @@
 
 Control experiment for the deposition-year split.
 
-**Script(s):** code/r64_*.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `desc_i_near_threshold.csv`
+- `desc_ii_linker_overlap.csv`
+- `desc_ii_linker_overlap_mofid_v1.csv`
+- `new_new_graphonly_per_fold.csv`
+- `new_new_graphonly_summary.json`
+- `old_old_vs_old_new.csv`
+- `old_per_seed.csv`

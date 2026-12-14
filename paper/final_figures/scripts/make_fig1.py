@@ -1,4 +1,4 @@
-"""Figure 1 of the CMoNet manuscript (fourth round), vector PDF, 6.5 in wide.
+"""Figure 1 of the CMoNet manuscript, vector PDF, 6.5 in wide.
 
 (a) Distribution of log10 KH over the 2,674 structures, colored by class (as before).
 (b) Agreement between duplicate structures of the same MOF: log10 KH of each structure in a group with more than one

@@ -140,7 +140,7 @@ def evaluate_predictions(ids, y, prob, groups):
 
 def main() -> int:
     p = argparse.ArgumentParser(
-        description="Fine-tune PMTransformer under the MEFNet protocol",
+        description="Fine-tune PMTransformer under the CMoNet protocol",
         formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--run_name", required=True)
     p.add_argument("--seed", type=int, default=22)
@@ -150,7 +150,8 @@ def main() -> int:
                    default="data/splits/split_assignment.csv")
     p.add_argument("--result_dir", default="results/benchmark/pmtransformer")
     p.add_argument("--log_dir", default="logs/pmtransformer")
-    p.add_argument("--load_path", default="code/3_Benchmark/3_PMTransformer/pretrained_model/pmtransformer.ckpt")
+    p.add_argument("--load_path", default="pmtransformer.ckpt",
+                   help="pretrained PMTransformer checkpoint (MOFTransformer release)")
     p.add_argument("--max_epochs", type=int, default=20)
     p.add_argument("--batch_size", type=int, default=32)
     p.add_argument("--per_gpu_batchsize", type=int, default=8)

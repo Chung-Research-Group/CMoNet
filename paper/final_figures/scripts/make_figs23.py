@@ -1,4 +1,4 @@
-"""Figures 2 and 3 of the CMoNet manuscript (fourth round), vector PDF, 6.5 in wide.
+"""Figures 2 and 3 of the CMoNet manuscript, vector PDF, 6.5 in wide.
 
 Figure 2: (a) test ROC-AUC of the three pooling strategies and the benchmark models (as before);
           (b) pre-filter trade-off: share of test MOFs discarded against the share of hydrophobic MOFs kept,

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""[revision/code/features copy: imports the R18-fixed grid_core next to it; otherwise unchanged]
-R03/R09/R54: fixed 0.5 A Ewald grids with Zeo++-radius + 1.4 A probe accessibility mask.
+"""Electrostatic grids at 0.5 A spacing with an accessibility mask (Zeo++ radius + 1.4 A probe), one .npz per CIF.
 
 One .npz per structure:
   grid        float32 (4, n1, n2, n3)  phi, Ex, Ey, Ez (raw, not standardised); inaccessible = 0
@@ -10,8 +9,6 @@ One .npz per structure:
 """
 from __future__ import annotations
 
-import importlib.util as _iu, os as _os; from pathlib import Path as _P  # [release: path map]
-_s = _iu.spec_from_file_location('release_paths', _P(_os.environ.get('CMONET_ROOT') or next(p for p in _P(__file__).resolve().parents if (p / '.cmonet_root').exists())) / 'cmonet/release_paths.py'); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); legacy = _m.legacy  # [release: path map]
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
            "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -30,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(legacy('revision/code/features')))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import grid_core as G  # noqa: E402
 
 PROBE = 1.4
@@ -68,7 +65,7 @@ def build_one(cif_path: str, out_path: str | None, factor: int = 1, chunk_size: 
     ecfg = {k: v for k, v in asdict(cfg).items() if k not in ("grid_size", "normalize")}
     ecfg.update(einfo, channels=["phi", "Ex", "Ey", "Ez"], units="phi: V (eV/e), E: V/A",
                 charges="PACMAN charges from CIF _atom_site_charge",
-                source="copy of MEFNet_package/code/3_features/physics/ewald_grid_generator.py")
+                source="cmonet/features/grid_core.py")
     n_acc = int(acc_flat.sum())
     n_patch, n_patch_acc = patch_counts(acc)
     stats = dict(mof_id=Path(cif_path).stem, n_atoms=len(s),

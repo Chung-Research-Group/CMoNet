@@ -28,7 +28,7 @@ CMAP_Q = plt.colormaps["RdBu_r"]
 QLIM = 1.2
 
 
-# ----------------------------------------------------------------------------- structure
+# ---------------------------------------------------------------------------- structure
 def load_irmof(path):
     """Cartesian coordinates of IRMOF-1 in the cubic frame, the cubic cell edge, elements and charges."""
     G = np.load(path)
@@ -158,7 +158,7 @@ def linker_fragment(P, E, Q):
     return xy, S, q, bonds, dang, nrm
 
 
-# ----------------------------------------------------------------------------- drawing primitives
+# ---------------------------------------------------------------------------- drawing primitives
 def rot(azim, elev):
     ca, sa = np.cos(np.radians(azim)), np.sin(np.radians(azim))
     ce, se = np.cos(np.radians(elev)), np.sin(np.radians(elev))
@@ -217,7 +217,7 @@ def paint(ax, items):
         ax.add_patch(art)
 
 
-# ----------------------------------------------------------------------------- IRMOF-1 cage
+# ---------------------------------------------------------------------------- IRMOF-1 cage
 def irmof_cage(ax, X, S, rcage, stubs, view=(0, 0), D=30.0, fog=0.62, scale_r=1.0, bond_w=0.15,
                show_h=True, sphere_on=True, pad=0.6, sphere_alpha=(0.16, 0.10)):
     """Draw the cage into ax (equal aspect, axis off). X: positions relative to the cage centre."""
@@ -273,7 +273,7 @@ def irmof_cage(ax, X, S, rcage, stubs, view=(0, 0), D=30.0, fog=0.62, scale_r=1.
     return P
 
 
-# ----------------------------------------------------------------------------- charged crystal graph
+# ---------------------------------------------------------------------------- charged crystal graph
 def qcolor(q):
     return CMAP_Q(0.5 + 0.5 * np.clip(q / QLIM, -1, 1))
 
@@ -339,7 +339,7 @@ def charged_graph(ax, xy, S, q, bonds, dang=(), rotate=0.0, node_scale=1.0, edge
     return p
 
 
-# ----------------------------------------------------------------------------- IRMOF-1 unit cell
+# ---------------------------------------------------------------------------- IRMOF-1 unit cell
 def build_cell(P, E, a, margin=1.6):
     """Atoms of one conventional cubic cell of IRMOF-1 centred on the larger cage: the 8 SBUs around the
     cage, the 12 linkers on its edges and the 24 linkers that leave it, whose rings are cut by the cell faces.

@@ -4,6 +4,8 @@
 
 Range of the ROC-AUC difference between grouped CV and the deposition-year split; counts of OMS structures and the six without inputs.
 
-**Script(s):** code/r74_timesplit.py, code/r74_counts.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `counts.csv`
+- `missing6.csv`
+- `timesplit.csv`
+- `timesplit_ranges.csv`

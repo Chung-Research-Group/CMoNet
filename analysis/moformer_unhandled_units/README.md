@@ -4,6 +4,6 @@
 
 Test evaluation units that MOFormer cannot process and their MOFid overlap.
 
-**Script(s):** code/moformer_unhandled.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `moformer_unhandled_summary.csv`
+- `moformer_unhandled_units.csv`

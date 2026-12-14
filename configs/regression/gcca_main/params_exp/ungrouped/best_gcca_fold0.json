@@ -17,6 +17,6 @@
     "n_attn_heads": 4,
     "charge_embed_dim": 16
   },
-  "source": "configs/regression/params_final2/tuneB_T2_gcca_f0.json",
+  "source": "configs/regression/params_final2/tune_T2_gcca_f0.json",
   "split_file": "data/splits/split_other/ungrouped/split_fold0.json"
 }

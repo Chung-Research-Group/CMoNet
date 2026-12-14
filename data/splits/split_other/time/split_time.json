@@ -1,5 +1,5 @@
 {
- "rule": "group year = earliest known coreid year (0000 = unknown, ignored); all-unknown groups excluded; < 2019 train+val, >= 2019 test; val = StratifiedGroupKFold(8, shuffle, random_state=0) first piece | stage B: paper parts kept for the 2,609 common; 65 added by their CN group (see split_other/added65_time.csv)",
+ "rule": "group year = earliest known coreid year (0000 = unknown, ignored); all-unknown groups excluded; < 2019 train+val, >= 2019 test; val = StratifiedGroupKFold(8, shuffle, random_state=0) first piece; the 2,609 structures of the original data set keep their part, the 65 added structures follow their CrystalNets group (see split_other/added65_time.csv)",
  "group_file": "data/groups/groups_2676/split_assignment_new.csv",
  "excluded": 61,
  "counts": {

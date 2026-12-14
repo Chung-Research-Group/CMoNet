@@ -304,7 +304,7 @@ def potential_panel(res):
         st.plotly_chart(slice_figure(res, axis, index), width='content')
 
 
-# ---------------------------------------------------------------- page
+# --------------------------------------------------------------- page
 import base64  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
@@ -474,7 +474,7 @@ if len(results) > 1:
 else:
     res = ok[0]
 
-# ---- result
+# --- result
 label, color, agree, borderline = verdict(res)
 lines = []
 if borderline:

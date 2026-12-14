@@ -4,6 +4,8 @@
 
 Graph-only runs trained on the clipped target.
 
-**Script(s):** step7_clip.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `step7_auc_per_split.csv`
+- `step7_per_run.csv`
+- `step7_summary.md`
+- `step7_summary_numeric.csv`

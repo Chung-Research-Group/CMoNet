@@ -4,6 +4,8 @@
 
 Screening savings weighted by the Widom time of each MOF.
 
-**Script(s):** code/r66_cost.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `bin_median_time.csv`
+- `prefilter_time_weighted_per_run.csv`
+- `prefilter_time_weighted_summary.csv`
+- `spearman_widom_vs_logKH.csv`

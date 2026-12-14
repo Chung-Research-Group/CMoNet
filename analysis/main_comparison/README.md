@@ -4,6 +4,14 @@
 
 Aggregates the grouped-CV runs (material = (group, label); mean over 3 seeds per split; mean (SD) over 5 splits) and the pairwise tests (Nadeau-Bengio corrected t test, fold-cluster bootstrap).
 
-**Script(s):** aggregate_cv_B.py, r36_significance_B.py, make_tables_B.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `changed.csv`
+- `significance.csv`
+- `analysis/` (27 files)
+- `tables/`
+  - `tables/Table1.csv`
+  - `tables/Table1_2_numeric.csv`
+  - `tables/Table2.csv`
+  - `tables/TableS6.csv`
+  - `tables/TableS6_R36_nb_foldcluster.csv`
+  - `tables/TableS7.csv`

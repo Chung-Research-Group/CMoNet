@@ -43,7 +43,7 @@ metal sites or other charge schemes are outside the training data.
 ```bash
 git clone https://github.com/Chung-Research-Group/CMoNet.git
 cd CMoNet
-conda env create -f environment/conda_ysh_charge.yml -n cmonet
+conda env create -f environment/conda_cmonet.yml
 conda activate cmonet
 ```
 
@@ -83,13 +83,13 @@ Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and al
 ## Reproduce the paper
 
 ```bash
-bash download_data.sh               # release files (inputs, weights, tuning, logs); sha256 checked
-export CMONET_ROOT=$(pwd)
-bash paper/build_all.sh             # SI figures and tables
+bash paper/build_all.sh             # SI figures, tables and dataset numbers (CPU, a few minutes)
 bash paper/build_final_figures.sh   # main figures
 ```
 
-The figures and tables are built from the stored predictions in `results/`; retraining is not needed. Retraining
+The figures and tables are built from the stored predictions in `results/` and the analysis outputs in `analysis/`;
+neither retraining nor the release files are needed. `bash download_data.sh` fetches the large files (model inputs,
+weights of all runs, tuning studies) from the GitHub release, with sha256 checks. Retraining
 commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details: [`paper/README.md`](paper/README.md).
 
 ## Where to find what
@@ -98,15 +98,15 @@ commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details:
 |---|---|
 | Step-by-step guide on 20 example MOFs, all script options, retraining commands | [`examples/README.md`](examples/README.md) |
 | Which script makes each table and figure of the paper | [`paper/README.md`](paper/README.md) |
-| The analysis behind each result (one folder per topic, each with a README) | `analysis/<topic>/` |
+| Outputs of the analysis behind each result (one folder per topic, each with a README) | [`analysis/`](analysis/README.md) |
 | Per structure: CoRE MOF 2024 id, label, K_H, open-metal-site flag, MOFid, topology, duplicate group | `data/structures.csv` |
-| Labels, splits, duplicate groups, grid statistics | `data/` |
+| Labels, splits, duplicate groups, grid statistics | [`data/`](data/README.md) |
 | Every run of the paper (settings, metrics, test predictions); weights of the final CMoNet | `results/runs/` |
 | Model and feature code | `cmonet/` |
-| Hyperparameters and job lists; training scripts of the paper | `configs/`, `scripts/` |
+| Hyperparameters of every run; training and tuning scripts of the paper | [`configs/`](configs/README.md), `scripts/` |
 | Benchmark models (CGCNN, MOFormer, PMTransformer, random forest) | `benchmarks/` |
 | Software environments and package versions | `environment/` |
-| Large files on the GitHub release (inputs, other weights, logs) and their checksums | `download_data.sh`, `assets_manifest.tsv` |
+| Large files on the GitHub release (inputs, other weights, tuning studies) and their checksums | `download_data.sh`, `assets_manifest.tsv` |
 | Web app source and how to run it locally | [`app/README.md`](app/README.md) |
 
 ## Citation

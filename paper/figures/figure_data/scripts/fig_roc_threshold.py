@@ -5,7 +5,7 @@ other figures were drawn. Run from the repository root, for example:
 
   python3 -I fig_roc_threshold.py \
     --data dataset/fig_data_slim.csv --out FigureS9 \
-    --model "CMoNet (Mean)=results/nested/mefnet/best_none_f*_s*/test_predictions.csv" \
+    --model "CMoNet (Mean)=results/runs/<split>/best_none_f*_s*/test_predictions.csv" \
     --model "PMTransformer=results/bench/pmt/*/test_predictions.csv" \
     --model "CGCNN=results/nested/cgcnn/cgcnn_f*_s*/test_predictions.csv" \
     --model "MOFormer=results/bench/moformer/*/test_predictions.csv"

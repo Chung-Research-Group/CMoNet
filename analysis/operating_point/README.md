@@ -4,6 +4,7 @@
 
 Threshold-independent metrics and recall at equal specificity.
 
-**Script(s):** r40_operating_B.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `per_run.csv`
+- `summary.csv`
+- `tests.csv`

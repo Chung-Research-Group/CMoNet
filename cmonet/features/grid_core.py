@@ -1,20 +1,15 @@
-"""R03/R09/R54 grid core (revision/code/features copy with the R18 fix: CIF charges paired to pymatgen sites by
-coordinates in load_structure_and_charges; everything else unchanged).
+"""Electrostatic potential and field of the framework charges on a grid of the unit cell (Ewald summation).
 
-Copied from MEFNet_package/code/3_features/physics/{cif_utils.py, ewald_grid_generator.py}
-(originals are NOT modified). The Ewald arithmetic (dtypes, chunking, real/reciprocal terms,
-RASPA2 auto k-cutoff) is kept line-for-line; the only change is that the Ewald sum is
-evaluated at an arbitrary list of fractional points instead of the fixed (k+0.5)/30 grid.
+The Ewald sum (real and reciprocal space, k-vector cutoff chosen as in RASPA2) is evaluated at any list of fractional
+points. CIF charges are paired with the pymatgen sites by position (charge_align.py).
 
-New parts:
+Grid and accessibility:
   * fixed-spacing grid:  n_i = ceil(|a_i| / 0.5), frac = k / n_i
   * accessibility mask:  inaccessible <=> |p - x_i| < r_i + probe for any atom image
                          (Zeo++ default radii from pyzeo-0.2.0 networkinfo.cc)
 """
 from __future__ import annotations
 
-import importlib.util as _iu, os as _os; from pathlib import Path as _P  # [release: path map]
-_s = _iu.spec_from_file_location('release_paths', _P(_os.environ.get('CMONET_ROOT') or next(p for p in _P(__file__).resolve().parents if (p / '.cmonet_root').exists())) / 'cmonet/release_paths.py'); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); legacy = _m.legacy  # [release: path map]
 import itertools
 import json
 import math
@@ -31,11 +26,11 @@ from charge_align import aligned_charges
 
 COULOMB_CONSTANT_EV_A_PER_E2 = 14.3996454784255
 SQRT_PI = sqrt(np.pi)
-HERE = legacy('revision/code/features')
+HERE = Path(__file__).resolve().parent
 RADII_JSON = HERE / "radii_zeopp_ccdc.json"
 
 
-# --------------------------------------------------------------------- cif_utils (copy)
+# -------------------------------------------------------------------- structure and charges
 def load_structure(cif_path: str):
     parser = CifParser(cif_path)
     try:
@@ -64,7 +59,7 @@ def extract_cif_charges(parser: CifParser):
 
 
 def load_structure_and_charges(cif_path: str):
-    """R18 fix: charges attached to the pymatgen sites by coordinates (charge_align), not by list order."""
+    """fix: charges attached to the pymatgen sites by coordinates (charge_align), not by list order."""
     parser, structure = load_structure(cif_path)
     if extract_cif_charges(parser) is None:
         raise ValueError(f"No charges found in {cif_path}")
@@ -75,7 +70,7 @@ def load_structure_and_charges(cif_path: str):
     return structure, charges
 
 
-# --------------------------------------------------------------------- Ewald (copy)
+# -------------------------------------------------------------------- Ewald summation
 @dataclass
 class EwaldGridConfig:
     grid_size: int = 30
@@ -210,7 +205,7 @@ def ewald_at_points(structure, charges: np.ndarray, frac_points: np.ndarray,
     return out, info
 
 
-# --------------------------------------------------------------------- new: grid + mask
+# -------------------------------------------------------------------- new: grid + mask
 def grid_shape(structure, target_spacing: float = 0.5, factor: int = 1):
     lengths = np.asarray(structure.lattice.abc, dtype=np.float64)
     n = np.array([math.ceil(L / target_spacing) for L in lengths], dtype=np.int64) * factor

@@ -1,8 +1,9 @@
-"""Train and evaluate MEFNet (CMoNet) for binary classification and save results.
-Revision (R03/R09/R54, R45) copy of MEFNet_package/code/4_MEFNet/train.py: fixed 0.5 A masked grids as
-variable-length valid patch sets (token mask), split-wise train normalisation, masked patch auxiliary loss.
-Training settings (epochs, early stopping, class/group weights, scheduler, cudnn) are unchanged.
-Run from revision/code; data paths are given as arguments."""
+"""Train and evaluate CMoNet as a binary classifier (hydrophilic / hydrophobic) and save the results.
+
+Used for the classification-versus-regression comparison of the paper (Table S6); the main models are regression
+models (scripts/train_paper.py), which import model_inputs() from here. The grid enters as variable-length sets of
+valid 5 x 5 x 5 patches (token mask), standardized with the statistics of the training structures of the split, with
+the masked patch auxiliary loss. Data paths are given as arguments."""
 import argparse
 import json
 import os
@@ -267,7 +268,7 @@ def main():
     parser.add_argument('--norm_stats_file', type=str, default=None,
                         help='split-wise grid statistics json (train accessible points)')
     parser.add_argument('--result_dir', type=str, default=None,
-                        help='parent folder of run folders (default: results/mefnet)')
+                        help='parent folder of run folders (default: results/cmonet)')
     parser.add_argument('--run_name', type=str, required=True,
                         help='output folder name.\n'
                              '  saved under {result_dir}/{run_name}/\n'

@@ -35,7 +35,7 @@
     "max_features": "sqrt"
   },
   "sample_weight": "1/n per (CrystalNets group, label) unit of train+val; no class weight",
-  "target": "log10 K_H (stageB/data/target_v3.csv), raw",
+  "target": "log10 K_H (data/target_v3.csv), raw",
   "features": "analysis/descriptor_rf/before_fix/descriptor_features_2674.csv",
   "sklearn_version": "1.8.0"
 }

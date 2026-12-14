@@ -1,6 +1,8 @@
 # Paper tables and figures
 
-Each table and figure of the paper and where it is made. Each folder in `analysis/` has a README that names the table, figure, or sentence it produces; the scripts list their inputs and outputs in their docstrings. Run the scripts from the repository root after `bash download_data.sh` and `export CMONET_ROOT=$(pwd)`.
+Each table and figure of the paper and where its numbers come from. Each folder in `analysis/` holds the outputs of one
+analysis, with a README that names the table, figure, or sentence it supports. Run the build scripts from the
+repository root (`bash paper/build_all.sh`, `bash paper/build_final_figures.sh`; CPU only).
 
 | Item | Content | Made by | Output or data |
 |---|---|---|---|
@@ -12,11 +14,11 @@ Each table and figure of the paper and where it is made. Each folder in `analysi
 | Figure 3 | Contributions of the inputs of CMoNet (GCCA) | paper/final_figures/scripts/make_figs23.py | paper/final_figures/figure_data/Figure2_3 |
 | Figure 4 | Leakage between duplicate structures | paper/final_figures/scripts/make_fig4.py; analysis/leakage | paper/final_figures/figure_data/Figure4 |
 | TOC | Table of contents graphic | paper/final_figures/scripts/make_toc.py, cmonet_art.py | IRMOF-1 grid (paper/_cache) |
-| Table S1 | Criteria used to identify CR structures and the number of structures removed by each method | analysis/methods_facts, analysis/dataset_numbers | data/structures.csv |
+| Table S1 | Criteria used to identify CR structures and the number of structures removed by each method | analysis/dataset_numbers, data/dataset_v3/dataset/filter_log.txt | data/structures.csv |
 | Table S2 | Convergence of the Ewald real space sum | analysis/ewald_convergence |  |
 | Table S3 | Selection of the pooling strategy | analysis/pooling_selection |  |
 | Table S4 | Evaluation units | analysis/evaluation_units |  |
-| Table S5 | Hyperparameter search space for CMoNet | search space in scripts/train_tune/tune_reg_fold.py; analysis/hyperparameter_tuning |  |
+| Table S5 | Hyperparameter search space for CMoNet | search space in scripts/tune_paper.py; analysis/hyperparameter_tuning |  |
 | Table S6 | Classification versus regression on log10 KH | analysis/classification_vs_regression |  |
 | Table S7 | Hyperparameter search space for CGCNN | search space in benchmarks/wrappers (CGCNN tuning) |  |
 | Table S8 | Fine-tuning settings of the pretrained benchmark models | benchmarks/wrappers |  |
@@ -25,13 +27,13 @@ Each table and figure of the paper and where it is made. Each folder in `analysi
 | Table S9 | Exclusion of groups with both labels | analysis/mixed_label_groups |  |
 | Figure S3 | Distributions of textural properties for hydrophobic and hydrophilic MOFs | paper/figure_scripts/make_si.py |  |
 | Figure S4 | Metals and topologies of hydrophobic and hydrophilic MOFs | paper/figure_scripts/make_si.py |  |
-| Table S10 | Optimal hyperparameters of CMoNet in each split | paper/scripts/make_tables_B.py | configs/ (output paper/tables/TableS4.csv) |
-| Table S11 | Optimal hyperparameters of CGCNN in each split | paper/scripts/make_tables_B.py | configs/ (output paper/tables/TableS5.csv) |
+| Table S10 | Optimal hyperparameters of CMoNet in each split | paper/scripts/make_tables.py | configs/ (output paper/tables/TableS4.csv) |
+| Table S11 | Optimal hyperparameters of CGCNN in each split | paper/scripts/make_tables.py | configs/ (output paper/tables/TableS5.csv) |
 | Table S12 | Pairwise statistical comparisons between models | analysis/main_comparison; analysis/mask_grid (mask-grid rows) | output paper/tables/TableS6.csv; recomputed values paper/final_figures/figure_data/TableS12_recomputed.csv |
-| Table S13 | ROC-AUC, accuracy, and percentage of MOFs predicted as hydrophilic for each model in each split | paper/scripts/make_tables_B.py; analysis/mask_grid (mask-grid rows) | output paper/tables/TableS7.csv |
+| Table S13 | ROC-AUC, accuracy, and percentage of MOFs predicted as hydrophilic for each model in each split | paper/scripts/make_tables.py; analysis/mask_grid (mask-grid rows) | output paper/tables/TableS7.csv |
 | Table S14 | Threshold-independent metrics | analysis/operating_point |  |
 | Figure S5 | Confusion matrices of the pooling strategies and benchmark models | paper/figure_scripts/make_si.py |  |
-| Table S15 | Optimal hyperparameters of the separately tuned ablation variants | paper/scripts/make_tables_B.py | configs/ (output paper/tables/TableS8.csv) |
+| Table S15 | Optimal hyperparameters of the separately tuned ablation variants | paper/scripts/make_tables.py | configs/ (output paper/tables/TableS8.csv) |
 | Figure S6 | Confusion matrices of the ablation variants | paper/figure_scripts/make_si.py |  |
 | Table S16 | Ablations of the inputs with mean pooling | analysis/summary_tables |  |
 | Table S17 | Graph only with alternative charges | analysis/summary_tables |  |
@@ -46,9 +48,12 @@ Each table and figure of the paper and where it is made. Each folder in `analysi
 
 ## Notes
 
-- `paper/build_all.sh` remakes the SI figures and the tables in `paper/tables/` from `analysis/`.
+- `paper/build_all.sh` remakes the SI figures, the tables in `paper/tables/` and the dataset numbers from `analysis/`.
   `paper/build_final_figures.sh` remakes Figures 1–4, Scheme 1, and the TOC graphic.
-- The files in `paper/tables/` keep the names written by `make_tables_B.py`: `TableS4` = Table S10, `TableS5` = Table S11,
+- The files in `paper/tables/` are named as written by `make_tables.py`: `TableS4` = Table S10, `TableS5` = Table S11,
   `TableS6` = Table S12, `TableS7` = Table S13, `TableS8` = Table S15.
 - The figures of the submitted manuscript were restyled (fonts and colors), and Scheme 1a and the TOC graphic were
   rendered separately; the scripts here reproduce their content and data, not their final styling.
+- `paper/tables/Table1.csv` holds the values of the submitted manuscript. Rebuilding it from the stored random-forest
+  runs gives slightly different Descriptor RF values (accuracy 0.73, MCC 0.39, recall 0.51) and adds the two
+  "Descriptor RF + charge statistics" rows; the ROC-AUC (0.79) is the same.

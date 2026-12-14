@@ -13,4 +13,4 @@ w/o graph,411269,1000325,1082885,493317,901893,411269,1082885
 Grid only,394373,967045,1049605,460037,884997,394373,1049605
 CGCNN,834945,834945,158145,111425,1296641,111425,1296641
 MOFormer,11699201,11699201,11699201,11699201,11699201,11699201,11699201
-PMTransformer,계산 불가 (n_params 없음),계산 불가 (n_params 없음),계산 불가 (n_params 없음),계산 불가 (n_params 없음),계산 불가 (n_params 없음),,
+PMTransformer,not available (no n_params),not available (no n_params),not available (no n_params),not available (no n_params),not available (no n_params),,

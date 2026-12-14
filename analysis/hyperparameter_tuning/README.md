@@ -4,6 +4,9 @@
 
 Studies whose best value lay at a bound, the extra trials, and the runs retrained after the extension.
 
-**Script(s):** tuning_fill_B.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `changed_studies.csv`
+- `fill_micro_batch_counts.csv`
+- `fill_summary.csv`
+- `retrained_runs.csv`
+- `tuning_fill.md`

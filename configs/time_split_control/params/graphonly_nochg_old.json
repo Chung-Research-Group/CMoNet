@@ -15,7 +15,7 @@
     "graph_hidden_dim": 512,
     "charge_embed_dim": 16
   },
-  "source": "configs/regression/params_final/tuneB_T7_graphonly_nochg_f0.json",
+  "source": "configs/regression/params_final/tune_T7_graphonly_nochg_f0.json",
   "split_file": "data/splits/time_split_control/split_old.json",
-  "source_r49": "configs/regression/params_exp/time/abl_graphonly_nochg_time.json"
+  "source_time_split": "configs/regression/params_exp/time/abl_graphonly_nochg_time.json"
 }

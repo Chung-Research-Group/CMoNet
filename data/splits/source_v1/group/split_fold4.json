@@ -3,12 +3,12 @@
  "label_cols": [
   "KH_Label_binary"
  ],
- "group_key": "metal|MOFid-v1 linker / MOFid-v2 linker / reduced formula|CrystalNets 1.2.0 SingleNodes (crystalnets/final)",
+ "group_key": "metal|MOFid-v1 linker / MOFid-v2 linker / reduced formula|CrystalNets 1.2.0 SingleNodes",
  "topology_unknown": "none (CrystalNets for all)",
  "n_structures": 2611,
  "n_groups": 1571,
  "n_duplicates": 1040,
- "group_file": "cv5_new/split_assignment_new.csv",
+ "group_file": "data/groups/source_v1/split_assignment_new.csv",
  "ratio": "70:10:20 (5-fold test; 1/8 of the rest as val)",
  "stratify": "structure_label",
  "stratify_on": "KH_Label_binary",

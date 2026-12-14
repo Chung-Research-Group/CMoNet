@@ -1,10 +1,8 @@
 """Supporting Information Figures S1-S8 (same style as the main figures).
 
-Inputs from Dropbox MEFNet_classifier/Code_and_Data: dataset/fig_data_slim.csv, dataset/fig1_data.csv,
-splits/split_assignment_new.csv, splits/group/split_fold{0-4}.json, figures/Figure1_umap_coordinates.csv,
-results/analysis/confusion_counts.csv, results/analysis/nested_per_run.csv,
-results/analysis/aggregate_cv/ungrouped_material/random_nogroup_new_material_full_runs.csv,
-and data/irmof1/irmof1_grid.npz (IRMOF-1 CoRE CIF with PACMAN charges; Ewald grid re-implemented with
+Inputs (placed in figbuild/data/ by paper/scripts/prep_figure_inputs.py): structure table with K_H, labels
+and descriptors, duplicate groups and the five grouped splits, UMAP coordinates, confusion counts, test metrics
+per run (grouped and ungrouped splits), and data/irmof1/irmof1_grid.npz (IRMOF-1 CoRE CIF with PACMAN charges; Ewald grid re-implemented with
 the settings of generate_grids.py).
 Evaluation units ("MOFs") are (duplicate group, class) pairs of the test structures, as in the evaluation code.
 """

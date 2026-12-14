@@ -1,4 +1,4 @@
-"""3D patch-embedding encoder for the electrostatic grid (revision: input = valid patch sets)."""
+"""3D patch-embedding encoder for the electrostatic grid (input: sets of valid patches)."""
 import torch
 import torch.nn as nn
 
@@ -43,7 +43,7 @@ class SmallGridEncoder(nn.Module):
         return self.out_norm(tokens)
 
     def forward(self, patches):
-        """patches: (B, T, C, p, p, p) patch sets (revision). Every patch goes through the same
+        """patches: (B, T, C, p, p, p) patch sets. Every patch goes through the same
         Conv3d(kernel=stride=p) as one (B*T, C, p, p, p) batch -> exactly one output voxel per patch.
         Returns tokens (B, T, D); pooling with the token mask is done in the model."""
         b, t = patches.shape[:2]

@@ -4,6 +4,6 @@
 
 Trainable parameters per split and branch.
 
-**Script(s):** fusion_params_B.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `fusion_usage.csv`
+- `param_counts.csv`

@@ -4,6 +4,10 @@
 
 Same procedure with the hydrophilic class kept; validation predictions of CGCNN and PMTransformer re-predicted.
 
-**Script(s):** code/r76_analyze.py, code/cgcnn_repredict.py, code/pmt_repredict.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `check_t_from_test.csv`
+- `comparisons.csv`
+- `per_run.csv`
+- `summary_numeric.csv`
+- `table.csv`
+- `repredicted/` (60 files)

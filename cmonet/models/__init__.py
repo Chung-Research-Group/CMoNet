@@ -1,4 +1,4 @@
-"""MEFNet model package."""
+"""CMoNet model package."""
 from .graph_encoder import GraphConvLayer, GraphEncoder
 from .grid_encoder import PatchEmbed3D, SmallGridEncoder
 from .model import (

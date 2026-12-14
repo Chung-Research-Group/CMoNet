@@ -16,6 +16,6 @@
     "grid_hidden_dim": 128,
     "charge_embed_dim": 16
   },
-  "source": "configs/regression/params_final2/tuneB_T6_nochg_mean_f2.json",
+  "source": "configs/regression/params_final2/tune_T6_nochg_mean_f2.json",
   "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold2.json"
 }

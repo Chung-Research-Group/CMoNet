@@ -153,7 +153,7 @@ def graph_icon(x, y, sc=1.0):
 
 def draw():
     global ax
-    # ------------------------------------------------------------------ (a)
+    # ----------------------------------------------------------------- (a)
     T(0.0, 0.08, "a", size=10, ha="left", bold=True)
     L = [0.52, 1.36, 2.20]
     irmof(0.60, 1.30, 1.05)
@@ -197,7 +197,7 @@ def draw():
     T(xf, L[2] + 0.22, "$P$(hydrophilic)", size=7, bold=True)
     ax.plot([0.05, 6.45], [2.62, 2.62], color="#BFBFBF", lw=0.5)
 
-    # ------------------------------------------------------------------ (b) graph encoder
+    # ----------------------------------------------------------------- (b) graph encoder
     yT = 2.72
     T(0.0, yT + 0.08, "b", size=10, ha="left", bold=True)
     T(0.20, yT + 0.08, "Graph encoder", size=7.5, ha="left", bold=True)
@@ -213,7 +213,7 @@ def draw():
     block(0.12, yT + 1.74, 2.24, 0.30, "$N$ convolution layers, then mean over atoms $\\rightarrow$ $\\mathbf{h}_\\mathrm{G}$",
           COL["graph"], COL["graphF"], size=6.5)
 
-    # ------------------------------------------------------------------ (c) grid encoder
+    # ----------------------------------------------------------------- (c) grid encoder
     gx = 2.48
     T(gx, yT + 0.08, "c", size=10, ha="left", bold=True)
     T(gx + 0.18, yT + 0.08, "Grid encoder", size=7.5, ha="left", bold=True)
@@ -226,7 +226,7 @@ def draw():
     arr(gx + 0.76, yT + 1.63, gx + 0.76, yT + 1.98, lw=0.6)
     T(gx + 0.76, yT + 2.09, "Patch tokens", size=6.8)
 
-    # ------------------------------------------------------------------ (d) gate pooling
+    # ----------------------------------------------------------------- (d) gate pooling
     dx = 3.98
     T(dx, yT + 0.08, "d", size=10, ha="left", bold=True)
     T(dx + 0.18, yT + 0.08, "Gate pooling", size=7.5, ha="left", bold=True)
@@ -242,7 +242,7 @@ def draw():
     arr(dx + 0.62, yT + 1.89, dx + 0.62, yT + 2.00)
     T(dx + 0.62, yT + 2.09, "$\\mathbf{h}_\\mathrm{E}$", size=7)
 
-    # ------------------------------------------------------------------ (e) GCCA pooling
+    # ----------------------------------------------------------------- (e) GCCA pooling
     qx = 5.26
     T(qx, yT + 0.08, "e", size=10, ha="left", bold=True)
     T(qx + 0.18, yT + 0.08, "GCCA pooling", size=7.5, ha="left", bold=True)

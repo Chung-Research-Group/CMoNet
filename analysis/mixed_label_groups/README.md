@@ -4,6 +4,8 @@
 
 Change in ROC-AUC when the 33 groups with both labels are removed from the test sets.
 
-**Script(s):** r21_mixed_excluded_B.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `Table1_mixed_excluded.csv`
+- `Table2_mixed_excluded.csv`
+- `numeric.csv`
+- `per_run.csv`

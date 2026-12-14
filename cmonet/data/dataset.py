@@ -1,15 +1,14 @@
 """Dataset, collate function and DataLoader construction for graph + grid + volume inputs.
 
-Revision (R03/R09/R54, R45) version of MEFNet_package/code/4_MEFNet/data/dataset.py.
-Grid path (fixed05):
+Grid input (fixed05):
   <grid_dir>/<id>.npz : grid float32 (4,n1,n2,n3) raw values, accessible bool (n1,n2,n3)
   -> accessible points (x - mu_c) / sigma_c with split-wise train statistics, inaccessible points 0
   -> pad every axis at the end to a multiple of patch_size (padded points = inaccessible, value 0)
   -> 5x5x5 patches in C order (p1, p2, p3); keep only patches with >= 1 accessible point (valid tokens)
   -> patch target = channel mean over the accessible points of the patch (normalised values)
 Collate pads the token axis to the largest number of valid tokens IN THE BATCH and builds token_mask (B, Tmax).
-Legacy path (legacy_npy, test T1 only): old 30^3 per-structure z-scored .npy, every point accessible, no extra
-normalisation. No interpolation path is kept.
+Alternative format (legacy_npy): 30^3 grids stored as per-structure z-scored .npy files, every point accessible
+(the grid of an earlier model version, Figure S7).
 use_grid=False: grid files are neither checked (_filter) nor read (__getitem__).
 """
 import csv
@@ -80,7 +79,7 @@ def ids_sha256(ids) -> str:
     return hashlib.sha256('\n'.join(sorted(ids)).encode()).hexdigest()
 
 
-# ------------------------------------------------------------------ grid -> tokens
+# ----------------------------------------------------------------- grid -> tokens
 def patchify(grid: np.ndarray, acc: np.ndarray, patch: int):
     """grid (C,n1,n2,n3) already normalised with inaccessible = 0, acc bool (n1,n2,n3).
     Returns tokens (T,C,p,p,p) of valid patches, targets (T,C), patch index (T,) in C order of all patches."""

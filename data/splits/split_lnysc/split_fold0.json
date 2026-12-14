@@ -1,12 +1,12 @@
 {
  "name": "split_lnysc",
- "note": "stage B group cv5 fold (split_v2keep_cn) with Ln/Y/Sc structures removed from train, val and test (R33 2-2b, rule of revision/code/instr8_prep.py)",
- "group_file": "revision/stageB_input/grouping_cn/groups_2676/split_assignment_new.csv",
+ "note": "Grouped split (split_v2keep_cn) with Ln, Y and Sc structures removed from train, validation and test.",
+ "group_file": "data/groups/groups_2676/split_assignment_new.csv",
  "n_structures": 2393,
  "fold": 0,
  "n_folds": 5,
- "ratio": "70:10:20 (paper folds kept)",
- "source": "revision/stageB_input/split_v2keep_cn/cv5_folds/split_fold0.json",
+ "ratio": "70:10:20 (original folds kept)",
+ "source": "data/splits/split_v2keep_cn/cv5_folds/split_fold0.json",
  "train": [
   "0000[AsCd][cds]3[ASR]1",
   "0000[Cd][dia]3[ASR]1",

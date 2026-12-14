@@ -1,13 +1,13 @@
 """Main-text Figures 1-4 of the CMoNet manuscript (layout in inches, final size, 6.5 in wide).
 
-Inputs, all from Dropbox MEFNet_classifier/Code_and_Data:
-  data/dataset/fig_data_slim.csv          dataset/fig_data_slim.csv (K_H, labels, descriptors)
-  data/splits/split_assignment_new.csv    splits/split_assignment_new.csv (duplicate groups)
-  data/nested_per_run.csv                 results/analysis/nested_per_run.csv (group-based CV, 13 models x 5 splits x 3 seeds)
-  data/common_set_auc.csv                 results/analysis/aggregate_cv/cv_common_runs.csv (CMoNet and MOFormer, 1,386 common MOFs)
-  data/pred_hydrophilic_fraction.csv      results/analysis/nested_pred_hydrophilic_fraction.csv
-  data/leakage_pooled_auc.csv             results/analysis/split34_paired.csv (material level, ROC-AUC rows)
-  data/leakage_material.json              results/analysis/leakage_material.json
+Inputs (placed in figbuild/data/ by paper/scripts/prep_figure_inputs.py):
+  data/dataset/fig_data_slim.csv          K_H, labels and pore descriptors of the structures
+  data/splits/split_assignment_new.csv    duplicate (structural) groups
+  data/nested_per_run.csv                 test metrics per run (grouped CV, 5 splits x 3 seeds)
+  data/common_set_auc.csv                 CMoNet and MOFormer on the MOFs both can featurize
+  data/pred_hydrophilic_fraction.csv      fraction of MOFs predicted hydrophilic
+  data/leakage_pooled_auc.csv             grouped vs ungrouped split (material level, ROC-AUC)
+  data/leakage_material.json              grouped vs ungrouped split, per-material values
 Run from figbuild/:  python3 -I scripts/make_main.py
 """
 import json
@@ -84,7 +84,7 @@ def zero_line(ax):
     ax.set_xticklabels(["−0.05", "0", "0.05", "0.10", "0.15", "0.20"])
 
 
-# ---------------------------------------------------------------- Figure 1
+# --------------------------------------------------------------- Figure 1
 def figure1():
     d = pd.read_csv("data/dataset/fig_data_slim.csv")
     a = pd.read_csv("data/splits/split_assignment_new.csv", usecols=["coreid", "group_id"])
@@ -148,7 +148,7 @@ def figure1():
 
 
 
-# ---------------------------------------------------------------- shared helpers (conventional dot plots)
+# --------------------------------------------------------------- shared helpers (conventional dot plots)
 def dot_mean_sd(ax, x, vals, color, seed=0, ms=4.6, jw=0.10, marker="o", open_pts=True):
     jx = x + np.random.default_rng(seed).uniform(-jw, jw, len(vals))
     ax.scatter(jx, vals, s=10, facecolor="white" if open_pts else color, edgecolor=color, lw=0.6,
@@ -166,8 +166,8 @@ def ptxt(p):
     return "p < 0.001" if p < 0.001 else f"p = {p:.3f}" if p < 0.01 else f"p = {p:.2f}"
 
 
-# ---------------------------------------------------------------- Figure 2
-BENCH = [("GCCA", "CMoNet\n(GCCA)"), ("Mean", "CMoNet\n(Mean)"), ("Gate", "CMoNet\n(Gate)"),   # instruction 28: GCCA = main model (reference)
+# --------------------------------------------------------------- Figure 2
+BENCH = [("GCCA", "CMoNet\n(GCCA)"), ("Mean", "CMoNet\n(Mean)"), ("Gate", "CMoNet\n(Gate)"),   # GCCA = main model (reference)
          ("PMT", "PMTrans-\nformer"), ("CGCNN", "CGCNN"), ("MOFormer", "MOFormer$^{a}$")]
 CCNAME = {"Mean": "CMoNet (Mean)", "Gate": "CMoNet (Gate)", "GCCA": "CMoNet (GCCA)", "PMT": "PMTransformer",
           "CGCNN": "CGCNN", "MOFormer": "MOFormer"}
@@ -220,7 +220,7 @@ def figure2():
     return out
 
 
-# ---------------------------------------------------------------- Figure 3
+# --------------------------------------------------------------- Figure 3
 ABL = [("GCCA", "Full", (1, 1, 1, 1)), ("w/o volume", "w/o\nvolume", (1, 1, 1, 0)),
        ("w/o charge", "w/o\ncharge", (1, 0, 1, 1)), ("w/o grid", "w/o\ngrid", (1, 1, 0, 1)),
        ("Graph only", "Graph\nonly", (1, 1, 0, 0)), ("Graph only w/o charge", "Graph only\nw/o charge", (1, 0, 0, 0)),
@@ -264,7 +264,7 @@ def figure3():
     return out
 
 
-# ---------------------------------------------------------------- Figure 4
+# --------------------------------------------------------------- Figure 4
 LEAK = ["CMoNet (GCCA)", "PMTransformer", "CGCNN", "MOFormer"]
 LEAKLAB = ["CMoNet\n(GCCA)", "PMTrans-\nformer", "CGCNN", "MOFormer"]
 

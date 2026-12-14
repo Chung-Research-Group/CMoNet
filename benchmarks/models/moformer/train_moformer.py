@@ -19,12 +19,12 @@ from sklearn.metrics import (roc_auc_score, accuracy_score, f1_score,
                              precision_score, recall_score)
 from torch.utils.data import DataLoader, Dataset
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "MOFormer"))   # bundled MOFormer source
 try:
     from model.transformer import Transformer
 except ImportError:
-    print("[STOP] could not import MOFormer.")
-    print("       git clone https://github.com/zcao0420/MOFormer.git")
-    print("       PYTHONPATH=code/3_Benchmark/2_MOFormer/MOFormer python code/3_Benchmark/2_MOFormer/train_moformer.py ...")
+    print("[STOP] could not import MOFormer from benchmarks/models/moformer/MOFormer")
+    print("       (source: https://github.com/zcao0420/MOFormer)")
     raise
 
 
@@ -409,7 +409,7 @@ def run(args, quiet=False):
 
 def get_parser():
     p = argparse.ArgumentParser(
-        description="Fine-tune MOFormer under the MEFNet protocol",
+        description="Fine-tune MOFormer under the CMoNet protocol",
         formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--run_name", required=True)
     p.add_argument("--seed", type=int, default=42)
@@ -417,10 +417,10 @@ def get_parser():
     p.add_argument("--group_file",
                    default="data/splits/split_assignment.csv")
     p.add_argument("--result_dir", default="results/benchmark/moformer")
-    p.add_argument("--vocab_path", default="code/3_Benchmark/2_MOFormer/MOFormer/tokenizer/vocab_full.txt")
+    p.add_argument("--vocab_path", default=str(Path(__file__).resolve().parent / "MOFormer/tokenizer/vocab_full.txt"))
     p.add_argument("--pretrained",
-                   default="code/3_Benchmark/2_MOFormer/MOFormer/ckpt/pretraining/model_transformer_14.pth",
-                   help="empty string = random initialization")
+                   default=str(Path(__file__).resolve().parent / "MOFormer/ckpt/pretraining/model_transformer_14.pth"),
+                   help="pretrained MOFormer backbone (from the MOFormer repository); empty string = random initialization")
     p.add_argument("--ntoken", type=int, default=4021)
     p.add_argument("--d_model", type=int, default=512)
     p.add_argument("--nhead", type=int, default=8)

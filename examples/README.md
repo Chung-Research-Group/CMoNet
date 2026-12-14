@@ -218,8 +218,7 @@ Download the inputs of the paper first (`bash download_data.sh --only inputs`; 2
 trained the model of split 1, seed 22 (`results/runs/regression/group/best_gcca_f0_s22`):
 
 ```bash
-export CMONET_ROOT=$(pwd)
-python scripts/train_tune/train_reg_B.py --run_name best_gcca_f0_s22 --seed 22 --fusion_type gcca \
+python scripts/train_paper.py --run_name best_gcca_f0_s22 --seed 22 --fusion_type gcca \
     --params_json configs/regression/params_exp2/group/best_gcca_fold0.json \
     --label_file data/labels_v3.csv --target_file data/target_v3.csv \
     --graph_dir data/inputs/graphs_v3_all --grid_dir data/inputs/grids_v3_all --grid_format fixed05 \
@@ -228,19 +227,21 @@ python scripts/train_tune/train_reg_B.py --run_name best_gcca_f0_s22 --seed 22 -
     --group_file data/groups/groups_2676/split_assignment_new.csv --result_dir results/runs/retrain
 ```
 
-Splits 1–5 are `fold0`–`fold4`; the seeds are 22, 32, and 42. The commands of every run, including the ablations
-(`--no_grid`, `--no_graph`, `--no_volume`, `--no_charge`, `--fusion_type gate` or `none`), are in the job lists in
-`configs/regression/` (`jobs_B_final.tsv`, `gcca_main/jobs.tsv`). GPU operations are not deterministic, so a retrained
-run differs slightly from the stored one.
+Splits 1–5 are `fold0`–`fold4`; the seeds are 22, 32, and 42. The settings of every stored run, including the
+ablations (`--no_grid`, `--no_graph`, `--no_volume`, `--no_charge`, `--fusion_type gate` or `none`), are in its
+`config.json` in `results/runs/`, and its parameter file is in `configs/regression/` (see `configs/README.md`).
+GPU operations are not deterministic, so a retrained run differs slightly from the stored one.
 
 Hyperparameter search of the paper (Optuna, 100 trials per split):
 
 ```bash
-python scripts/train_tune/tune_reg_fold.py --fusion_type gcca --n_trials 100 --max_epochs 100 --patience 10 \
-    --label_file data/labels_v3.csv --graph_dir data/inputs/graphs_v3_all --grid_dir data/inputs/grids_v3_all \
+python scripts/tune_paper.py --fusion_type gcca --n_trials 100 --max_epochs 100 --patience 10 \
+    --label_file data/labels_v3.csv --target_file data/target_v3.csv \
+    --graph_dir data/inputs/graphs_v3_all --grid_dir data/inputs/grids_v3_all \
     --norm_stats_file data/norm_stats/norm_v2keep_cn/cv5_fold0.json \
     --split_file data/splits/split_v2keep_cn/cv5_folds/split_fold0.json \
-    --group_file data/groups/groups_2676/split_assignment_new.csv --output tuning/gcca_fold0
+    --group_file data/groups/groups_2676/split_assignment_new.csv \
+    --output tuning/gcca_fold0 --storage sqlite:///tuning/gcca_fold0.db
 ```
 
 The same split with the scripts of Steps 4–6: `train.py --label_file data/target_v3.csv --target_col
@@ -248,10 +249,9 @@ The same split with the scripts of Steps 4–6: `train.py --label_file data/targ
 data/groups/groups_2676/split_assignment_new.csv --norm_stats_file data/norm_stats/norm_v2keep_cn/cv5_fold0.json
 --graph_dir data/inputs/graphs_v3_all --grid_dir data/inputs/grids_v3_all`.
 
-**Paths.** The paper's scripts were run on one server where all files lived under one project folder. Paths in their
-code are written as `legacy('<old location>')`; `cmonet/release_paths.py` maps them to this layout through
-`cmonet/path_map.tsv`. `CMONET_ROOT` is this folder (found from the marker file `.cmonet_root`, or set as an
-environment variable). PMTransformer was run in a separate environment (`environment/conda_ysh_pmt3.yml`).
+Paths are relative to the repository folder, which the scripts find from the marker file `.cmonet_root` (or from the
+environment variable `CMONET_ROOT`). The benchmark models are trained with `benchmarks/wrappers/` (CGCNN, MOFormer,
+PMTransformer, random forest); PMTransformer was run in its own environment (`environment/conda_pmtransformer.yml`).
 
 ## Options reference
 

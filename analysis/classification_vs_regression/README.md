@@ -2,8 +2,13 @@
 
 **Manuscript:** Table S6
 
-All models retuned and retrained as classifiers on the 2,674 structures and compared with the regression runs; followup/ = R28 search extension (adopted for Gate splits 3 and 4).
+All models retuned and retrained as classifiers on the 2,674 structures and compared with the regression runs; followup/ = extended hyperparameter search (used for the Gate model in splits 3 and 4).
 
-**Script(s):** code/*.py, followup/code/analyze_fu.py, compare_fu.py
-
-Inputs and outputs: see the docstring at the top of each script. Paths are resolved by `cmonet/release_paths.py`.
+Files:
+- `analysis_notes.txt`
+- `old_vs_new_tableS7.csv`
+- `other_metrics.csv`
+- `per_run.csv`
+- `per_split.csv`
+- `tableS7_new.csv`
+- `followup/` (7 files)

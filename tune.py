@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hyperparameter search for CMoNet (Optuna, TPE sampler with seed 42).
 
-Search space, objective and training settings of the paper (scripts/train_tune/tune_reg_fold.py): each trial trains
+Search space, objective and training settings of the paper (scripts/tune_paper.py): each trial trains
 up to --max_epochs (default 100) with patience --patience (default 10) and is scored by the best material-level
 validation ROC-AUC. The test set is not used. Outputs in --output: best_params.json (input of train.py --params_json),
 all_trials.csv, norm_stats.json.
@@ -21,7 +21,7 @@ import engine as E  # noqa: E402
 import optuna  # noqa: E402
 import torch  # noqa: E402
 
-SEARCH_SPACE = {                                   # as in scripts/train_tune/tune_reg_fold.py
+SEARCH_SPACE = {                                   # as in scripts/tune_paper.py
     'lr': (('float', 3e-5, 1e-3), None),
     'weight_decay': (('float', 1e-4, 1.0), None),
     'batch_size': ([32, 64, 128, 256], None),

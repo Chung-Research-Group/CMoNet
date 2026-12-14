@@ -1,4 +1,4 @@
-"""Default MEFNet (CMoNet) hyperparameters, ablation switches and data paths.
+"""Default CMoNet hyperparameters, ablation switches and data paths.
 Data paths are relative to the package root; the job scripts pass them explicitly."""
 from dataclasses import dataclass, fields
 
@@ -23,10 +23,10 @@ class Config:
 
     use_grid: bool = True
     in_channels: int = 4          # phi, Ex, Ey, Ez
-    grid_size: int = 30           # legacy only (not used by the fixed-spacing grids)
+    grid_size: int = 30           # only for the 30^3 legacy_npy grids
     patch_size: int = 5
-    # revision (R03/R09/R54): fixed 0.5 A grids with accessibility mask
-    grid_format: str = "fixed05"  # fixed05: <grid_dir>/<id>.npz (grid raw, accessible) | legacy_npy: old 30^3 z-scored .npy
+    # 0.5 A grids with an accessibility mask
+    grid_format: str = "fixed05"  # fixed05: <grid_dir>/<id>.npz (raw grid, accessible mask) | legacy_npy: 30^3 z-scored .npy
     norm_stats_file: str = ""     # per-split json (train accessible points); required for fixed05
 
     fusion_type: str = "gate"     # gate | gcca | none (mean)
@@ -55,7 +55,7 @@ class Config:
     split_file: str = "data/splits/group/split_fold0.json"
     group_file: str = "data/splits/split_assignment_new.csv"
     checkpoint_dir: str = "checkpoints"
-    result_dir: str = "results/mefnet"
+    result_dir: str = "results/cmonet"
     num_workers: int = 2
     pin_memory: bool = True
 
@@ -71,11 +71,11 @@ class Config:
 
 def normalize_fusion_type(v):
     """Configs saved before the renaming use the former name of GCCA (graph-conditioned cross-attention)."""
-    return "gcca" if v == "gcsa" else v  # compatibility line (CHANGES_code_cleanup.md)
+    return "gcca" if v == "gcsa" else v  # earlier name of the same module
 
 
-def _release_paths(d):
-    """[release] input paths stored in config.json are relative to the repository folder (CMONET_ROOT): make them absolute."""
+def _absolute_paths(d):
+    """Input paths stored in config.json are relative to the repository folder (CMONET_ROOT): make them absolute."""
     import os
     from pathlib import Path
     root = Path(os.environ.get('CMONET_ROOT') or next(p for p in Path(os.path.realpath(__file__)).parents if (p / '.cmonet_root').exists()))
@@ -86,7 +86,7 @@ def _release_paths(d):
 def config_from_dict(d):
     """Config from a saved config.json; keys of removed options are ignored."""
     names = {f.name for f in fields(Config)}
-    d = _release_paths(d)
+    d = _absolute_paths(d)
     c = Config(**{k: v for k, v in d.items() if k in names})
     c.fusion_type = normalize_fusion_type(c.fusion_type)
     return c

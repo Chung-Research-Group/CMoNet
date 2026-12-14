@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Optuna hyperparameter search for the CGCNN benchmark (maximises validation material-level AUC).
-cv5_nested copy of PI_package tune_cgcnn.py. Search space, sampler, objective and training (train_cgcnn.run) are unchanged;
-split and class weights already follow --split_file. Added only: --storage (study DB, a new study each run) and the
-Optuna version / data paths recorded in best_params.json."""
+"""Optuna hyperparameter search for the CGCNN benchmark (classification), maximizing the material-level
+validation ROC-AUC. The study is stored with --storage; best_params.json records the Optuna version and data paths."""
 
 from __future__ import annotations
 
@@ -45,7 +43,7 @@ def make_args(base, trial):
 
 def main() -> int:
     p = argparse.ArgumentParser(
-        description="Optuna tuning for CGCNN under the MEFNet protocol",
+        description="Optuna tuning for CGCNN under the CMoNet protocol",
         formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--output", default="results/tuning/tune_cgcnn")
     p.add_argument("--n_trials", type=int, default=100)
@@ -91,7 +89,7 @@ def main() -> int:
             n_comb *= len(spec)
 
     print("=" * 62)
-    print("CGCNN hyperparameter search  (MEFNet protocol)")
+    print("CGCNN hyperparameter search  (CMoNet protocol)")
     print("=" * 62)
     print(f"searching {len(SEARCH_SPACE)} parameters")
     for k, spec in SEARCH_SPACE.items():

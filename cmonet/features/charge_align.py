@@ -1,7 +1,7 @@
-"""R18 fix: attach the CIF partial charges to the pymatgen sites by atomic coordinates, not by list order.
+"""Attach the CIF partial charges to the pymatgen sites by atomic coordinates, not by list order.
 
-pymatgen's CIF reader may return the sites in an order different from the CIF _atom_site loop (5 of the 2,611
-structures). Every pymatgen site is paired with the CIF atom at the same position: fractional coordinates, periodic
+pymatgen's CIF reader may return the sites in an order different from the CIF _atom_site loop (5 structures
+of the dataset). Every pymatgen site is paired with the CIF atom at the same position: fractional coordinates, periodic
 minimum image over the 27 neighbouring cells, Cartesian distance with the structure lattice. The pairing must be
 1:1 with every distance <= tol (0.01 A); otherwise ValueError (stop). Paired elements must be equal (assert).
 """

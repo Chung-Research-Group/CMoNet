@@ -2,7 +2,7 @@
   "run_name": "pmt_f1_s42",
   "model": "PMTransformer regression",
   "seed": 42,
-  "checkpoint": "configs/regression/bench_other_jobs/pmt_checkpoints/ungrouped/pmt_f1_s42/pmt_f1_s42_seed42_from_pmtransformer/version_0/checkpoints/best.ckpt",
+  "checkpoint": "configs/regression/bench_other/pmt_checkpoints/ungrouped/pmt_f1_s42/pmt_f1_s42_seed42_from_pmtransformer/version_0/checkpoints/best.ckpt",
   "best_val_auc_material": 0.8482479784366577,
   "target_mean": -3.664241268195543,
   "target_sd": 1.6581190607061593,

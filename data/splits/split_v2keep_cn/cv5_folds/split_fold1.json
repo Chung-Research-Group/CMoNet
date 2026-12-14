@@ -1,12 +1,12 @@
 {
  "name": "split_v2keep_cn",
- "note": "instruction 18: paper assignment for the 2,609 common; 65 added by CrystalNets group (paper rule, grouping_cn/groups_2676) or class-balanced (rng 42); see split_v2keep_cn/assignment_65.csv",
- "group_file": "revision/stageB_input/grouping_cn/groups_2676/split_assignment_new.csv",
+ "note": "Grouped 5-fold split of the 2,674 structures. The 2,609 structures of the original data set keep their assignment; each of the 65 added structures joins the fold of its CrystalNets group, or is assigned class-balanced (seed 42) when its group is new (split_v2keep_cn/assignment_65.csv).",
+ "group_file": "data/groups/groups_2676/split_assignment_new.csv",
  "n_structures": 2674,
  "fold": 1,
  "n_folds": 5,
- "ratio": "70:10:20 (paper folds kept)",
- "source": "MEFNet_package/data/splits/group/split_fold1.json",
+ "ratio": "70:10:20 (original folds kept)",
+ "source": "data/splits/source_v1/group/split_fold1.json",
  "counts": {
   "train": 1873,
   "val": 267,
