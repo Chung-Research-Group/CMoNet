@@ -16,9 +16,10 @@ log10 K_H ≥ −3.
 **Try it without installing:** https://cmonet.streamlit.app (upload a crystal structure file, CIF)
 
 **What you can do**
-- Predict hydrophilic / hydrophobic and log10 K_H for any MOF CIF with partial charges (15-model ensemble)
-- Train CMoNet on your own labels, with duplicate-aware (grouped) splits
-- Reproduce every table and figure of the paper from the stored results
+- [Predict](#predict-your-mofs) hydrophilic / hydrophobic and log10 K_H for any MOF CIF with partial charges
+  (15-model ensemble)
+- [Train](#train-on-your-own-data) CMoNet on your own labels, with duplicate-aware (grouped) splits
+- [Reproduce](#reproduce-the-paper) every table and figure of the paper from the stored results
 
 **Key results**: test ROC-AUC (area under the ROC curve; 1 = perfect, 0.5 = random) per material (duplicate structures
 averaged), mean over 5 grouped splits × 3 seeds; GCCA = graph-conditioned cross-attention; manuscript under review,
@@ -62,7 +63,21 @@ python predict.py --graph_dir data/graphs --grid_dir data/grids --output results
 `predict.py` runs the 15 trained models and writes `id`, one column per model, `log10_KH_pred_mean`,
 `log10_KH_pred_std`, and `class`.
 
-**Training on your own data** (splitting, tuning, training, evaluation) and all script options:
+## Train on your own data
+
+Make the graphs and grids as above, add a label CSV (`id`, log10 K_H) and a structure CSV with MOFid and metal types
+(or your own group column, `--group_col`), then split by duplicate groups, train, and evaluate:
+
+```bash
+python split_group.py --labels my_labels.csv --structures my_structures.csv \
+    --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --outdir data/split
+python train.py --run_name my_run --label_file my_labels.csv \
+    --split_file data/split/split.json --group_file data/split/split_assignment.csv
+python predict.py --model_dir results/train/my_run --graph_dir data/graphs --grid_dir data/grids \
+    --split_file data/split/split.json --subset test --label_file my_labels.csv --output results/train/my_run/test_pred.csv
+```
+
+Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and all options:
 [`examples/README.md`](examples/README.md).
 
 ## How it works
