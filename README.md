@@ -9,9 +9,6 @@ hydrophobic. From the partial atomic charges, given as a charged crystal graph a
 pores, it predicts log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹). A MOF is hydrophilic when
 log10 K_H ≥ −3.
 
-> S. Yoon, J. Noh, Y. G. Chung. Framework Charges Inform Deep Learning of Metal–Organic Framework Hydrophobicity
-> through the Pore Electrostatic Potential. Submitted to *Journal of Chemical Information and Modeling*.
-
 **Web app:** https://cmonet.streamlit.app (upload a CIF, no installation)
 
 **What you can do**
@@ -19,7 +16,8 @@ log10 K_H ≥ −3.
 - Train CMoNet on your own labels, with duplicate-aware (grouped) splits
 - Reproduce every table and figure of the paper from the stored results
 
-**Key results** (2,674 CoRE MOF 2024 structures without open metal sites, 5 grouped splits × 3 seeds; Table 1 and 2 of the paper)
+**Key results** (2,674 CoRE MOF 2024 structures without open metal sites, 5 grouped splits × 3 seeds; manuscript under
+review, values may change)
 
 | Model | ROC-AUC |
 |---|---|
@@ -30,10 +28,6 @@ log10 K_H ≥ −3.
 | MOFormer | 0.75 |
 
 The pore electrostatic potential carries the charge information: without the grid branch the ROC-AUC falls to 0.85.
-
-<p align="center">
-  <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="85%">
-</p>
 
 ## Install
 
@@ -63,6 +57,15 @@ standard deviation, and the class.
 **Training on your own data** (splitting, tuning, training, evaluation) and all script options:
 [`examples/README.md`](examples/README.md).
 
+## How it works
+
+<p align="center">
+  <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="85%">
+</p>
+
+Each MOF enters as a charged crystal graph, a grid of the electrostatic potential and field in the accessible pores, and
+the unit cell volume; graph-conditioned cross-attention (GCCA) pools the grid, and the fused embedding gives log10 K_H.
+
 ## Reproduce the paper
 
 ```bash
@@ -84,6 +87,11 @@ commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details:
 | `analysis/`, `paper/` | Analyses and the builders of every table and figure |
 | `benchmarks/` | CGCNN, MOFormer, PMTransformer, and random-forest baselines |
 | `app/` | Source of the web app |
+
+## Citation
+
+> S. Yoon, J. Noh, Y. G. Chung. Framework Charges Inform Deep Learning of Metal–Organic Framework Hydrophobicity
+> through the Pore Electrostatic Potential. Submitted to *Journal of Chemical Information and Modeling*.
 
 ## Data and references
 
