@@ -55,8 +55,8 @@ If your file holds K_H itself, add `--log10` to `train.py`, `tune.py`, and `pred
 ## Step 2. Make the graphs and grids
 
 ```bash
-python generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
-python generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
+python scripts/generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
+python scripts/generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
 ```
 
 Expected output:
@@ -84,7 +84,7 @@ structures. `split_group.py` groups structures with the same metal, linkers, and
 splits by group, stratified by class:
 
 ```bash
-python split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
+python scripts/split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
     --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --n_folds 5 --outdir data/split
 ```
 
@@ -112,7 +112,7 @@ test               4        4   2/2
 ## Step 4. Tune the hyperparameters (optional)
 
 ```bash
-python tune.py --output results/tune --n_trials 3 --max_epochs 3 --label_file examples/labels_regression.csv \
+python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label_file examples/labels_regression.csv \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 ```
 
@@ -124,7 +124,7 @@ the final CMoNet of the paper.
 ## Step 5. Train
 
 ```bash
-python train.py --run_name example --params_json results/tune/best_params.json --max_epochs 10 --patience 10 \
+python scripts/train.py --run_name example --params_json results/tune/best_params.json --max_epochs 10 --patience 10 \
     --label_file examples/labels_regression.csv --split_file data/split/split.json \
     --group_file data/split/split_assignment.csv
 ```
@@ -156,7 +156,7 @@ not meaningful; the defaults (300 epochs, patience 30) are those of the paper.
 Evaluate the model of Step 5 on its test set:
 
 ```bash
-python predict.py --model_dir results/train/example --graph_dir data/graphs --grid_dir data/grids \
+python scripts/predict.py --model_dir results/train/example --graph_dir data/graphs --grid_dir data/grids \
     --split_file data/split/split.json --subset test --label_file examples/labels_regression.csv \
     --output results/train/example/test_pred.csv
 ```
@@ -164,7 +164,7 @@ python predict.py --model_dir results/train/example --graph_dir data/graphs --gr
 Predict with the trained CMoNet of the paper (15 models: 5 splits × 3 seeds; no label file needed):
 
 ```bash
-python predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
+python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
 ```
 
 `results/predictions.csv` (one column per model, then):
@@ -192,24 +192,24 @@ All options of every script are listed at the end of this page and with `--help`
 ## All commands of the example
 
 ```bash
-python generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
-python generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
+python scripts/generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
+python scripts/generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
 
-python split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
+python scripts/split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
     --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --n_folds 5 --outdir data/split
 
-python tune.py --output results/tune --n_trials 3 --max_epochs 3 --label_file examples/labels_regression.csv \
+python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label_file examples/labels_regression.csv \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 
-python train.py --run_name example --params_json results/tune/best_params.json --max_epochs 10 --patience 10 \
+python scripts/train.py --run_name example --params_json results/tune/best_params.json --max_epochs 10 --patience 10 \
     --label_file examples/labels_regression.csv --split_file data/split/split.json \
     --group_file data/split/split_assignment.csv
 
-python predict.py --model_dir results/train/example --graph_dir data/graphs --grid_dir data/grids \
+python scripts/predict.py --model_dir results/train/example --graph_dir data/graphs --grid_dir data/grids \
     --split_file data/split/split.json --subset test --label_file examples/labels_regression.csv \
     --output results/train/example/test_pred.csv
 
-python predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
+python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
 ```
 
 ## Runs of the paper
@@ -218,12 +218,12 @@ Download the inputs of the paper first (`bash download_data.sh --only inputs`; 2
 trained the model of split 1, seed 22 (`results/runs/regression/group/best_gcca_f0_s22`):
 
 ```bash
-python scripts/train_paper.py --run_name best_gcca_f0_s22 --seed 22 --fusion_type gcca \
+python paper/training/train_paper.py --run_name best_gcca_f0_s22 --seed 22 --fusion_type gcca \
     --params_json configs/regression/params_exp2/group/best_gcca_fold0.json \
-    --label_file data/labels_v3.csv --target_file data/target_v3.csv \
-    --graph_dir data/inputs/graphs_v3_all --grid_dir data/inputs/grids_v3_all --grid_format fixed05 \
-    --norm_stats_file data/norm_stats/norm_v2keep_cn/cv5_fold0.json \
-    --split_file data/splits/split_v2keep_cn/cv5_folds/split_fold0.json \
+    --label_file data/labels.csv --target_file data/target.csv \
+    --graph_dir data/inputs/graphs --grid_dir data/inputs/grids --grid_format fixed05 \
+    --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
+    --split_file data/splits/split_group/cv5_folds/split_fold0.json \
     --group_file data/groups/groups_2676/split_assignment_new.csv --result_dir results/runs/retrain
 ```
 
@@ -235,19 +235,19 @@ GPU operations are not deterministic, so a retrained run differs slightly from t
 Hyperparameter search of the paper (Optuna, 100 trials per split):
 
 ```bash
-python scripts/tune_paper.py --fusion_type gcca --n_trials 100 --max_epochs 100 --patience 10 \
-    --label_file data/labels_v3.csv --target_file data/target_v3.csv \
-    --graph_dir data/inputs/graphs_v3_all --grid_dir data/inputs/grids_v3_all \
-    --norm_stats_file data/norm_stats/norm_v2keep_cn/cv5_fold0.json \
-    --split_file data/splits/split_v2keep_cn/cv5_folds/split_fold0.json \
+python paper/training/tune_paper.py --fusion_type gcca --n_trials 100 --max_epochs 100 --patience 10 \
+    --label_file data/labels.csv --target_file data/target.csv \
+    --graph_dir data/inputs/graphs --grid_dir data/inputs/grids \
+    --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
+    --split_file data/splits/split_group/cv5_folds/split_fold0.json \
     --group_file data/groups/groups_2676/split_assignment_new.csv \
     --output tuning/gcca_fold0 --storage sqlite:///tuning/gcca_fold0.db
 ```
 
-The same split with the scripts of Steps 4–6: `train.py --label_file data/target_v3.csv --target_col
-"K_H(mmol/g) Pa)" --log10 --split_file data/splits/split_v2keep_cn/cv5_folds/split_fold0.json --group_file
-data/groups/groups_2676/split_assignment_new.csv --norm_stats_file data/norm_stats/norm_v2keep_cn/cv5_fold0.json
---graph_dir data/inputs/graphs_v3_all --grid_dir data/inputs/grids_v3_all`.
+The same split with the scripts of Steps 4–6: `train.py --label_file data/target.csv --target_col
+"K_H(mmol/g) Pa)" --log10 --split_file data/splits/split_group/cv5_folds/split_fold0.json --group_file
+data/groups/groups_2676/split_assignment_new.csv --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json
+--graph_dir data/inputs/graphs --grid_dir data/inputs/grids`.
 
 Paths are relative to the repository folder, which the scripts find from the marker file `.cmonet_root` (or from the
 environment variable `CMONET_ROOT`). The benchmark models are trained with `benchmarks/wrappers/` (CGCNN, MOFormer,

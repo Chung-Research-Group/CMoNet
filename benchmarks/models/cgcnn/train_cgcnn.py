@@ -412,7 +412,7 @@ def get_parser():
     # data
     p.add_argument("--data_root", default="data/cgcnn_root")
     p.add_argument("--split_file",
-                   default="data/splits/split_v2keep_cn/cv5_folds/split_fold0.json")
+                   default="data/splits/split_group/cv5_folds/split_fold0.json")
     p.add_argument("--group_file",
                    default="data/groups/groups_2676/split_assignment_new.csv")
     p.add_argument("--result_dir", default="results")

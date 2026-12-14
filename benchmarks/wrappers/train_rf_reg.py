@@ -3,7 +3,7 @@
 
 Features: six Zeo++ descriptors (LCD, PLD, density, ASA in m2/g, PV in cm3/g, VF), one-hot metal (25 most common metals
 and an Ln/Y/Sc flag), element counts in the MOFid-v1 linker SMILES (12 patterns and a 'none' flag) and one-hot topology
-(15 most common CrystalNets SingleNodes nets), from the CoRE MOF 2024 table data/dataset_v3/dataset.
+(15 most common CrystalNets SingleNodes nets), from the CoRE MOF 2024 table data/filtered/dataset.
 Model: RandomForestRegressor(n_estimators=500, min_samples_leaf=2, max_features='sqrt'), trained on the training and
 validation structures of each split, sample weight 1/n per (duplicate group, class) unit, seeds 22, 32, 42; no tuning.
 Score = predicted log10 K_H; hydrophilic when >= -3; metrics at the material level (regression_common.evaluate_frame).
@@ -21,13 +21,13 @@ sys.path.insert(0, str(_P(__file__).resolve().parent))
 from regression_common import load_target, group_weights, evaluate_frame   # noqa: E402
 
 D = ROOT / 'data'; OUT = ROOT / 'results/runs/regression'; FEAT = ROOT / 'analysis/descriptor_rf'
-ASR = D / 'dataset_v3/dataset/ASR_data_without_error_unlabeled.csv'
+ASR = D / 'filtered/dataset/ASR_data_without_error_unlabeled.csv'
 GRP = D / 'groups/groups_2676/split_assignment_new.csv'
 SEEDS = (22, 32, 42); NJ = 8
 HP = dict(n_estimators=500, min_samples_leaf=2, max_features='sqrt')
 
-lab = pd.read_csv(D / 'labels_v3.csv'); lab = dict(zip(lab.mof_id, lab.label.astype(int)))
-TG = load_target(D / 'target_v3.csv')
+lab = pd.read_csv(D / 'labels.csv'); lab = dict(zip(lab.mof_id, lab.label.astype(int)))
+TG = load_target(D / 'target.csv')
 g = pd.read_csv(GRP, usecols=['coreid', 'group_id']); groups = dict(zip(g.coreid, g.group_id))
 a = pd.read_csv(ASR); assert not a.coreid.duplicated().any()
 m = a[a.coreid.isin(lab)].reset_index(drop=True); assert len(m) == len(lab) == 2674
@@ -56,7 +56,7 @@ FEAT.mkdir(exist_ok=True)
 X.assign(coreid=m.coreid.values)[['coreid'] + list(X.columns)].to_csv(FEAT / 'descriptor_features_2674.csv', index=False)
 ids = m.coreid.values; y = np.array([TG[i] for i in ids]); yb = np.array([lab[i] for i in ids])
 
-JOBS = [(f'rf_f{k}', 'group_cv5', k, D / f'splits/split_v2keep_cn/cv5_folds/split_fold{k}.json', OUT / 'rf') for k in range(5)]
+JOBS = [(f'rf_f{k}', 'group_cv5', k, D / f'splits/split_group/cv5_folds/split_fold{k}.json', OUT / 'rf') for k in range(5)]
 JOBS.append(('rf_time', 'time', None, D / 'splits/split_other/time/split_time.json', OUT / 'time_bench/rf'))
 rows = []
 for pre, split, k, sf, rd in JOBS:
@@ -75,7 +75,7 @@ for pre, split, k, sf, rd in JOBS:
                      **{kk: round(v, 6) if isinstance(v, float) else v for kk, v in res.items()},
                      n_train=int(tr.sum()), n_features=int(X.shape[1]), hyperparameters=HP,
                      sample_weight='1/n per (CrystalNets group, label) unit of train+val; no class weight',
-                     target='log10 K_H (data/target_v3.csv)', features=str(FEAT / 'descriptor_features_2674.csv'),
+                     target='log10 K_H (data/target.csv)', features=str(FEAT / 'descriptor_features_2674.csv'),
                      sklearn_version=sklearn.__version__)
             (out / 'results.json').write_text(json.dumps(r, indent=2))
         rows.append({x: r[x] for x in ('run_name', 'split', 'fold', 'seed', 'n_materials', 'n_structures', 'auc_material',

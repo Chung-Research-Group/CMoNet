@@ -1,9 +1,9 @@
 # Grouped 5-fold split without Ln, Y and Sc structures
 
-- **Ln/Y/Sc structure**: the `Metal Types` column of `data/dataset_v3/dataset/ASR_data_without_error_unlabeled.csv`
+- **Ln/Y/Sc structure**: the `Metal Types` column of `data/filtered/dataset/ASR_data_without_error_unlabeled.csv`
   contains one of La Ce Pr Nd Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Y Sc (the same element set as the Ln/Y/Sc flag of the
   descriptor random forest).
-- **Folds**: `split_fold{k}.json` is grouped fold k (`../split_v2keep_cn/cv5_folds/split_fold{k}.json`) with every
+- **Folds**: `split_fold{k}.json` is grouped fold k (`../split_group/cv5_folds/split_fold{k}.json`) with every
   Ln/Y/Sc structure removed from train, validation and test. Nothing else is changed, so the test set equals the
   grouped-CV test set minus Ln/Y/Sc structures.
 

@@ -158,7 +158,7 @@ Ln/Y/Sc share among high-K_H structures (Metal Types):
 
 | set                             | threshold     |   n |   n_lnysc |   share |
 |:--------------------------------|:--------------|----:|----------:|--------:|
-| noOMS v3 2,674 (target_v3)      | log10 K_H > 0 | 119 |        61 |  0.5126 |
-| noOMS v3 2,674 (target_v3)      | log10 K_H > 2 |  27 |        23 |  0.8519 |
+| without OMS, 2,674 (target.csv)      | log10 K_H > 0 | 119 |        61 |  0.5126 |
+| without OMS, 2,674 (target.csv)      | log10 K_H > 2 |  27 |        23 |  0.8519 |
 | with OMS 5,126 (target_withOMS) | log10 K_H > 0 | 435 |       187 |  0.4299 |
 | with OMS 5,126 (target_withOMS) | log10 K_H > 2 | 158 |       117 |  0.7405 |

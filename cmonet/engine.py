@@ -1,7 +1,7 @@
 """Training, evaluation and prediction of CMoNet on user data (used by train.py, tune.py and predict.py).
 
 Same model, grid handling, loss and epoch selection as the final CMoNet of the paper
-(scripts/train_paper.py): regression of log10 K_H with a SmoothL1 loss (beta 1) weighted by the inverse
+(paper/training/train_paper.py): regression of log10 K_H with a SmoothL1 loss (beta 1) weighted by the inverse
 size of each (group, class) unit, the masked patch auxiliary loss, AdamW with a cosine schedule, gradient clipping 1,
 and the epoch chosen by the material-level validation ROC-AUC of the predicted log10 K_H. A material is the mean over
 the structures of one (group, class) pair. The class is hydrophilic when log10 K_H >= threshold (default -3).

@@ -15,7 +15,7 @@
  "fold": 3,
  "n_folds": 5,
  "sklearn_version": "1.8.0",
- "name": "ungrouped_v2keep",
+ "name": "ungrouped",
  "note": "paper ungrouped fold kept for the 2,609 common; 65 added random stratified (rng 42), see split_other/added65_ungrouped.csv",
  "counts": {
   "train": 1871,

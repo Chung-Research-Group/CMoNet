@@ -1,4 +1,4 @@
-coreid,label,cn_group,n_mates,n_common_mates,n_added_mates,n_removed_mates,cls,paper_test_folds_of_mates,v3_mofid_group,rule,conflict_testfold,conflict_roles,cv5_test_fold,fold0,fold1,fold2,fold3,fold4
+coreid,label,cn_group,n_mates,n_common_mates,n_added_mates,n_removed_mates,cls,earlier_test_folds_of_mates,mofid_group,rule,conflict_testfold,conflict_roles,cv5_test_fold,fold0,fold1,fold2,fold3,fold4
 0000[Cd][nan]3[ASR]13,0,3121,0,0,0,0,(c) singleton,,1541,"(c) singleton, class-balanced",False,False,4,train,train,train,train,test
 0000[Co][nan]3[ASR]19,1,3122,0,0,0,0,(c) singleton,,1563,"(c) singleton, class-balanced",False,False,0,test,train,train,train,train
 0000[Co][stp]3[ASR]1,0,3123,0,0,0,0,(c) singleton,,582,"(c) singleton, class-balanced",False,False,4,train,train,train,train,test

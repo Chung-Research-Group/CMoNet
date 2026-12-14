@@ -16,7 +16,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 from sklearn.metrics import accuracy_score, f1_score, matthews_corrcoef, recall_score, roc_auc_score
 
-FIG1 = ROOT / 'data/target_v3.csv'
+FIG1 = ROOT / 'data/target.csv'
 
 
 def load_target(path=FIG1):

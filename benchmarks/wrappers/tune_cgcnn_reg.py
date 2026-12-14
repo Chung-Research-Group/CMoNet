@@ -3,7 +3,7 @@
 
 Each trial trains with train_cgcnn_reg.run (nothing is written) and is scored by the material-level validation
 ROC-AUC of the predicted log10 K_H. The search space is SEARCH_SPACE below (SI Table S7). Out-of-memory trials are
-handled as in scripts/tune_paper.py. Output: best_params.json and all_trials.csv in --output.
+handled as in paper/training/tune_paper.py. Output: best_params.json and all_trials.csv in --output.
 """
 from __future__ import annotations
 

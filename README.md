@@ -8,10 +8,11 @@
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![PyTorch 2.6.0](https://img.shields.io/badge/PyTorch-2.6.0-ee4c2c)
 
-CMoNet (Charge-aware Multi-modal neural Network) predicts whether a metal–organic framework (MOF) is hydrophilic or
-hydrophobic from its partial atomic charges. It reads a charged crystal graph and the electrostatic potential in the
-pores and predicts log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹); a MOF is called hydrophilic when
-log10 K_H ≥ −3.
+CMoNet (Charge-aware Multi-modal neural Network) predicts the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹), of a
+metal–organic framework (MOF) from its crystal structure with partial atomic charges, and calls the MOF hydrophilic
+when log10 K_H ≥ −3 and hydrophobic otherwise. It combines three inputs: a crystal graph whose atoms carry their
+partial charges, the electrostatic potential and field computed from these charges (Ewald sum) on a 0.5 Å grid of the
+pore space accessible to a 1.4 Å probe, and the unit-cell volume.
 
 <p align="center">
   <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="85%">
@@ -55,9 +56,9 @@ The input is a CIF in which every atom site carries a partial atomic charge (`_a
 by [PACMAN](https://github.com/mtap-research/PACMAN-charge).
 
 ```bash
-python generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
-python generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
-python predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
+python scripts/generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
+python scripts/generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
+python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
 ```
 
 `predict.py` runs the 15 trained models and writes `id`, one column per model, `log10_KH_pred_mean`,
@@ -69,11 +70,11 @@ Make the graphs and grids as above, add a label CSV (`id`, log10 K_H) and a stru
 (or your own group column, `--group_col`), then split by duplicate groups, train, and evaluate:
 
 ```bash
-python split_group.py --labels my_labels.csv --structures my_structures.csv \
+python scripts/split_group.py --labels my_labels.csv --structures my_structures.csv \
     --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --outdir data/split
-python train.py --run_name my_run --label_file my_labels.csv \
+python scripts/train.py --run_name my_run --label_file my_labels.csv \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
-python predict.py --model_dir results/train/my_run --graph_dir data/graphs --grid_dir data/grids \
+python scripts/predict.py --model_dir results/train/my_run --graph_dir data/graphs --grid_dir data/grids \
     --split_file data/split/split.json --subset test --label_file my_labels.csv --output results/train/my_run/test_pred.csv
 ```
 
@@ -101,12 +102,14 @@ commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details:
 | Outputs of the analysis behind each result (one folder per topic, each with a README) | [`analysis/`](analysis/README.md) |
 | Per structure: CoRE MOF 2024 id, label, K_H, open-metal-site flag, MOFid, topology, duplicate group | `data/structures.csv` |
 | Labels, splits, duplicate groups, grid statistics | [`data/`](data/README.md) |
+| How the data set was built from CoRE MOF 2024 (checks, labels, groups, splits), with scripts | [`scripts/dataset/`](scripts/dataset/README.md) |
 | Every run of the paper (settings, metrics, test predictions); weights of the final CMoNet | `results/runs/` |
+| Command-line scripts (graphs, grids, splits, training, tuning, prediction) | `scripts/` |
 | Model and feature code | `cmonet/` |
-| Hyperparameters of every run; training and tuning scripts of the paper | [`configs/`](configs/README.md), `scripts/` |
+| Hyperparameters of every run; training and tuning scripts of the paper | [`configs/`](configs/README.md), `paper/training/` |
 | Benchmark models (CGCNN, MOFormer, PMTransformer, random forest) | `benchmarks/` |
 | Software environments and package versions | `environment/` |
-| Large files on the GitHub release (inputs, other weights, tuning studies) and their checksums | `download_data.sh`, `assets_manifest.tsv` |
+| Large files on the GitHub release (inputs, other weights, tuning studies) and their checksums | `download_data.sh`, `data/release_manifest.tsv` |
 | Web app source and how to run it locally | [`app/README.md`](app/README.md) |
 
 ## Citation
@@ -121,7 +124,9 @@ Structures, partial charges, and Henry's constants are from CoRE MOF 2024 (G. Zh
 files are not included. Charges: PACMAN (G. Zhao and Y. G. Chung, *J. Chem. Theory Comput.* 2024,
 [paper](https://doi.org/10.1021/acs.jctc.4c00434)). Graph encoder: CGCNN (T. Xie and J. C. Grossman, *Phys. Rev.
 Lett.* 2018, [paper](https://doi.org/10.1103/PhysRevLett.120.145301)). Grouping: MOFid (B. J. Bucior et al., *Cryst.
-Growth Des.* 2019, [paper](https://doi.org/10.1021/acs.cgd.9b01050)).
+Growth Des.* 2019, [paper](https://doi.org/10.1021/acs.cgd.9b01050)) and CrystalNets.jl (L. Zoubritzky and F.-X.
+Coudert, *SciPost Chem.* 2022, [paper](https://doi.org/10.21468/SciPostChem.1.2.005)). Structure checks: MOFClassifier
+(https://github.com/Chung-Research-Group/MOFClassifier).
 
 ## License
 

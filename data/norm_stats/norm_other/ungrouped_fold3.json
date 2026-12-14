@@ -23,7 +23,7 @@
  "n_points": 13562221,
  "n_train": 1871,
  "n_train_zero_accessible": 7,
- "grid_dir": "data/inputs/grids_v3_all",
+ "grid_dir": "data/inputs/grids",
  "train_ids_sha256": "7b24b97894314cdae7d6203c4f0826d513b890a8c54bbc2c6e4cc796e0987624",
  "note": "population std over accessible points of train structures only (val/test excluded)",
  "train_ids": [

@@ -1,7 +1,7 @@
 """Train and evaluate CMoNet as a binary classifier (hydrophilic / hydrophobic) and save the results.
 
 Used for the classification-versus-regression comparison of the paper (Table S6); the main models are regression
-models (scripts/train_paper.py), which import model_inputs() from here. The grid enters as variable-length sets of
+models (paper/training/train_paper.py), which import model_inputs() from here. The grid enters as variable-length sets of
 valid 5 x 5 x 5 patches (token mask), standardized with the statistics of the training structures of the split, with
 the masked patch auxiliary loss. Data paths are given as arguments."""
 import argparse

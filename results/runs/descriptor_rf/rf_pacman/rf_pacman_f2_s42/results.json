@@ -3,7 +3,7 @@
   "model": "rf_pacman",
   "fold": 2,
   "seed": 42,
-  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold2.json",
+  "split_file": "data/splits/split_group/cv5_folds/split_fold2.json",
   "n_features": 65,
   "hyperparameters": {
     "n_estimators": 500,

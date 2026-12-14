@@ -4,7 +4,7 @@
   "split": "group_cv5",
   "fold": 1,
   "seed": 42,
-  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold1.json",
+  "split_file": "data/splits/split_group/cv5_folds/split_fold1.json",
   "mae_material": 1.173218,
   "rmse_material": 1.532673,
   "r2_material": 0.338232,
@@ -35,7 +35,7 @@
     "max_features": "sqrt"
   },
   "sample_weight": "1/n per (CrystalNets group, label) unit of train+val; no class weight",
-  "target": "log10 K_H (data/target_v3.csv), raw",
+  "target": "log10 K_H (data/target.csv), raw",
   "features": "analysis/descriptor_rf/before_fix/descriptor_features_2674.csv",
   "sklearn_version": "1.8.0"
 }

@@ -4,9 +4,9 @@
   python -I prep_figure_inputs.py <analysis root> <figbuild dir> <cache dir>
 
 figbuild/ = scripts/ (copy of paper/figure_scripts) + data/:
-  * data/dataset/     fig_data_slim.csv and fig1_data.csv of the 2,674 structures (labels data/labels_v3.csv, K_H
-                      data/target_v3.csv, descriptors, metals and topologies from the CoRE MOF 2024 table in data/dataset_v3)
-  * data/splits/      duplicate groups (data/groups/groups_2676) and the 5 group splits (data/splits/split_v2keep_cn)
+  * data/dataset/     fig_data_slim.csv and fig1_data.csv of the 2,674 structures (labels data/labels.csv, K_H
+                      data/target.csv, descriptors, metals and topologies from the CoRE MOF 2024 table in data/filtered)
+  * data/splits/      duplicate groups (data/groups/groups_2676) and the 5 group splits (data/splits/split_group)
   * data/umap_coordinates.csv  UMAP of the descriptors (paper/figure_scripts/umap_descriptors.py; computed once and
                       cached in <cache>/umap/, keyed by the input files)
   * data/irmof1/      IRMOF-1 grids from make_irmof1_grid.py (cached in <cache>)
@@ -37,9 +37,9 @@ shutil.copytree(FINAL / 'figure_scripts', FB / 'scripts')
 D = FB / 'data'; missing = []
 
 # --- data set (2,674 structures)
-lab = pd.read_csv(DATA / 'labels_v3.csv').rename(columns={'mof_id': 'coreid', 'label': 'KH_Label'})
-t = pd.read_csv(DATA / 'target_v3.csv')
-tab = pd.read_csv(DATA / 'dataset_v3/dataset/ASR_data_without_error_unlabeled_OMS.csv')
+lab = pd.read_csv(DATA / 'labels.csv').rename(columns={'mof_id': 'coreid', 'label': 'KH_Label'})
+t = pd.read_csv(DATA / 'target.csv')
+tab = pd.read_csv(DATA / 'filtered/dataset/ASR_data_without_error_unlabeled_OMS.csv')
 desc = ['LCD (Å)', 'PLD (Å)', 'Density (g/cm3)', 'ASA (m2/g)', 'PV (cm3/g)', 'VF']
 d = lab.merge(t, on='coreid', validate='one_to_one').merge(tab[['coreid'] + desc], on='coreid', validate='one_to_one')
 assert len(d) == 2674
@@ -50,7 +50,7 @@ g = pd.read_csv(DATA / 'groups/groups_2676/split_assignment_new.csv')
 g = g[g.coreid.isin(d.coreid)]; assert len(g) == 2674
 g.to_csv(D / 'splits/split_assignment_new.csv', index=False)
 for k in range(5):
-    shutil.copy(DATA / f'splits/split_v2keep_cn/cv5_folds/split_fold{k}.json', D / f'splits/group/split_fold{k}.json')
+    shutil.copy(DATA / f'splits/split_group/cv5_folds/split_fold{k}.json', D / f'splits/group/split_fold{k}.json')
 
 # --- UMAP of the descriptors (cached)
 h = hashlib.sha256()   # key: the descriptor table, the groups and the split membership (not the split metadata)

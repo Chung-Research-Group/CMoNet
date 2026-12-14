@@ -2,7 +2,7 @@
 
 Drop a CIF file in the browser and get the predicted water affinity and a view of the pore electrostatic potential.
 Online: https://cmonet.streamlit.app. The app takes up to 5 CIFs at a time and unit cells of at most 2,000 atoms
-(`CMONET_APP_MAX_ATOMS`); for many structures or larger cells, use `predict.py`.
+(`CMONET_APP_MAX_ATOMS`); for many structures or larger cells, use `scripts/predict.py`.
 
 ```bash
 pip install -r app/requirements.txt   # or, in the CMoNet environment: pip install streamlit plotly
@@ -15,7 +15,7 @@ For the CIF the app
 1. uses the partial charges in `_atom_site_charge`, or assigns PACMAN DDEC6 charges when there are none (PACMAN
    downloads its model files from GitHub on first use);
 2. builds the charged crystal graph and the electrostatic grid (0.5 Å, Ewald, accessible points for a 1.4 Å probe),
-   as `generate_graphs.py` and `generate_grids.py`;
+   as `scripts/generate_graphs.py` and `scripts/generate_grids.py`;
 3. predicts log10 K_H of water (mmol g⁻¹ Pa⁻¹) with the 15 trained CMoNet models (5 splits × 3 seeds) and reports
    their mean, standard deviation, and the class (hydrophilic when the mean is −3 or higher).
 

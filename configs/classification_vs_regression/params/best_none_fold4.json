@@ -17,7 +17,7 @@
     "charge_embed_dim": 16
   },
   "source": "tuning/classification_vs_regression/studies/tune_T1_none_f4/best_params.json",
-  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold4.json",
+  "split_file": "data/splits/split_group/cv5_folds/split_fold4.json",
   "best_val_auc": 0.8798640611724724,
   "best_grad_accum": 1
 }

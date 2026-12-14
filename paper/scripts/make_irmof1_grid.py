@@ -8,7 +8,7 @@ the CIF is app/examples/1999[Zn][pcu]3[ASR]2.cif).
 <out.npz>: potential on 30 x 30 x 30 points at (k+0.5)/30 (Ewald, alpha 0.25 A^-1, +-1 real-space images, automatic
 k-vectors, 0.75 A clamp; cmonet/features/grid_core.py); keys phi (27000, C order a, b, c), d (distance of each point to
 the nearest atom, periodic, A), lat, frac (atoms), q (charges), el (elements).
-<out>_fixed05.npz: the 0.5 A grid used by the models (data/inputs/grids_v3_all, from download_data.sh), channel phi,
+<out>_fixed05.npz: the 0.5 A grid used by the models (data/inputs/grids, from download_data.sh), channel phi,
 with d for its points and the accessibility mask.
 """
 import sys
@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / 'cmonet/features'))
 import grid_core as G  # noqa: E402
 
 CIF = ROOT / 'app/examples/1999[Zn][pcu]3[ASR]2.cif'
-GRID = ROOT / 'data/inputs/grids_v3_all/1999[Zn][pcu]3[ASR]2.npz'
+GRID = ROOT / 'data/inputs/grids/1999[Zn][pcu]3[ASR]2.npz'
 OUT = Path(sys.argv[1])
 
 

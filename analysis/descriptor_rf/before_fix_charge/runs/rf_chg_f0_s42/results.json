@@ -4,7 +4,7 @@
   "split": "group_cv5",
   "fold": 0,
   "seed": 42,
-  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold0.json",
+  "split_file": "data/splits/split_group/cv5_folds/split_fold0.json",
   "mae_material": 1.028756,
   "rmse_material": 1.364605,
   "r2_material": 0.436825,

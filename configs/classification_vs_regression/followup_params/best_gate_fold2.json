@@ -18,7 +18,7 @@
   },
   "source": "tuning/classification_vs_regression_followup/range_ext/tune_T3_gate_f2",
   "decision": "widened search range adopted (higher val AUC)",
-  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold2.json",
+  "split_file": "data/splits/split_group/cv5_folds/split_fold2.json",
   "best_val_auc": 0.9181286549707602,
   "best_grad_accum": 1
 }

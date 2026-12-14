@@ -4,7 +4,7 @@ structural groups, split sizes, cell widths).
   python -I dataset_numbers.py <out csv>
 
 Reads data/ of this repository. The cell-width numbers need the energy grids
-(data/inputs/grids_v3_all, made with generate_grids.py) and are skipped when the grids are absent.
+(data/inputs/grids, made with generate_grids.py) and are skipped when the grids are absent.
 """
 import json
 import os
@@ -16,23 +16,23 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 ROOT = Path(os.environ.get('CMONET_ROOT') or next(p for p in Path(__file__).resolve().parents if (p / '.cmonet_root').exists()))
-D = ROOT / 'data'; V3 = D / 'dataset_v3'
+D = ROOT / 'data'; V3 = D / 'filtered'
 OUT = Path(sys.argv[1])
 
 
 def load():
-    lab = pd.read_csv(D / 'labels_v3.csv').rename(columns={'mof_id': 'coreid', 'label': 'KH_Label'})
-    t = pd.read_csv(D / 'target_v3.csv')
+    lab = pd.read_csv(D / 'labels.csv').rename(columns={'mof_id': 'coreid', 'label': 'KH_Label'})
+    t = pd.read_csv(D / 'target.csv')
     tab = pd.read_csv(V3 / 'dataset/ASR_data_without_error_unlabeled_OMS.csv')
     d = lab.merge(t, on='coreid', validate='one_to_one').merge(
         tab[['coreid', 'LCD (Å)', 'PLD (Å)', 'Density (g/cm3)', 'ASA (m2/g)', 'PV (cm3/g)', 'VF']], on='coreid', validate='one_to_one')
     g = pd.read_csv(D / 'groups/groups_2676/split_assignment_new.csv')
     g = g[g.coreid.isin(d.coreid)].reset_index(drop=True)
-    folds = [json.load(open(D / f'splits/split_v2keep_cn/cv5_folds/split_fold{k}.json')) for k in range(5)]
+    folds = [json.load(open(D / f'splits/split_group/cv5_folds/split_fold{k}.json')) for k in range(5)]
     labc = pd.read_csv(V3 / 'dataset/ASR_data_without_error_unlabeled.csv', usecols=['coreid', 'Has OMS', 'KH_Label_binary'])
     casc = pd.read_csv(V3 / 'dataset/filter_summary.csv')
-    mof = pd.read_csv(V3 / 'mofid/mofid_v3_noOMS.csv')[['coreid', 'mofid-v1']]
-    grids = D / 'inputs/grids_v3_all'
+    mof = pd.read_csv(V3 / 'mofid/mofid_noOMS.csv')[['coreid', 'mofid-v1']]
+    grids = D / 'inputs/grids'
     mfm = D / 'inputs/bench/moformer'
     return dict(d=d, g=g, folds=folds, lab=labc, casc=casc, mofid=mof, tab=tab,
                 grids=grids if grids.is_dir() else None, moformer=mfm if mfm.is_dir() else None)

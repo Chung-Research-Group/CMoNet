@@ -1,6 +1,6 @@
 # Ungrouped and deposition-year splits of the 2,674 structures
 
-As for `split_v2keep_cn`, the 2,609 structures of the original data set keep their assignment, and the 65 added
+As for `split_group`, the 2,609 structures of the original data set keep their assignment, and the 65 added
 structures are placed by the rule of each split.
 
 | split | rule for the 65 added structures | result (train / val / test, hydrophilic share) |
@@ -8,7 +8,7 @@ structures are placed by the rule of each split.
 | ungrouped (Figure 4), `ungrouped/split_fold{k}.json` | random, stratified by label (seed 42): test folds dealt round-robin from the fold with the fewest structures of that class; validation share nearest to 1/8 (`added65_ungrouped.csv`) | per fold 1,871–1,872 / 267–268 / 534–536, share 0.268–0.270 |
 | deposition year, `time/split_time.json` | by CrystalNets group (`data/groups/groups_2676`) (`added65_time.csv`) | 1,771 / 251 / 591, 61 excluded; share 0.258 / 0.259 / 0.301 |
 
-The charge-control runs use the grouped folds (`../split_v2keep_cn/cv5_folds`).
+The charge-control runs use the grouped folds (`../split_group/cv5_folds`).
 
 The time split rule:
 - The group year is the earliest known year (from the CoRE ID) in the CrystalNets group ('0000' = unknown).

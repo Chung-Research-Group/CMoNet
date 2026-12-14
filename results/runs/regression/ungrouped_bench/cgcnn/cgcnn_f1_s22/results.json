@@ -7,7 +7,7 @@
   "target_sd": 1.0,
   "n_params": 834945,
   "args": {
-    "target_file": "data/target_v3.csv",
+    "target_file": "data/target.csv",
     "run_name": "cgcnn_f1_s22",
     "seed": 22,
     "data_root": "data/inputs/bench/cgcnn_root",

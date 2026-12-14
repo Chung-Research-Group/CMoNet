@@ -5,8 +5,8 @@ atom_init.json and one CIF per structure (symbolic links; --copy copies the file
 Usage
     python prepare_cgcnn_data.py \\
         --cif_dir      <folder with the CIFs> \\
-        --label_file   data/labels_v3.csv \\
-        --split_file   data/splits/split_v2keep_cn/cv5_folds/split_fold0.json \\
+        --label_file   data/labels.csv \\
+        --split_file   data/splits/split_group/cv5_folds/split_fold0.json \\
         --atom_init    cgcnn/data/sample-classification/atom_init.json \\
         --outdir       data/cgcnn_root
 """

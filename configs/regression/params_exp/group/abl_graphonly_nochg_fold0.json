@@ -16,5 +16,5 @@
     "charge_embed_dim": 16
   },
   "source": "configs/regression/params_final/tune_T7_graphonly_nochg_f0.json",
-  "split_file": "data/splits/split_v2keep_cn/cv5_folds/split_fold0.json"
+  "split_file": "data/splits/split_group/cv5_folds/split_fold0.json"
 }

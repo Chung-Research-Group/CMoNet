@@ -33,7 +33,7 @@ from moftransformer.modules.module_utils import Normalizer     # noqa: E402
 from torchmetrics.functional import mean_absolute_error        # noqa: E402
 from regression_common import load_target, group_weights, evaluate_frame   # noqa: E402
 
-LABELS = ROOT / 'data/labels_v3.csv'
+LABELS = ROOT / 'data/labels.csv'
 
 
 def labels():
@@ -69,7 +69,7 @@ def make_patched_regression(gw, lab):
 
 def make_root(src, dst):
     """dst/{split} -> src/{split} symlinks, dst/{split}_log10kh.json from fig1 targets; returns train mean, sd."""
-    dst = Path(dst); dst.mkdir(parents=True, exist_ok=True); TG = load_target(ROOT / 'data/target_v3.csv'); lab = labels()
+    dst = Path(dst); dst.mkdir(parents=True, exist_ok=True); TG = load_target(ROOT / 'data/target.csv'); lab = labels()
     for s in ('train', 'val', 'test'):
         if not (dst / s).exists():
             (dst / s).symlink_to(Path(src) / s)
@@ -100,7 +100,7 @@ def train(a):
 
 def predict(a):
     ids, pred, out, ck, nrm = test_predict(a)
-    lab = labels(); groups = T.load_groups(a.group_file); TG = load_target(ROOT / 'data/target_v3.csv')
+    lab = labels(); groups = T.load_groups(a.group_file); TG = load_target(ROOT / 'data/target.csv')
     test = json.loads((Path(a.root_dataset) / 'test_log10kh.json').read_text())
     assert sorted(ids) == sorted(test), 'test ids differ from the test json'
     tm, d = evaluate_frame(ids, [lab[i] for i in ids], pred, groups, TG)

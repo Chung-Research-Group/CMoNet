@@ -1,12 +1,12 @@
 {
  "name": "split_lnysc",
- "note": "Grouped split (split_v2keep_cn) with Ln, Y and Sc structures removed from train, validation and test.",
+ "note": "Grouped split (split_group) with Ln, Y and Sc structures removed from train, validation and test.",
  "group_file": "data/groups/groups_2676/split_assignment_new.csv",
  "n_structures": 2393,
  "fold": 3,
  "n_folds": 5,
  "ratio": "70:10:20 (original folds kept)",
- "source": "data/splits/split_v2keep_cn/cv5_folds/split_fold3.json",
+ "source": "data/splits/split_group/cv5_folds/split_fold3.json",
  "train": [
   "0000[Cd][bcu]3[ASR]1",
   "0000[Cd][dia]3[ASR]1",

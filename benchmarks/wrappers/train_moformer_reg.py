@@ -53,7 +53,7 @@ def main():
     D = {k: T.MOFidDataset(Path(a.data_dir) / f'{k}.csv', Path(a.data_dir) / 'id_map.csv', k, tok) for k in ('train', 'val', 'test')}
     L = {k: DataLoader(D[k], batch_size=a.batch_size, shuffle=(k == 'train'), num_workers=a.num_workers,
                        collate_fn=T.collate, pin_memory=(device.type == 'cuda')) for k in D}
-    groups = T.load_groups(a.group_file); TG = load_target(ROOT / 'data/target_v3.csv')
+    groups = T.load_groups(a.group_file); TG = load_target(ROOT / 'data/target.csv')
     for k in D:
         bad = [i for i, l in zip(D[k].ids, D[k].label) if (TG[i] > -3) != bool(l)]
         assert not bad, f'{k}: label / log10 K_H disagree {bad[:5]}'

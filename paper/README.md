@@ -14,11 +14,11 @@ repository root (`bash paper/build_all.sh`, `bash paper/build_final_figures.sh`;
 | Figure 3 | Contributions of the inputs of CMoNet (GCCA) | paper/final_figures/scripts/make_figs23.py | paper/final_figures/figure_data/Figure2_3 |
 | Figure 4 | Leakage between duplicate structures | paper/final_figures/scripts/make_fig4.py; analysis/leakage | paper/final_figures/figure_data/Figure4 |
 | TOC | Table of contents graphic | paper/final_figures/scripts/make_toc.py, cmonet_art.py | IRMOF-1 grid (paper/_cache) |
-| Table S1 | Criteria used to identify CR structures and the number of structures removed by each method | analysis/dataset_numbers, data/dataset_v3/dataset/filter_log.txt | data/structures.csv |
+| Table S1 | Criteria used to identify CR structures and the number of structures removed by each method | analysis/dataset_numbers, data/filtered/dataset/filter_log.txt | data/structures.csv |
 | Table S2 | Convergence of the Ewald real space sum | analysis/ewald_convergence |  |
 | Table S3 | Selection of the pooling strategy | analysis/pooling_selection |  |
 | Table S4 | Evaluation units | analysis/evaluation_units |  |
-| Table S5 | Hyperparameter search space for CMoNet | search space in scripts/tune_paper.py; analysis/hyperparameter_tuning |  |
+| Table S5 | Hyperparameter search space for CMoNet | search space in paper/training/tune_paper.py; analysis/hyperparameter_tuning |  |
 | Table S6 | Classification versus regression on log10 KH | analysis/classification_vs_regression |  |
 | Table S7 | Hyperparameter search space for CGCNN | search space in benchmarks/wrappers (CGCNN tuning) |  |
 | Table S8 | Fine-tuning settings of the pretrained benchmark models | benchmarks/wrappers |  |
