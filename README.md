@@ -4,7 +4,6 @@
 
 # CMoNet
 
-[![Web app](https://img.shields.io/badge/web%20app-cmonet.streamlit.app-2563eb)](https://cmonet.streamlit.app)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![PyTorch 2.6.0](https://img.shields.io/badge/PyTorch-2.6.0-ee4c2c)
@@ -41,7 +40,7 @@ metal sites or other charge schemes are outside the training data.
 ```bash
 git clone https://github.com/Chung-Research-Group/CMoNet.git
 cd CMoNet
-conda env create -f environment/conda_ysh_charge.yml -n cmonet   # Python 3.11, PyTorch 2.6.0
+conda env create -f environment/conda_ysh_charge.yml -n cmonet
 conda activate cmonet
 ```
 
@@ -58,8 +57,8 @@ python generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --work
 python predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
 ```
 
-`predict.py` runs the 15 trained models of the paper (5 splits × 3 seeds) and writes each prediction, their mean and
-standard deviation, and the class. Output columns: `id`, one column per model, `log10_KH_pred_mean`, `log10_KH_pred_std`, `class`.
+`predict.py` runs the 15 trained models and writes `id`, one column per model, `log10_KH_pred_mean`,
+`log10_KH_pred_std`, and `class`.
 
 **Training on your own data** (splitting, tuning, training, evaluation) and all script options:
 [`examples/README.md`](examples/README.md).
