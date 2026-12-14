@@ -91,15 +91,22 @@ bash paper/build_final_figures.sh   # main figures
 The figures and tables are built from the stored predictions in `results/`; retraining is not needed. Retraining
 commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details: [`paper/README.md`](paper/README.md).
 
-| Folder | Content |
+## Where to find what
+
+| You want | Where |
 |---|---|
-| `cmonet/` | Model, data loading, graph and grid generation |
-| `data/` | Structure table (`structures.csv`), labels, splits, duplicate groups |
-| `results/runs/` | Every run of the paper; weights of the final CMoNet |
-| `configs/`, `scripts/` | Hyperparameters and job lists; training and tuning scripts of the paper |
-| `analysis/`, `paper/` | Analyses and the builders of every table and figure |
-| `benchmarks/` | CGCNN, MOFormer, PMTransformer, and random-forest baselines |
-| `app/` | Source of the web app |
+| Step-by-step guide on 20 example MOFs, all script options, retraining commands | [`examples/README.md`](examples/README.md) |
+| Which script makes each table and figure of the paper | [`paper/README.md`](paper/README.md) |
+| The analysis behind each result (one folder per topic, each with a README) | `analysis/<topic>/` |
+| Per structure: CoRE MOF 2024 id, label, K_H, open-metal-site flag, MOFid, topology, duplicate group | `data/structures.csv` |
+| Labels, splits, duplicate groups, grid statistics | `data/` |
+| Every run of the paper (settings, metrics, test predictions); weights of the final CMoNet | `results/runs/` |
+| Model and feature code | `cmonet/` |
+| Hyperparameters and job lists; training scripts of the paper | `configs/`, `scripts/` |
+| Benchmark models (CGCNN, MOFormer, PMTransformer, random forest) | `benchmarks/` |
+| Software environments and package versions | `environment/` |
+| Large files on the GitHub release (inputs, other weights, logs) and their checksums | `download_data.sh`, `assets_manifest.tsv` |
+| Web app source and how to run it locally | [`app/README.md`](app/README.md) |
 
 ## Citation
 

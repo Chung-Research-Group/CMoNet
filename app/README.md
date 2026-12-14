@@ -1,8 +1,8 @@
 # CMoNet app
 
 Drop a CIF file in the browser and get the predicted water affinity and a view of the pore electrostatic potential.
-The app takes one structure at a time and unit cells of at most 2,000 atoms (`CMONET_APP_MAX_ATOMS`); for many
-structures or larger cells, use `predict.py`.
+Online: https://cmonet.streamlit.app. The app takes up to 5 CIFs at a time and unit cells of at most 2,000 atoms
+(`CMONET_APP_MAX_ATOMS`); for many structures or larger cells, use `predict.py`.
 
 ```bash
 pip install -r app/requirements.txt   # or, in the CMoNet environment: pip install streamlit plotly
