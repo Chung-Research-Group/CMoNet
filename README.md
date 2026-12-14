@@ -4,20 +4,24 @@
 
 # CMoNet
 
-Charge-aware Multi-modal neural Network (CMoNet) predicts whether a metal–organic framework (MOF) is hydrophilic or
-hydrophobic. From the partial atomic charges, given as a charged crystal graph and as the electrostatic potential in the
-pores, it predicts log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹). A MOF is hydrophilic when
-log10 K_H ≥ −3.
+[![Web app](https://img.shields.io/badge/web%20app-cmonet.streamlit.app-2563eb)](https://cmonet.streamlit.app)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
+![PyTorch 2.6.0](https://img.shields.io/badge/PyTorch-2.6.0-ee4c2c)
 
-**Web app:** https://cmonet.streamlit.app (upload a CIF, no installation)
+CMoNet (Charge-aware Multi-modal neural Network) predicts whether a metal–organic framework (MOF) is hydrophilic or
+hydrophobic from its partial atomic charges. It reads a charged crystal graph and the electrostatic potential in the
+pores and predicts log10 K_H of water (mmol g⁻¹ Pa⁻¹); a MOF is called hydrophilic when log10 K_H ≥ −3.
+
+**Try it without installing:** https://cmonet.streamlit.app (upload a CIF)
 
 **What you can do**
 - Predict hydrophilic / hydrophobic and log10 K_H for any MOF CIF with partial charges (15-model ensemble)
 - Train CMoNet on your own labels, with duplicate-aware (grouped) splits
 - Reproduce every table and figure of the paper from the stored results
 
-**Key results** (2,674 CoRE MOF 2024 structures without open metal sites, 5 grouped splits × 3 seeds; manuscript under
-review, values may change)
+**Key results**: test ROC-AUC per material (duplicate structures averaged), mean over 5 grouped splits × 3 seeds;
+manuscript under review, values may change
 
 | Model | ROC-AUC |
 |---|---|
@@ -27,7 +31,10 @@ review, values may change)
 | Descriptor RF | 0.79 |
 | MOFormer | 0.75 |
 
-The pore electrostatic potential carries the charge information: without the grid branch the ROC-AUC falls to 0.85.
+Without the pore-potential grid, CMoNet falls to 0.85.
+
+**Scope:** trained on 2,674 CoRE MOF 2024 structures without open metal sites, with PACMAN charges. MOFs with open
+metal sites or other charge schemes are outside the training data.
 
 ## Install
 
@@ -52,7 +59,7 @@ python predict.py --graph_dir data/graphs --grid_dir data/grids --output results
 ```
 
 `predict.py` runs the 15 trained models of the paper (5 splits × 3 seeds) and writes each prediction, their mean and
-standard deviation, and the class.
+standard deviation, and the class. Output columns: `id`, one column per model, `log10_KH_pred_mean`, `log10_KH_pred_std`, `class`.
 
 **Training on your own data** (splitting, tuning, training, evaluation) and all script options:
 [`examples/README.md`](examples/README.md).

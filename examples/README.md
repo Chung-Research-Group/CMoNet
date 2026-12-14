@@ -12,10 +12,6 @@ The examples are 20 MOFs from the literature-SI subset of the CoRE MOF 2024 data
 | `labels_regression.csv` | `id`, `log_KH` (log10 of the Henry's constant of water, mmol g⁻¹ Pa⁻¹, from the database); 10 hydrophilic (≥ −3) and 10 hydrophobic |
 | `structures.csv` | `id`, `refcode`, `mofid-v1`, `mofid-v2`, `metal_types`, `natoms`, `source` |
 
-This guide runs the whole workflow on the 20 example structures in `examples/`, on a CPU, in a few minutes. Run every
-command from the repository folder. To use your own MOFs, replace the example files with yours (Step 1) and run the same
-commands.
-
 ## Step 1. Prepare the input files
 
 CMoNet needs two kinds of files.
