@@ -17,13 +17,14 @@ log10 K_H ≥ −3.
   <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="85%">
 </p>
 
-**Try it without installing:** https://cmonet.streamlit.app (upload a crystal structure file, CIF)
+**Try it without installing:** https://cmonet.streamlit.app (upload a Crystallographic Information File, CIF)
 
 **What you can do**
-- [Predict](#predict-your-mofs) hydrophilic / hydrophobic and log10 K_H for any MOF CIF with partial charges
-  (15-model ensemble)
-- [Train](#train-on-your-own-data) CMoNet on your own labels, with duplicate-aware (grouped) splits
-- [Reproduce](#reproduce-the-paper) every table and figure of the paper from the stored results
+- [Predict](#predict-your-mofs) the hydrophilicity class and log10 K_H of a MOF from its CIF with partial atomic
+  charges (ensemble of 15 models)
+- [Train](#train-on-your-own-data) CMoNet on your own labels, with splits that keep duplicate structures of one MOF
+  together
+- [Reproduce](#reproduce-the-paper) every table and figure of the paper from the stored predictions
 
 **Key results** (manuscript under review; values may change)
 
@@ -50,8 +51,8 @@ Or install PyTorch 2.6.0 and then `pip install -r requirements.txt`. A GPU is op
 
 ## Predict your MOFs
 
-The input is a CIF with a partial charge for every atom (`_atom_site_charge`), for example from
-[PACMAN](https://github.com/mtap-research/PACMAN-charge).
+The input is a CIF in which every atom site carries a partial atomic charge (`_atom_site_charge`), for example assigned
+by [PACMAN](https://github.com/mtap-research/PACMAN-charge).
 
 ```bash
 python generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
