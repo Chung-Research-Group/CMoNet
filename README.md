@@ -10,24 +10,26 @@
 
 CMoNet (Charge-aware Multi-modal neural Network) predicts whether a metal–organic framework (MOF) is hydrophilic or
 hydrophobic from its partial atomic charges. It reads a charged crystal graph and the electrostatic potential in the
-pores and predicts log10 K_H of water (mmol g⁻¹ Pa⁻¹); a MOF is called hydrophilic when log10 K_H ≥ −3.
+pores and predicts log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹); a MOF is called hydrophilic when
+log10 K_H ≥ −3.
 
-**Try it without installing:** https://cmonet.streamlit.app (upload a CIF)
+**Try it without installing:** https://cmonet.streamlit.app (upload a crystal structure file, CIF)
 
 **What you can do**
 - Predict hydrophilic / hydrophobic and log10 K_H for any MOF CIF with partial charges (15-model ensemble)
 - Train CMoNet on your own labels, with duplicate-aware (grouped) splits
 - Reproduce every table and figure of the paper from the stored results
 
-**Key results**: test ROC-AUC per material (duplicate structures averaged), mean over 5 grouped splits × 3 seeds;
-manuscript under review, values may change
+**Key results**: test ROC-AUC (area under the ROC curve; 1 = perfect, 0.5 = random) per material (duplicate structures
+averaged), mean over 5 grouped splits × 3 seeds; GCCA = graph-conditioned cross-attention; manuscript under review,
+values may change
 
 | Model | ROC-AUC |
 |---|---|
 | **CMoNet (GCCA)** | **0.88** |
 | PMTransformer | 0.84 |
 | CGCNN | 0.84 |
-| Descriptor RF | 0.79 |
+| Descriptor random forest | 0.79 |
 | MOFormer | 0.75 |
 
 Without the pore-potential grid, CMoNet falls to 0.85.
@@ -70,7 +72,7 @@ python predict.py --graph_dir data/graphs --grid_dir data/grids --output results
 </p>
 
 Each MOF enters as a charged crystal graph, a grid of the electrostatic potential and field in the accessible pores, and
-the unit cell volume; graph-conditioned cross-attention (GCCA) pools the grid, and the fused embedding gives log10 K_H.
+the unit cell volume; GCCA pools the grid, and the fused embedding gives log10 K_H.
 
 ## Reproduce the paper
 
