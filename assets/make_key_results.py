@@ -1,4 +1,4 @@
-"""Bar chart of the test ROC-AUC for the README (values from paper/tables/Table1.csv and Table2.csv)."""
+"""Bar chart of the test ROC-AUC for the README (values from paper/tables/Table1.csv)."""
 import csv, re
 import matplotlib
 matplotlib.use("Agg")
@@ -11,16 +11,15 @@ def read(path):
         out[r["Model"]] = (float(m.group(1)), float(m.group(2)))
     return out
 
-t1, t2 = read("paper/tables/Table1.csv"), read("paper/tables/Table2.csv")
+t1 = read("paper/tables/Table1.csv")
 rows = [("CMoNet", t1["CMoNet (GCCA)"], "#2563eb"),
-        ("CMoNet without\npore-potential grid", t2["w/o grid"], "#93b4f5"),
         ("PMTransformer", t1["PMTransformer"], "#9ca3af"),
         ("CGCNN", t1["CGCNN"], "#9ca3af"),
         ("Descriptor random forest", t1["Descriptor RF"], "#9ca3af"),
         ("MOFormer", t1["MOFormer"], "#9ca3af")]
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})
-fig, ax = plt.subplots(figsize=(7.2, 3.2), dpi=200)
+fig, ax = plt.subplots(figsize=(7.2, 2.8), dpi=200)
 y = range(len(rows))[::-1]
 for yi, (name, (v, s), c) in zip(y, rows):
     ax.barh(yi, v - 0.5, left=0.5, height=0.62, color=c, xerr=s, error_kw=dict(ecolor="#374151", lw=1, capsize=3))

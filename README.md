@@ -13,6 +13,10 @@ hydrophobic from its partial atomic charges. It reads a charged crystal graph an
 pores and predicts log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹); a MOF is called hydrophilic when
 log10 K_H ≥ −3.
 
+<p align="center">
+  <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="85%">
+</p>
+
 **Try it without installing:** https://cmonet.streamlit.app (upload a crystal structure file, CIF)
 
 **What you can do**
@@ -28,7 +32,7 @@ log10 K_H ≥ −3.
 </p>
 
 Test ROC-AUC (area under the ROC curve) per material (duplicate structures averaged), mean ± standard deviation over 5
-grouped splits (3 seeds each). CMoNet uses graph-conditioned cross-attention (GCCA) to pool the pore-potential grid.
+grouped splits (3 seeds each).
 
 **Scope:** trained on 2,674 CoRE MOF 2024 structures without open metal sites, with PACMAN charges. MOFs with open
 metal sites or other charge schemes are outside the training data.
@@ -74,15 +78,6 @@ python predict.py --model_dir results/train/my_run --graph_dir data/graphs --gri
 
 Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and all options:
 [`examples/README.md`](examples/README.md).
-
-## How it works
-
-<p align="center">
-  <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="85%">
-</p>
-
-Each MOF enters as a charged crystal graph, a grid of the electrostatic potential and field in the accessible pores, and
-the unit cell volume; GCCA pools the grid, and the fused embedding gives log10 K_H.
 
 ## Reproduce the paper
 
