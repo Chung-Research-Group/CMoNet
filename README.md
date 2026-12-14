@@ -14,6 +14,23 @@ log10 K_H ≥ −3.
 
 **Web app:** https://cmonet.streamlit.app (upload a CIF, no installation)
 
+**What you can do**
+- Predict hydrophilic / hydrophobic and log10 K_H for any MOF CIF with partial charges (15-model ensemble)
+- Train CMoNet on your own labels, with duplicate-aware (grouped) splits
+- Reproduce every table and figure of the paper from the stored results
+
+**Key results** (2,674 CoRE MOF 2024 structures without open metal sites, 5 grouped splits × 3 seeds; Table 1 and 2 of the paper)
+
+| Model | ROC-AUC |
+|---|---|
+| **CMoNet (GCCA)** | **0.88** |
+| PMTransformer | 0.84 |
+| CGCNN | 0.84 |
+| Descriptor RF | 0.79 |
+| MOFormer | 0.75 |
+
+The pore electrostatic potential carries the charge information: without the grid branch the ROC-AUC falls to 0.85.
+
 <p align="center">
   <img src="assets/CMoNet_architecture.png" alt="CMoNet architecture" width="85%">
 </p>
