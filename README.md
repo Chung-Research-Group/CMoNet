@@ -21,19 +21,14 @@ log10 K_H ≥ −3.
 - [Train](#train-on-your-own-data) CMoNet on your own labels, with duplicate-aware (grouped) splits
 - [Reproduce](#reproduce-the-paper) every table and figure of the paper from the stored results
 
-**Key results**: test ROC-AUC (area under the ROC curve; 1 = perfect, 0.5 = random) per material (duplicate structures
-averaged), mean over 5 grouped splits × 3 seeds; GCCA = graph-conditioned cross-attention; manuscript under review,
-values may change
+**Key results** (manuscript under review; values may change)
 
-| Model | ROC-AUC |
-|---|---|
-| **CMoNet (GCCA)** | **0.88** |
-| PMTransformer | 0.84 |
-| CGCNN | 0.84 |
-| Descriptor random forest | 0.79 |
-| MOFormer | 0.75 |
+<p align="center">
+  <img src="assets/CMoNet_key_results.png" alt="Test ROC-AUC of CMoNet and baselines" width="75%">
+</p>
 
-Without the pore-potential grid, CMoNet falls to 0.85.
+Test ROC-AUC (area under the ROC curve) per material (duplicate structures averaged), mean ± standard deviation over 5
+grouped splits (3 seeds each). CMoNet uses graph-conditioned cross-attention (GCCA) to pool the pore-potential grid.
 
 **Scope:** trained on 2,674 CoRE MOF 2024 structures without open metal sites, with PACMAN charges. MOFs with open
 metal sites or other charge schemes are outside the training data.
