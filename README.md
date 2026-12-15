@@ -91,10 +91,13 @@ python scripts/predict.py --model_dir results/train/my_reg --graph_dir data/grap
 
 | Task | Loss | Epoch selection (validation) | Output columns |
 |---|---|---|---|
-| regression | SmoothL1 | MAE | `<name>_true`, `<name>_pred` |
-| regression with `--threshold t` | SmoothL1 | ROC-AUC of the classes ≥ t / < t | as above, plus `y_true` |
+| regression (default) | SmoothL1 | MAE | `<name>_true`, `<name>_pred` |
+| regression with `--threshold t` (the paper's setting) | SmoothL1 | ROC-AUC of the classes ≥ t / < t | as above, plus `y_true` |
 | classification | cross-entropy, classes balanced | ROC-AUC (`--select_by f1`: macro F1) | `<name>_true`, `<name>_pred`, `prob_<class>` |
 
+- Without `--threshold` the task is plain regression: no classes are made, and only MAE, RMSE, R² and Spearman are
+  reported. `--threshold` is optional and was used in the paper to split log<sub>10</sub> K<sub>H</sub> of water
+  into hydrophilic and hydrophobic.
 - `<name>` is the target column name, or `--target_name`. `--log10` takes log<sub>10</sub> of a positive property.
 - The property is used as given; for regression bring it to the order of 1 (for example with `--log10`, or by
   standardizing it).

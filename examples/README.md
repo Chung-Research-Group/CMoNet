@@ -199,8 +199,8 @@ The commands are the same for any property; only the target options change:
 
 | Target | Options of `split_group.py` | Options of `tune.py` and `train.py` |
 |---|---|---|
-| Numeric property | `--target_col <column>` (stratified by quantile bins) | `--target_col <column>` (epoch by validation MAE) |
-| Numeric property with a class boundary | `--target_col <column> --threshold <t>` | `--target_col <column> --threshold <t>` (epoch by validation ROC-AUC) |
+| Numeric property (plain regression, the default) | `--target_col <column>` (stratified by quantile bins) | `--target_col <column>` (epoch by validation MAE) |
+| Numeric property with a class boundary (the paper's setting) | `--target_col <column> --threshold <t>` | `--target_col <column> --threshold <t>` (epoch by validation ROC-AUC) |
 | Class labels (two or more) | `--target_col <column>` | `--target_col <column> --task classification` |
 | Two classes from a numeric property | `--target_col <column> --threshold <t>` | `--target_col <column> --task classification --threshold <t>` |
 
