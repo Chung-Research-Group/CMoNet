@@ -65,68 +65,37 @@ python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output
 
 ## Train on your own data
 
-The same architecture can be trained on any property given per structure: **regression** of a numeric value, or
-**classification** into two or more classes. Make the graphs and grids as above and add a label CSV with an id column
-(`id`, `mof_id`, `coreid` or `name`, equal to the CIF name) and your property column. A structure CSV with MOFid and
-metal types (or your own group column, `--group_col`) keeps duplicate structures of one MOF in the same set.
+The same architecture can learn any per-structure property, by regression or classification. Make the graphs and grids
+as above and add a label CSV with an id column (the CIF name) and your property column.
 
 ```bash
-# split (stratified by the classes, or by quantile bins of a numeric property)
 python scripts/split_group.py --labels my_labels.csv --target_col my_property --structures my_structures.csv \
     --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --outdir data/split
-
-# regression of a numeric property
-python scripts/train.py --run_name my_reg --label_file my_labels.csv --target_col my_property \
+python scripts/train.py --run_name my_run --label_file my_labels.csv --target_col my_property \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
-
-# classification of class labels (strings or integers)
-python scripts/train.py --run_name my_cls --label_file my_labels.csv --target_col my_class --task classification \
-    --split_file data/split/split.json --group_file data/split/split_assignment.csv
-
-# predict with the trained models (several run folders are averaged)
-python scripts/predict.py --model_dir results/train/my_reg --graph_dir data/graphs --grid_dir data/grids \
+python scripts/predict.py --model_dir results/train/my_run --graph_dir data/graphs --grid_dir data/grids \
     --output my_predictions.csv
 ```
 
-| Task | Loss | Epoch selection (validation) | Output columns |
-|---|---|---|---|
-| regression (default) | SmoothL1 | MAE | `<name>_true`, `<name>_pred` |
-| regression with `--threshold t` (the paper's setting) | SmoothL1 | ROC-AUC of the classes ≥ t / < t | as above, plus `y_true` |
-| classification | cross-entropy, classes balanced | ROC-AUC (`--select_by f1`: macro F1) | `<name>_true`, `<name>_pred`, `prob_<class>` |
+- Regression is the default (metrics MAE, RMSE, R², Spearman); add `--task classification` for class labels (ROC-AUC,
+  accuracy, F1, MCC). `--standardize_target` or `--log10` helps when the values are far from the order of 1.
+- `split_group.py` keeps duplicate structures of one MOF in the same set (from MOFid, or your own `--group_col`).
 
-- Without `--threshold` the task is plain regression: no classes are made, and only MAE, RMSE, R² and Spearman are
-  reported. `--threshold` is optional and was used in the paper to split log<sub>10</sub> K<sub>H</sub> of water
-  into hydrophilic and hydrophobic.
-- `<name>` is the target column name, or `--target_name`. `--log10` takes log<sub>10</sub> of a positive property.
-- For a regression target far from the order of 1 (for example tens to hundreds), add `--standardize_target`: the
-  model learns the target standardized with the mean and standard deviation of the training set, and every output
-  (`test_predictions.csv`, `predict.py`) is converted back to the original unit. `--log10` is the alternative for a
-  positive property spanning orders of magnitude.
-- The model, hyperparameters (`--params_json`, or your own from `tune.py`) and training schedule are those of the
-  final CMoNet. The paper setting is regression of log<sub>10</sub> K<sub>H</sub> with `--threshold -3`.
-- Each run folder keeps its task in `task.json`, which `predict.py` reads.
-
-Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and all options:
-[`examples/README.md`](examples/README.md).
+All options, hyperparameter tuning, and a step-by-step guide on 20 example MOFs:
+[`examples/README.md`](examples/README.md#other-properties).
 
 ## Where to find what
 
-| You want | Where |
+| Folder | Content |
 |---|---|
-| Step-by-step guide on 20 example MOFs, all script options, retraining commands | [`examples/README.md`](examples/README.md) |
-| Which script makes each table and figure of the paper (`bash paper/build.sh` rebuilds them all) | [`paper/README.md`](paper/README.md) |
-| Outputs of the analysis behind each result (one folder per topic, each with a README) | [`analysis/`](analysis/README.md) |
-| Per structure: CoRE MOF 2024 id, label, K<sub>H</sub>, open-metal-site flag, MOFid, topology, duplicate group | `data/structures.csv` |
-| Labels, splits, duplicate groups, grid statistics | [`data/`](data/README.md) |
-| How the data set was built from CoRE MOF 2024 (checks, labels, groups, splits), with scripts | [`scripts/dataset/`](scripts/dataset/README.md) |
-| Every run of the paper (settings, metrics, test predictions); weights of the final CMoNet | `results/runs/` |
-| Command-line scripts (graphs, grids, splits, training, tuning, prediction) | `scripts/` |
-| Model and feature code | `cmonet/` |
-| Hyperparameters of every run; training and tuning scripts of the paper | [`configs/`](configs/README.md), `paper/training/` |
-| Benchmark models (CGCNN, MOFormer, PMTransformer, random forest) | `benchmarks/` |
-| Software environments and package versions | `environment/` |
-| Large files on the GitHub release (inputs, other weights, tuning studies) and their checksums | `download_data.sh`, `data/release_manifest.tsv` |
-| Web app source and how to run it locally | [`app/README.md`](app/README.md) |
+| [`examples/`](examples/README.md) | Step-by-step guide on 20 example MOFs and all script options |
+| `scripts/`, `cmonet/` | Command-line scripts (graphs, grids, splits, training, prediction) and model code |
+| [`data/`](data/README.md) | Labels, splits, duplicate groups; how the data set was built: [`scripts/dataset/`](scripts/dataset/README.md) |
+| `results/runs/`, [`configs/`](configs/README.md) | Every run of the paper (settings, metrics, test predictions) and its hyperparameters |
+| [`analysis/`](analysis/README.md), [`paper/`](paper/README.md) | Analyses behind each result; scripts of every table and figure (`bash paper/build.sh`) |
+| `benchmarks/`, `environment/`, [`app/`](app/README.md) | Benchmark models, package versions, web app |
+
+Large files (model inputs, weights of all runs, tuning studies) are on the GitHub release: `bash download_data.sh`.
 
 ## Citation
 

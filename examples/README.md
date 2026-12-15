@@ -204,6 +204,11 @@ The commands are the same for any property; only the target options change:
 | Class labels (two or more) | `--target_col <column>` | `--target_col <column> --task classification` |
 | Two classes from a numeric property | `--target_col <column> --threshold <t>` | `--target_col <column> --task classification --threshold <t>` |
 
+For regression the loss is SmoothL1 and the reported metrics are MAE, RMSE, R² and Spearman (plus the classification
+metrics when `--threshold` is given). `--standardize_target` trains on the target standardized with the mean and SD of
+the training set and converts every output back to the original unit; `--log10` is the alternative for a positive
+property spanning orders of magnitude. Each run folder keeps its task in `task.json`, which `predict.py` reads.
+
 For classification the classes are the sorted distinct labels, the loss is cross-entropy with the classes weighted
 equally, the epoch is chosen by the material-level validation ROC-AUC (one-vs-rest mean for more than two classes;
 `--select_by f1` for macro F1), and `test_predictions.csv` holds `<name>_true`, `<name>_pred` and one `prob_<class>`
