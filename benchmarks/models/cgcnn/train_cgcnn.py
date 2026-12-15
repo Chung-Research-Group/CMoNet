@@ -416,7 +416,7 @@ def get_parser():
     p.add_argument("--seed", type=int, default=42,
                    help="seed of weight initialization, shuffling and dropout")
     # data
-    p.add_argument("--data_root", default="data/cgcnn_root")
+    p.add_argument("--data_root", default="data/inputs/bench/cgcnn_root")
     p.add_argument("--split_file",
                    default="data/splits/split_group/cv5_folds/split_fold0.json")
     p.add_argument("--group_file",

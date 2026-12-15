@@ -7,7 +7,8 @@ Figure 2: (a) test ROC-AUC of the three pooling strategies and the benchmark mod
 Figure 3: (a) ROC-AUC of CMoNet (GCCA) and its ablation variants with their inputs (as before);
           (b) the two routes of the charge information: graph without or with charges, with or without the grid
               (data/charge_routes_split_auc.csv, split averages of grouped_cv_per_run.csv).
-Run from the folder above scripts/:  python3 -I scripts/make_figs23.py [OUTDIR]
+Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
+  python3 -I scripts/make_figs23.py [OUTDIR]
 """
 import sys
 from pathlib import Path

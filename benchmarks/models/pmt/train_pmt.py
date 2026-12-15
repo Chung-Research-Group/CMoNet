@@ -147,7 +147,7 @@ def main() -> int:
     p.add_argument("--root_dataset", default="data/benchmark/pmt_prepared")
     p.add_argument("--downstream", default="hydrophobicity")
     p.add_argument("--group_file",
-                   default="data/splits/split_assignment.csv")
+                   default="data/groups/groups.csv")
     p.add_argument("--result_dir", default="results/benchmark/pmtransformer")
     p.add_argument("--log_dir", default="logs/pmtransformer")
     p.add_argument("--load_path", default="pmtransformer.ckpt",

@@ -1,7 +1,8 @@
 """TOC graphic (3.25 x 1.75 in, vector): MOF structure -> CMoNet -> hydrophobic / hydrophilic class, shown
 as schematic water isotherms (the class follows where the isotherm rises; no contact-angle droplets).
 Reuses the renderers of make_scheme.py and cmonet_art.py. Text: 8.5 pt (titles), 7 pt (labels).
-Run from the folder above scripts/:  python3 -I scripts/make_toc.py [OUTDIR]
+Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
+  python3 -I scripts/make_toc.py [OUTDIR]
 """
 import sys
 from pathlib import Path

@@ -63,16 +63,16 @@ def main() -> int:
     p.add_argument("--max_epochs", type=int, default=150,
                    help="tuning budget; shorter than the final training")
     p.add_argument("--patience", type=int, default=20)
-    p.add_argument("--data_root", default="data/benchmark/cgcnn_root")
+    p.add_argument("--data_root", default="data/inputs/bench/cgcnn_root")
     p.add_argument("--split_file",
-                   default="data/splits/split.json")
+                   default="data/splits/split_group/cv5_folds/split_fold0.json")
     p.add_argument("--group_file",
-                   default="data/splits/split_assignment.csv")
+                   default="data/groups/groups.csv")
     p.add_argument("--num_workers", type=int, default=4)
     p.add_argument("--graph_cache", default=None,
                    help="graph cache folder created by cache_graphs.py (strongly recommended)")
     p.add_argument("--target_file", required=True)
-    p.add_argument("--resume", action="store_true", help="continue a stored study (after OOM10)")
+    p.add_argument("--resume", action="store_true", help="continue a stored study (after it stopped on out-of-memory trials)")
     p.add_argument("--storage", required=True,
                    help="e.g. sqlite:////abs/path/study.db; must not hold this study yet")
     p.add_argument('--enqueue_file', default=None, help='JSON list of parameter sets; only these trials are run')

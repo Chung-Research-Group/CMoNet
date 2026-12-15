@@ -75,7 +75,7 @@ def main() -> int:
     p.add_argument("--checkpoint", default=None,
                    help="if omitted, searched automatically under <log_dir>/<run_name>/")
     p.add_argument("--group_file",
-                   default="data/splits/split_assignment.csv")
+                   default="data/groups/groups.csv")
     p.add_argument("--result_dir", default="results/benchmark/pmtransformer")
     p.add_argument("--num_workers", type=int, default=8)
     p.add_argument("--devices", default="auto",

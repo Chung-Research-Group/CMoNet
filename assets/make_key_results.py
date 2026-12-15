@@ -16,7 +16,7 @@ t1 = read("paper/tables/Table1.csv")
 rows = [("CMoNet", t1["CMoNet (GCCA)"], "#2563eb"),
         ("PMTransformer", t1["PMTransformer"], "#9ca3af"),
         ("CGCNN", t1["CGCNN"], "#9ca3af"),
-        ("Descriptor\nrandom forest", t1["Descriptor RF"], "#9ca3af"),
+        ("Descriptor-based RF", t1["Descriptor RF"], "#9ca3af"),
         ("MOFormer", t1["MOFormer"], "#9ca3af")]
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})

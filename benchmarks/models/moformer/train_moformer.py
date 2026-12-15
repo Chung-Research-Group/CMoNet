@@ -426,7 +426,7 @@ def get_parser():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--data_dir", default="data/benchmark/moformer")
     p.add_argument("--group_file",
-                   default="data/splits/split_assignment.csv")
+                   default="data/groups/groups.csv")
     p.add_argument("--result_dir", default="results/benchmark/moformer")
     p.add_argument("--vocab_path", default=str(Path(__file__).resolve().parent / "MOFormer/tokenizer/vocab_full.txt"))
     p.add_argument("--pretrained",

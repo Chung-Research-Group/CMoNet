@@ -6,7 +6,8 @@ the nodes coloured by PACMAN charge. Panels c-e: grid encoder, gate pooling and 
 Asset: data/irmof1_grid.npz (IRMOF-1 structure with PACMAN charges and its electrostatic grid at 0.5 A spacing,
 paper/scripts/make_irmof1_grid.py). Coordinates are in inches from the top-left corner of a 6.5 x 5.0 in
 canvas. Text sizes: panel letters 10 pt, panel titles 7.5 pt, labels 7 pt, small labels 6.5 pt.
-Run from the folder above scripts/:  python3 -I scripts/make_scheme.py [OUTDIR]
+Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
+  python3 -I scripts/make_scheme.py [OUTDIR]
 """
 import itertools
 import sys

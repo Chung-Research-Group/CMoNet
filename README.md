@@ -25,7 +25,6 @@ pore space accessible to a 1.4 Å probe, and the unit-cell volume.
   charges (ensemble of 15 models)
 - [Train](#train-on-your-own-data) CMoNet on another property of your own structures, with splits that keep duplicate
   structures of one MOF together
-- [Reproduce](#reproduce-the-paper) every table and figure of the paper from the stored predictions
 
 **Key results** (manuscript under review; values may change)
 
@@ -110,23 +109,12 @@ python scripts/predict.py --model_dir results/train/my_reg --graph_dir data/grap
 Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and all options:
 [`examples/README.md`](examples/README.md).
 
-## Reproduce the paper
-
-```bash
-bash paper/build.sh      # all figures and tables of the paper (CPU, a few minutes)
-```
-
-The figures and tables are built from the analysis outputs in `analysis/` and the data in `data/`; neither retraining
-nor the release files are needed. `bash download_data.sh` fetches the large files (model inputs,
-weights of all runs, tuning studies) from the GitHub release, with sha256 checks. Retraining
-commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details: [`paper/README.md`](paper/README.md).
-
 ## Where to find what
 
 | You want | Where |
 |---|---|
 | Step-by-step guide on 20 example MOFs, all script options, retraining commands | [`examples/README.md`](examples/README.md) |
-| Which script makes each table and figure of the paper | [`paper/README.md`](paper/README.md) |
+| Which script makes each table and figure of the paper (`bash paper/build.sh` rebuilds them all) | [`paper/README.md`](paper/README.md) |
 | Outputs of the analysis behind each result (one folder per topic, each with a README) | [`analysis/`](analysis/README.md) |
 | Per structure: CoRE MOF 2024 id, label, K<sub>H</sub>, open-metal-site flag, MOFid, topology, duplicate group | `data/structures.csv` |
 | Labels, splits, duplicate groups, grid statistics | [`data/`](data/README.md) |

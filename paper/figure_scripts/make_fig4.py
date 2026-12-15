@@ -6,7 +6,8 @@ ROC-AUC obtained from the labels of the duplicates alone. (c) Change under the u
 bootstrap 95% intervals of Table S18.
 Inputs: data/leakage_material.json, data/leakage_delta_ci.csv (analysis/leakage/fig4_delta_ci.csv),
 data/leakage_lookup.csv (analysis/leakage/lookup_vs_models.csv).
-Run from the folder above scripts/:  python3 -I scripts/make_fig4.py [OUTDIR]
+Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
+  python3 -I scripts/make_fig4.py [OUTDIR]
 """
 import json
 import sys

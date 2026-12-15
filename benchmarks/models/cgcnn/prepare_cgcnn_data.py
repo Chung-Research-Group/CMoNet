@@ -8,7 +8,7 @@ Usage
         --label_file   data/labels.csv \\
         --split_file   data/splits/split_group/cv5_folds/split_fold0.json \\
         --atom_init    cgcnn/data/sample-classification/atom_init.json \\
-        --outdir       data/cgcnn_root
+        --outdir       data/inputs/bench/cgcnn_root
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def main() -> int:
                    help="split.json with the train/val/test lists")
     p.add_argument("--atom_init", required=True,
                    help="atom_init.json of the CGCNN repository")
-    p.add_argument("--outdir", default="data/cgcnn_root")
+    p.add_argument("--outdir", default="data/inputs/bench/cgcnn_root")
     p.add_argument("--id_col", default="mof_id")
     p.add_argument("--label_col", default=None,
                    help="default: the first column that is not id_col")

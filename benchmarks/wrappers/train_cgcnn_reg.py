@@ -46,7 +46,7 @@ def get_parser():
     p = argparse.ArgumentParser()
     p.add_argument('--target_file', required=True)
     p.add_argument('--run_name', required=True); p.add_argument('--seed', type=int, default=42)
-    p.add_argument('--data_root', default='data/cgcnn_root'); p.add_argument('--graph_cache', default=None)
+    p.add_argument('--data_root', default='data/inputs/bench/cgcnn_root'); p.add_argument('--graph_cache', default=None)
     p.add_argument('--split_file', required=True); p.add_argument('--group_file', required=True)
     p.add_argument('--result_dir', required=True)
     for k, v in (('atom_fea_len', 64), ('n_conv', 3), ('h_fea_len', 128), ('n_h', 1), ('batch_size', 128),

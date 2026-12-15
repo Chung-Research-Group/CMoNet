@@ -6,7 +6,8 @@
     the other class than the mean of the other structures.
 (c, d) UMAP of the six geometric descriptors colored by class and by fold (moved from Figure S5).
 Inputs: data/dataset/fig_data_slim.csv, data/groups.csv, data/umap_coordinates.csv.
-Run from the folder above scripts/:  python3 -I scripts/make_fig1.py [OUTDIR]
+Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
+  python3 -I scripts/make_fig1.py [OUTDIR]
 """
 import os
 import sys

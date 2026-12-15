@@ -8,8 +8,8 @@ operations). The neighbour rule is that of CIFData; radius, max_num_nbr, dmin an
 checked when the cache is used, because a different setting needs a new cache.
 
 Usage
-    python cache_graphs.py --data_root data/cgcnn_root --workers 32
-    python cache_graphs.py --data_root data/cgcnn_root --workers 32 --resume
+    python cache_graphs.py --data_root data/inputs/bench/cgcnn_root --workers 32
+    python cache_graphs.py --data_root data/inputs/bench/cgcnn_root --workers 32 --resume
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ def main() -> int:
     p = argparse.ArgumentParser(
         description="Pre-compute CGCNN neighbour lists",
         formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("--data_root", default="data/cgcnn_root",
+    p.add_argument("--data_root", default="data/inputs/bench/cgcnn_root",
                    help="folder with id_prop.csv and the CIFs")
     p.add_argument("--cache_dir", default=None,
                    help="default: <data_root>/_graph_cache")

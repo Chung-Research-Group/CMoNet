@@ -7,6 +7,7 @@
 set -euo pipefail
 P=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); ROOT=$(dirname "$P"); PY=${CMONET_PY:-python}
 export CMONET_ROOT=$ROOT CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg OMP_NUM_THREADS=4
+export SOURCE_DATE_EPOCH=1765000000   # fixed creation date in the PDFs: a rebuild gives identical files
 B=$P/_build
 echo "== inputs";  $PY -I "$P/scripts/prepare_inputs.py" "$ROOT/analysis" "$B" "$P/_cache"
 echo "== figures"; $PY -I "$P/scripts/make_figures.py" "$B" "$P"

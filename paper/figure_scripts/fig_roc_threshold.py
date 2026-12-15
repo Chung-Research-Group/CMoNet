@@ -1,6 +1,7 @@
 """Figure S2: ROC curves with the operating point at the threshold, and the fraction of misclassified MOFs against the
 distance of the reference log10 K_H from the threshold.
 
+Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
   python3 -I scripts/fig_roc_threshold.py --data data/dataset/fig_data_slim.csv --pred data/test_predictions.csv
 
 data/test_predictions.csv (analysis/predictions/predictions_group_cv.csv): model, split, seed, mof_id, group_id,
