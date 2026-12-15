@@ -75,7 +75,7 @@ def main():
         sys.exit('the models have different tasks or classes (task.json)')
     task = E.Task.from_dict(tasks[0])
     if a.threshold is not None and task.kind == 'regression':
-        task = E.Task('regression', task.name, a.threshold, None, None)
+        task = E.Task('regression', task.name, a.threshold, None, None, task.target_mean, task.target_std)
     device = torch.device(a.device)
     groups = E.read_groups(a.group_file, ids)
 

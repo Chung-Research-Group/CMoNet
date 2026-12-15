@@ -48,11 +48,15 @@ PAPER_PARAMS = ROOT / 'configs/regression/params_runs/group/best_gcca_fold0.json
 class Task:
     """What is predicted: kind ('regression' or 'classification'), name (prefix of the output columns), threshold
     (regression: optional class boundary; classification: turns a numeric column into two classes), classes (class
-    names; classification, or regression with a threshold), select_by (epoch selection: 'auc', 'mae' or 'f1')."""
+    names; classification, or regression with a threshold), select_by (epoch selection: 'auc', 'mae' or 'f1'),
+    target_mean and target_std (regression with --standardize_target: the model learns (target - mean) / std of the
+    training set and its outputs are converted back to the original unit)."""
 
-    def __init__(self, kind='regression', name='target', threshold=None, classes=None, select_by=None):
+    def __init__(self, kind='regression', name='target', threshold=None, classes=None, select_by=None,
+                 target_mean=None, target_std=None):
         """Set the task; select_by defaults to 'auc' when classes exist, else 'mae'."""
         self.kind, self.name, self.threshold = kind, name, threshold
+        self.target_mean, self.target_std = target_mean, target_std
         if classes is None and kind == 'regression' and threshold is not None:
             classes = ['below', 'above']
         self.classes = list(classes) if classes is not None else None
@@ -67,6 +71,14 @@ class Task:
         """Number of model outputs."""
         return len(self.classes) if self.kind == 'classification' else 1
 
+    def scale(self, y):
+        """Target in the unit the model learns (standardized when target_std is set)."""
+        return (y - self.target_mean) / self.target_std if self.target_std else y
+
+    def unscale(self, y):
+        """Model output in the original unit of the target."""
+        return y * self.target_std + self.target_mean if self.target_std else y
+
     def cls(self, value):
         """Class index of a target value (0 when the task has no classes)."""
         if self.kind == 'classification':
@@ -76,12 +88,13 @@ class Task:
     def to_dict(self):
         """JSON form (task.json of a run)."""
         return dict(task=self.kind, target_name=self.name, threshold=self.threshold, classes=self.classes,
-                    select_by=self.select_by)
+                    select_by=self.select_by, target_mean=self.target_mean, target_std=self.target_std)
 
     @classmethod
     def from_dict(cls, d):
         """Task from task.json."""
-        return cls(d['task'], d['target_name'], d.get('threshold'), d.get('classes'), d.get('select_by'))
+        return cls(d['task'], d['target_name'], d.get('threshold'), d.get('classes'), d.get('select_by'),
+                   d.get('target_mean'), d.get('target_std'))
 
 
 # runs of the paper have no task.json: regression of log10 K_H, hydrophilic when >= -3
@@ -297,7 +310,7 @@ def predict_loader(model, loader, device, task):
         for k in range(task.n_out):
             d[f'prob_{k}'] = o[:, k]
     else:
-        d['pred'] = o[:, 0]
+        d['pred'] = task.unscale(o[:, 0])
     return d
 
 
@@ -422,7 +435,8 @@ def train_model(config, target, groups, split_ids, stats, device, task, result_d
                 y = torch.as_tensor([target[m] for m in batch['mof_id']], dtype=torch.long, device=device)
             else:
                 pred = out['logits'].float().squeeze(-1)
-                y = torch.as_tensor([target[m] for m in batch['mof_id']], dtype=torch.float32, device=device)
+                y = torch.as_tensor([task.scale(target[m]) for m in batch['mof_id']], dtype=torch.float32,
+                                    device=device)
             w = torch.as_tensor([gw.get((int(g), int(l)), 1.0) for g, l in
                                  zip(batch['group_id'].tolist(), batch['label'].tolist())],
                                 dtype=torch.float32, device=device)
@@ -539,6 +553,9 @@ def add_data_args(p):
                    help='class boundary of a numeric target (class "above" when target >= threshold). Regression: '
                         'units per class, classification metrics, epoch selection by ROC-AUC (paper: -3 for '
                         'log10 K_H). Classification: makes two classes from a numeric column')
+    p.add_argument('--standardize_target', action='store_true',
+                   help='regression: learn (target - mean) / std of the training set; predictions are converted '
+                        'back to the original unit (use for targets far from order 1)')
     p.add_argument('--select_by', default=None, choices=['auc', 'mae', 'f1'],
                    help='epoch selection by a material-level validation metric: auc (ROC-AUC; default with classes), '
                         'mae (default for regression without --threshold) or f1 (macro F1)')
@@ -556,6 +573,8 @@ def prepare_data(args, log=print):
     """Task, targets, groups and split ids restricted to structures with inputs."""
     if args.task == 'classification' and args.select_by == 'mae':
         sys.exit('--select_by mae is for regression')
+    if args.task == 'classification' and args.standardize_target:
+        sys.exit('--standardize_target is for regression')
     target, col, classes = read_targets(args.label_file, args.target_col, args.log10, args.task, args.threshold)
     task = make_task(args, col, classes if args.task == 'classification' else None)
     sp = load_split(args.split_file)
@@ -574,6 +593,12 @@ def prepare_data(args, log=print):
     log(f'{task.kind} of {col} (output columns {task.name}_*)' +
         (f', classes {task.classes}' if task.classes else '') +
         f' | train {len(split["train"])}, val {len(split["val"])}, test {len(split["test"])} structures')
+    if args.standardize_target:
+        t = np.array([target[m] for m in split['train']], float)
+        task.target_mean, task.target_std = float(t.mean()), float(t.std())
+        if not task.target_std > 0:
+            sys.exit('--standardize_target: the training targets are all equal')
+        log(f'target standardized with the training set: mean {task.target_mean:.4g}, std {task.target_std:.4g}')
     if task.classes:
         cnt = np.bincount([task.cls(target[m]) for m in split['train']], minlength=len(task.classes))
         log('training structures per class: ' + ', '.join(f'{c} {n}' for c, n in zip(task.classes, cnt)))

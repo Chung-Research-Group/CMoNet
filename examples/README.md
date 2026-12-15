@@ -148,7 +148,7 @@ saved to results/train/example
 |---|---|
 | `best.pt` | Weights of the epoch with the best validation ROC-AUC |
 | `config.json` | All settings of the run |
-| `task.json` | Task, output name, threshold, classes and epoch selection (read by `predict.py`) |
+| `task.json` | Task, output name, threshold, classes, epoch selection and target standardization (read by `predict.py`) |
 | `norm_stats.json` | Grid mean and standard deviation over the training structures |
 | `history.json` | Training loss, selection score, validation MAE and ROC-AUC per epoch |
 | `results.json` | Test MAE, RMSE, R², Spearman, ROC-AUC, accuracy, MCC, recall (structure and material level) |
@@ -199,7 +199,7 @@ The commands are the same for any property; only the target options change:
 
 | Target | Options of `split_group.py` | Options of `tune.py` and `train.py` |
 |---|---|---|
-| Numeric property (plain regression, the default) | `--target_col <column>` (stratified by quantile bins) | `--target_col <column>` (epoch by validation MAE) |
+| Numeric property (plain regression, the default) | `--target_col <column>` (stratified by quantile bins) | `--target_col <column>` (epoch by validation MAE; add `--standardize_target` for values far from the order of 1) |
 | Numeric property with a class boundary (the paper's setting) | `--target_col <column> --threshold <t>` | `--target_col <column> --threshold <t>` (epoch by validation ROC-AUC) |
 | Class labels (two or more) | `--target_col <column>` | `--target_col <column> --task classification` |
 | Two classes from a numeric property | `--target_col <column> --threshold <t>` | `--target_col <column> --task classification --threshold <t>` |
@@ -364,6 +364,7 @@ Data and output:
 | `--task` | `regression` | `regression` of a numeric target or `classification` of class labels. |
 | `--target_name` | the target column name | Prefix of the output columns `<name>_true`, `<name>_pred`. |
 | `--log10` | off | Take log<sub>10</sub> of the target column (positive values; for example K<sub>H</sub>). |
+| `--standardize_target` | off | Regression: learn (target − mean) / std of the training set; outputs are converted back to the original unit (stored in `task.json`). Use for targets far from the order of 1. |
 | `--split_file` | required | `split.json` from `split_group.py` or `split_random.py`. |
 | `--group_file` | none | CSV with `id` and `group_id` (`split_assignment.csv`). Without it every structure is its own group. |
 | `--graph_dir`, `--grid_dir` | `data/graphs`, `data/grids` | Input folders. Structures without input files are skipped and reported. |

@@ -99,8 +99,10 @@ python scripts/predict.py --model_dir results/train/my_reg --graph_dir data/grap
   reported. `--threshold` is optional and was used in the paper to split log<sub>10</sub> K<sub>H</sub> of water
   into hydrophilic and hydrophobic.
 - `<name>` is the target column name, or `--target_name`. `--log10` takes log<sub>10</sub> of a positive property.
-- The property is used as given; for regression bring it to the order of 1 (for example with `--log10`, or by
-  standardizing it).
+- For a regression target far from the order of 1 (for example tens to hundreds), add `--standardize_target`: the
+  model learns the target standardized with the mean and standard deviation of the training set, and every output
+  (`test_predictions.csv`, `predict.py`) is converted back to the original unit. `--log10` is the alternative for a
+  positive property spanning orders of magnitude.
 - The model, hyperparameters (`--params_json`, or your own from `tune.py`) and training schedule are those of the
   final CMoNet. The paper setting is regression of log<sub>10</sub> K<sub>H</sub> with `--threshold -3`.
 - Each run folder keeps its task in `task.json`, which `predict.py` reads.
