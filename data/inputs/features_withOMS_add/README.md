@@ -6,9 +6,9 @@ added structures without OMS). Used for the runs with OMS structures (SI Table S
 | File | Content |
 |---|---|
 | `labels_withOMS_5132.csv` | `mof_id,label` for the 5,132 structures (1,755 hydrophilic, 0.342) |
-| `labels_withOMS_reg_5126.csv` | the same without the 6 structures that lack K_H (regression runs) |
-| `target_withOMS.csv` | `coreid,K_H(mmol/g) Pa)` for 5,126 structures; label = 1 exactly when log10 K_H > −3 |
-| `target_missing_KH.csv` | the 6 OMS structures without a finite K_H in CoRE MOF 2024 (2 not listed, 4 NaN); their labels come from the K_H classes of the source table, so they are used for classification only |
+| `labels_withOMS_reg_5126.csv` | the same without the 6 structures that lack K<sub>H</sub> (regression runs) |
+| `target_withOMS.csv` | `coreid,K_H(mmol/g) Pa)` for 5,126 structures; label = 1 exactly when log<sub>10</sub> K<sub>H</sub> > −3 |
+| `target_missing_KH.csv` | the 6 OMS structures without a finite K<sub>H</sub> in CoRE MOF 2024 (2 not listed, 4 NaN); their labels come from the K<sub>H</sub> classes of the source table, so they are used for classification only |
 | `grids_stats.csv`, `grids_failed.csv` | grid generation of the 163 new OMS structures (0 failures) |
 
 Checks made when the data set was assembled:

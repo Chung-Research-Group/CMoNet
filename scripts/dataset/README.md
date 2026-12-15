@@ -1,6 +1,6 @@
 # Building the data set from CoRE MOF 2024
 
-These scripts rebuild the data of the paper from the CoRE MOF 2024 database: structure checks, water labels and K_H,
+These scripts rebuild the data of the paper from the CoRE MOF 2024 database: structure checks, water labels and K<sub>H</sub>,
 duplicate groups, grouped splits, and the model inputs. `build_dataset.sh` runs all steps; each step can also be run on
 its own (`--help`).
 
@@ -41,7 +41,7 @@ of PyTorch, pymatgen and scikit-learn); Julia 1.11 with CrystalNets 1.2.0 (`envi
   evaluate is removed.
 - **Labels**: the water classes of CoRE MOF 2024 (`KH_Classes`, from Gibbs ensemble Monte Carlo). Hydrophilic = strong,
   strong_high_loading, superstrong, superstrong_high_loading; hydrophobic = weak, weak_KH, superweak; none, unknown,
-  KH_1 and eq_none are removed. For all 2,674 structures the label equals log10 K_H > −3.
+  KH_1 and eq_none are removed. For all 2,674 structures the label equals log<sub>10</sub> K<sub>H</sub> > −3.
 - **Open metal sites**: structures with `Has OMS = Yes` are removed (2,458 of 5,132 labelled structures).
 - **Duplicate groups** and **splits**: docstrings of `step5_groups.py`, `step6_splits.py` and `step6b_extend_splits.py`.
 

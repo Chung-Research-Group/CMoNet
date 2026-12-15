@@ -1,4 +1,4 @@
-# Graph only with log10 K_H clipped to [-6, 0] vs the standard Graph only (regression)
+# Graph only with log<sub>10</sub> K<sub>H</sub> clipped to [-6, 0] vs the standard Graph only (regression)
 
 Splits used: 1, 2, 3, 4, 5 (5/5).
 
@@ -16,7 +16,7 @@ Splits used: 1, 2, 3, 4, 5 (5/5).
 
 Difference clip - normal: +0.0065, clip higher in 2/5 splits, NB p 0.5459 (information only).
 
-## Other metrics (mean (SD) over splits; MAE / RMSE / Spearman vs the unclipped log10 K_H)
+## Other metrics (mean (SD) over splits; MAE / RMSE / Spearman vs the unclipped log<sub>10</sub> K<sub>H</sub>)
 
 | model        |   acc_mean |   acc_std |   mcc_mean |   mcc_std |   mae_unclipped_mean |   mae_unclipped_std |   rmse_unclipped_mean |   rmse_unclipped_std |   spearman_unclipped_mean |   spearman_unclipped_std |   mae_stored_target_mean |   mae_stored_target_std |
 |:-------------|-----------:|----------:|-----------:|----------:|---------------------:|--------------------:|----------------------:|---------------------:|--------------------------:|-------------------------:|-------------------------:|------------------------:|

@@ -16,7 +16,7 @@ For the CIF the app
    downloads its model files from GitHub on first use);
 2. builds the charged crystal graph and the electrostatic grid (0.5 Å, Ewald, accessible points for a 1.4 Å probe),
    as `scripts/generate_graphs.py` and `scripts/generate_grids.py`;
-3. predicts log10 K_H of water (mmol g⁻¹ Pa⁻¹) with the 15 trained CMoNet models (5 splits × 3 seeds) and reports
+3. predicts log<sub>10</sub> K<sub>H</sub> of water (mmol g⁻¹ Pa⁻¹) with the 15 trained CMoNet models (5 splits × 3 seeds) and reports
    their mean, standard deviation, and the class (hydrophilic when the mean is −3 or higher).
 
 Results can be downloaded as CSV. The potential is shown as a 3D view of the accessible grid points over the

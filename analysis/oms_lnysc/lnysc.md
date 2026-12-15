@@ -1,6 +1,6 @@
 # Ln/Y/Sc sensitivity (regression)
 
-Ln/Y/Sc structures: 281 of 2,674. Score = predicted log10 K_H, hydrophilic if >= -3; material level.
+Ln/Y/Sc structures: 281 of 2,674. Score = predicted log<sub>10</sub> K<sub>H</sub>, hydrophilic if >= -3; material level.
 
 ## Summary (mean (SD) over splits of the seed means)
 

@@ -1,6 +1,6 @@
 # clipping
 
-**Manuscript:** Section 2.4 (clipping of log10 K_H at -6; ROC-AUC 0.865)
+**Manuscript:** Section 2.4 (clipping of log<sub>10</sub> K<sub>H</sub> at -6; ROC-AUC 0.865)
 
 Graph-only runs trained on the clipped target.
 

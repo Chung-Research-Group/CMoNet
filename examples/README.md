@@ -9,7 +9,7 @@ The examples are 20 MOFs from the literature-SI subset of the CoRE MOF 2024 data
 | File | Content |
 |---|---|
 | `cifs/` | 20 CIFs, 34–132 atoms each |
-| `labels_regression.csv` | `id`, `log_KH` (log10 of the Henry's constant of water, mmol g⁻¹ Pa⁻¹, from the database); 10 hydrophilic (≥ −3) and 10 hydrophobic |
+| `labels_regression.csv` | `id`, `log_KH` (log<sub>10</sub> of the Henry's constant of water, mmol g⁻¹ Pa⁻¹, from the database); 10 hydrophilic (≥ −3) and 10 hydrophobic |
 | `structures.csv` | `id`, `refcode`, `mofid-v1`, `mofid-v2`, `metal_types`, `natoms`, `source` |
 
 ## Step 1. Prepare the input files
@@ -37,7 +37,7 @@ loop_
 ```
 
 **(b) A label CSV** with an id column (`id`, `mof_id`, `coreid` or `name`, equal to the CIF name without `.cif`) and
-log10 of the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹). A structure is hydrophilic when log10 K_H ≥ −3. A label
+log<sub>10</sub> of the Henry's constant of water, K<sub>H</sub> (mmol g⁻¹ Pa⁻¹). A structure is hydrophilic when log<sub>10</sub> K<sub>H</sub> ≥ −3. A label
 file is needed for training, not for prediction. `examples/labels_regression.csv`:
 
 ```
@@ -47,7 +47,7 @@ id,log_KH
 ...
 ```
 
-If your file holds K_H itself, add `--log10` to `train.py`, `tune.py`, and `predict.py`.
+If your file holds K<sub>H</sub> itself, add `--log10` to `train.py`, `tune.py`, and `predict.py`.
 
 **(c) Optional: a structure CSV** for grouping duplicate MOFs in Step 3, with MOFid strings and metal types
 (`examples/structures.csv`: `id`, `refcode`, `mofid-v1`, `mofid-v2`, `metal_types`, ...) or with your own group column.
@@ -244,10 +244,15 @@ python paper/training/tune_paper.py --fusion_type gcca --n_trials 100 --max_epoc
     --output tuning/gcca_fold0 --storage sqlite:///tuning/gcca_fold0.db
 ```
 
-The same split with the scripts of Steps 4–6: `train.py --label_file data/target.csv --target_col
-"K_H(mmol/g) Pa)" --log10 --split_file data/splits/split_group/cv5_folds/split_fold0.json --group_file
-data/groups/groups_2676/split_assignment_new.csv --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json
---graph_dir data/inputs/graphs --grid_dir data/inputs/grids`.
+The same split with the scripts of Steps 4–6:
+
+```bash
+python scripts/train.py --run_name gcca_fold0 --label_file data/target.csv --target_col "K_H(mmol/g) Pa)" --log10 \
+    --split_file data/splits/split_group/cv5_folds/split_fold0.json \
+    --group_file data/groups/groups_2676/split_assignment_new.csv \
+    --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
+    --graph_dir data/inputs/graphs --grid_dir data/inputs/grids
+```
 
 Paths are relative to the repository folder, which the scripts find from the marker file `.cmonet_root` (or from the
 environment variable `CMONET_ROOT`). The benchmark models are trained with `benchmarks/wrappers/` (CGCNN, MOFormer,
@@ -291,7 +296,7 @@ The grid spacing (0.5 Å), probe radius (1.4 Å), and Ewald settings are those o
 | Option | Default | Description |
 |---|---|---|
 | `--labels` | required | Label CSV. |
-| `--target_col` | first column after the id | log10 K_H column. |
+| `--target_col` | first column after the id | log<sub>10</sub> K<sub>H</sub> column. |
 | `--threshold` | `-3` | Class boundary used for stratification. |
 | `--outdir` | `data/split` | Output folder. |
 | `--id_col` | `id` | Id column in the label CSV and in `--structures`. |
@@ -329,13 +334,13 @@ Data and output:
 | `--run_name` | required | Run folder name; results go to `<result_dir>/<run_name>/`. |
 | `--result_dir` | `results/train` | Parent folder of the run folders. |
 | `--label_file` | required | Label CSV. |
-| `--target_col` | first numeric column | log10 K_H column. |
-| `--log10` | off | The target column holds K_H; its log10 is used. |
+| `--target_col` | first numeric column | log<sub>10</sub> K<sub>H</sub> column. |
+| `--log10` | off | The target column holds K<sub>H</sub>; its log<sub>10</sub> is used. |
 | `--split_file` | required | `split.json` from `split_group.py` or `split_random.py`. |
 | `--group_file` | none | CSV with `id` and `group_id` (`split_assignment.csv`). Without it every structure is its own group. |
 | `--graph_dir`, `--grid_dir` | `data/graphs`, `data/grids` | Input folders. Structures without input files are skipped and reported. |
 | `--norm_stats_file` | computed | Grid statistics of this split; by default computed from the training structures. |
-| `--threshold` | `-3` | Hydrophilic when log10 K_H ≥ threshold (classes for the loss weights and the classification metrics). |
+| `--threshold` | `-3` | Hydrophilic when log<sub>10</sub> K<sub>H</sub> ≥ threshold (classes for the loss weights and the classification metrics). |
 
 Model and training:
 

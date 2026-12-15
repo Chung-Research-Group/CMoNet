@@ -19,7 +19,7 @@ repository root (`bash paper/build_all.sh`, `bash paper/build_final_figures.sh`;
 | Table S3 | Selection of the pooling strategy | analysis/pooling_selection |  |
 | Table S4 | Evaluation units | analysis/evaluation_units |  |
 | Table S5 | Hyperparameter search space for CMoNet | search space in paper/training/tune_paper.py; analysis/hyperparameter_tuning |  |
-| Table S6 | Classification versus regression on log10 KH | analysis/classification_vs_regression |  |
+| Table S6 | Classification versus regression on log<sub>10</sub> KH | analysis/classification_vs_regression |  |
 | Table S7 | Hyperparameter search space for CGCNN | search space in benchmarks/wrappers (CGCNN tuning) |  |
 | Table S8 | Fine-tuning settings of the pretrained benchmark models | benchmarks/wrappers |  |
 | Figure S1 | Class composition of the cross-validation folds by structure and by MOF | paper/figure_scripts/make_si.py |  |

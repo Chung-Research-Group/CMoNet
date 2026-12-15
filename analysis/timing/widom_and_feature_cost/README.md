@@ -57,10 +57,10 @@ Example input (smallest structure): `raspa_input_example/`. The other run direct
 - 7 structures did not reach it:
   - Two ran out of stages: rtl (14% at 26,000 cycles) and nod (12% at 21,000 cycles).
   - Five had an extrapolated N above 100,000 cycles: pcu12, sql9, Cd-dia, Nd, In-bwt.
-  - 5 of these 7 have database K_H > 5 × 10⁻⁴ (3 above 10⁻³). Near and above the hydrophilic side the average is dominated by a few strongly binding insertions, so the error converges slowly.
+  - 5 of these 7 have database K<sub>H</sub> > 5 × 10⁻⁴ (3 above 10⁻³). Near and above the hydrophilic side the average is dominated by a few strongly binding insertions, so the error converges slowly.
 - The largest grid times come from the largest cells (13,000 to 21,000 Å³: 33 s and 85 s).
 
-## Widom vs database K_H (reference only, not for the manuscript)
+## Widom vs database K<sub>H</sub> (reference only, not for the manuscript)
 `widom_vs_database.csv`, `widom_vs_database.png`.
 - 25 structures have a Widom value; the 5 that were extrapolated only have none.
 - Pearson r = 0.905 and Spearman 0.915 on log10.

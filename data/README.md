@@ -5,9 +5,9 @@ Data of the paper; how it was built from CoRE MOF 2024: [`scripts/dataset/`](../
 
 | Path | Content |
 |---|---|
-| `structures.csv` | One row per labeled structure that passed the structure checks (5,132; 2,674 without open metal sites): CoRE ID, CIF name, metals, open-metal-site flag, year, K_H and label, MOFid, CrystalNets topology, duplicate-group ids |
-| `labels.csv`, `target.csv` | Labels (1 = hydrophilic, log10 K_H ≥ −3) and K_H (mmol g⁻¹ Pa⁻¹) of the 2,674 structures used in the paper |
-| `target_clip6_0.csv` | K_H with log10 K_H clipped to [−6, 0] (clipping control, `analysis/clipping/`) |
+| `structures.csv` | One row per labeled structure that passed the structure checks (5,132; 2,674 without open metal sites): CoRE ID, CIF name, metals, open-metal-site flag, year, K<sub>H</sub> and label, MOFid, CrystalNets topology, duplicate-group ids |
+| `labels.csv`, `target.csv` | Labels (1 = hydrophilic, log<sub>10</sub> K<sub>H</sub> ≥ −3) and K<sub>H</sub> (mmol g⁻¹ Pa⁻¹) of the 2,674 structures used in the paper |
+| `target_clip6_0.csv` | K<sub>H</sub> with log<sub>10</sub> K<sub>H</sub> clipped to [−6, 0] (clipping control, `analysis/clipping/`) |
 | `filtered/` | The filtered data set: tables after each filtering stage, MOFClassifier scores, lists of added and removed structures ([README](filtered/README.md)) |
 | `dataset_earlier/` | The earlier 2,611-structure data set (the final folds keep its fold assignment); `raw/ASR_water.csv` = water Henry's constants of CoRE MOF 2024 |
 | `groups/` | Duplicate groups used for all splits, CrystalNets topologies and reduced formulas ([README](groups/README.md)) |

@@ -5,7 +5,7 @@ PMTransformer training settings (`hparams.yaml` of each run) for the benchmark r
 (deposition-year split). Metrics and test predictions of these runs are in `results/runs/regression/ungrouped_bench/`
 and `results/runs/regression/time_bench/`.
 
-- Target: log10 K_H regression on the 2,674 structures; a MOF is hydrophilic if its predicted log10 K_H is at least -3.
+- Target: log<sub>10</sub> K<sub>H</sub> regression on the 2,674 structures; a MOF is hydrophilic if its predicted log<sub>10</sub> K<sub>H</sub> is at least -3.
 - Seeds 22, 32 and 42.
 - CGCNN: ungrouped fold k uses the tuned parameters of grouped fold k (`params_tuned/tune_C_cgcnn_f{k}.json`);
   the deposition-year split uses those of fold 0.

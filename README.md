@@ -8,9 +8,9 @@
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![PyTorch 2.6.0](https://img.shields.io/badge/PyTorch-2.6.0-ee4c2c)
 
-CMoNet (Charge-aware Multi-modal neural Network) predicts the Henry's constant of water, K_H (mmol g⁻¹ Pa⁻¹), of a
+CMoNet (Charge-aware Multi-modal neural Network) predicts the Henry's constant of water, K<sub>H</sub> (mmol g⁻¹ Pa⁻¹), of a
 metal–organic framework (MOF) from its crystal structure with partial atomic charges, and calls the MOF hydrophilic
-when log10 K_H ≥ −3 and hydrophobic otherwise. It combines three inputs: a crystal graph whose atoms carry their
+when log<sub>10</sub> K<sub>H</sub> ≥ −3 and hydrophobic otherwise. It combines three inputs: a crystal graph whose atoms carry their
 partial charges, the electrostatic potential and field computed from these charges (Ewald sum) on a 0.5 Å grid of the
 pore space accessible to a 1.4 Å probe, and the unit-cell volume.
 
@@ -21,7 +21,7 @@ pore space accessible to a 1.4 Å probe, and the unit-cell volume.
 **Try it without installing:** https://cmonet.streamlit.app (upload a Crystallographic Information File, CIF)
 
 **What you can do**
-- [Predict](#predict-your-mofs) the hydrophilicity class and log10 K_H of a MOF from its CIF with partial atomic
+- [Predict](#predict-your-mofs) the hydrophilicity class and log<sub>10</sub> K<sub>H</sub> of a MOF from its CIF with partial atomic
   charges (ensemble of 15 models)
 - [Train](#train-on-your-own-data) CMoNet on your own labels, with splits that keep duplicate structures of one MOF
   together
@@ -66,7 +66,7 @@ python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output
 
 ## Train on your own data
 
-Make the graphs and grids as above, add a label CSV (`id`, log10 K_H) and a structure CSV with MOFid and metal types
+Make the graphs and grids as above, add a label CSV (`id`, log<sub>10</sub> K<sub>H</sub>) and a structure CSV with MOFid and metal types
 (or your own group column, `--group_col`), then split by duplicate groups, train, and evaluate:
 
 ```bash
@@ -100,7 +100,7 @@ commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details:
 | Step-by-step guide on 20 example MOFs, all script options, retraining commands | [`examples/README.md`](examples/README.md) |
 | Which script makes each table and figure of the paper | [`paper/README.md`](paper/README.md) |
 | Outputs of the analysis behind each result (one folder per topic, each with a README) | [`analysis/`](analysis/README.md) |
-| Per structure: CoRE MOF 2024 id, label, K_H, open-metal-site flag, MOFid, topology, duplicate group | `data/structures.csv` |
+| Per structure: CoRE MOF 2024 id, label, K<sub>H</sub>, open-metal-site flag, MOFid, topology, duplicate group | `data/structures.csv` |
 | Labels, splits, duplicate groups, grid statistics | [`data/`](data/README.md) |
 | How the data set was built from CoRE MOF 2024 (checks, labels, groups, splits), with scripts | [`scripts/dataset/`](scripts/dataset/README.md) |
 | Every run of the paper (settings, metrics, test predictions); weights of the final CMoNet | `results/runs/` |

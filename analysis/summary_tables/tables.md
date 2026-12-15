@@ -1,6 +1,6 @@
-# Summary tables (log10 K_H regression, threshold -3)
+# Summary tables (log<sub>10</sub> K<sub>H</sub> regression, threshold -3)
 
-Material level (group, label at log10 K_H > -3); score = predicted log10 K_H, hydrophilic if >= -3. Mean (SD) over the 5 group splits of the seed means (3 seeds); "[j/5 splits]" = incomplete (only splits with all 3 seeds).
+Material level (group, label at log<sub>10</sub> K<sub>H</sub> > -3); score = predicted log<sub>10</sub> K<sub>H</sub>, hydrophilic if >= -3. Mean (SD) over the 5 group splits of the seed means (3 seeds); "[j/5 splits]" = incomplete (only splits with all 3 seeds).
 
 ## Table 1
 
@@ -154,11 +154,11 @@ Ln/Y/Sc removed minus full test, same runs (ROC-AUC):
 | CMoNet (Mean) | with OMS runs, Ln/Y/Sc removed from test only       | CMoNet (Mean) | all                                                     |     -0.0043 | 1/5          | 0.213  |
 | CMoNet (Mean) | Ln/Y/Sc removed from test only (grouped CV runs) | CMoNet (Mean) | non-OMS data only (grouped CV runs, different folds) |     -0.0003 | 3/5          | 0.9783 |
 
-Ln/Y/Sc share among high-K_H structures (Metal Types):
+Ln/Y/Sc share among high-K<sub>H</sub> structures (Metal Types):
 
 | set                             | threshold     |   n |   n_lnysc |   share |
 |:--------------------------------|:--------------|----:|----------:|--------:|
-| without OMS, 2,674 (target.csv)      | log10 K_H > 0 | 119 |        61 |  0.5126 |
-| without OMS, 2,674 (target.csv)      | log10 K_H > 2 |  27 |        23 |  0.8519 |
-| with OMS 5,126 (target_withOMS) | log10 K_H > 0 | 435 |       187 |  0.4299 |
-| with OMS 5,126 (target_withOMS) | log10 K_H > 2 | 158 |       117 |  0.7405 |
+| without OMS, 2,674 (target.csv)      | log<sub>10</sub> K<sub>H</sub> > 0 | 119 |        61 |  0.5126 |
+| without OMS, 2,674 (target.csv)      | log<sub>10</sub> K<sub>H</sub> > 2 |  27 |        23 |  0.8519 |
+| with OMS 5,126 (target_withOMS) | log<sub>10</sub> K<sub>H</sub> > 0 | 435 |       187 |  0.4299 |
+| with OMS 5,126 (target_withOMS) | log<sub>10</sub> K<sub>H</sub> > 2 | 158 |       117 |  0.7405 |
