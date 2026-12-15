@@ -31,6 +31,7 @@ dependencies:
   - wheel=0.46.3=pyhd8ed1ab_0
   - zstd=1.5.7=hb78ec9c_6
   - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
       - absl-py==2.4.0
       - annotated-types==0.7.0
       - ase==3.27.0

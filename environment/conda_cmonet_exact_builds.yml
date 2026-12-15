@@ -77,6 +77,7 @@ dependencies:
   - zlib-ng=2.3.3=hceb46e0_1
   - zstd=1.5.7=hb78ec9c_6
   - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
       - alembic==1.18.4
       - ase==3.29.0
       - attrs==26.1.0

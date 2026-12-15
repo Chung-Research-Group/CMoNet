@@ -93,7 +93,7 @@ All options, hyperparameter tuning, and a step-by-step guide on 20 example MOFs:
 | [`data/`](data/README.md) | Labels, splits, duplicate groups; how the data set was built: [`scripts/dataset/`](scripts/dataset/README.md) |
 | `results/runs/`, [`configs/`](configs/README.md) | Every run of the paper (settings, metrics, test predictions) and its hyperparameters |
 | [`analysis/`](analysis/README.md), [`paper/`](paper/README.md) | Analyses behind each result; scripts of every table and figure (`bash paper/build.sh`) |
-| `benchmarks/`, `environment/`, [`app/`](app/README.md) | Benchmark models, package versions, web app |
+| `benchmarks/`, [`environment/`](environment/README.md), [`app/`](app/README.md) | Benchmark models, package versions, web app |
 
 Large files (model inputs, weights of all runs, tuning studies) are on the GitHub release: `bash download_data.sh`.
 
