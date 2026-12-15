@@ -54,6 +54,7 @@ from models.model import GraphElectrostaticModel, patch_aux_loss
 
 
 def set_seed(seed):
+    """Seed Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -63,6 +64,7 @@ def set_seed(seed):
 
 
 def count_parameters(model):
+    """Trainable parameters in total and per branch."""
     total = sum(p.numel() for p in model.parameters() if p.requires_grad)
     groups = {
         'graph_encoder':  ('graph_encoder',),
@@ -112,6 +114,7 @@ TARGET = {}
 
 
 def reg_metrics(y_true_bin, t, p):
+    """Regression metrics and the classification metrics at log10 K_H = -3."""
     t, p = np.asarray(t, float), np.asarray(p, float); yh = (p >= -3).astype(int); y = np.asarray(y_true_bin, int)
     out = dict(mae=float(np.mean(np.abs(p - t))), rmse=float(np.sqrt(np.mean((p - t) ** 2))),
                r2=float(1 - np.sum((p - t) ** 2) / np.sum((t - t.mean()) ** 2)), spearman=float(spearmanr(t, p).correlation),
@@ -141,6 +144,7 @@ def compute_metrics(model, loader, device):
 
 
 def save_results(metrics, result_dir, run_name, n_params=None, n_params_branch=None):
+    """Write the test predictions and the metrics of a run."""
     d = metrics.pop('_pred')
     d[['mof_id', 'group_id', 'y_true', 'log10_KH_true', 'log10_KH_pred']].to_csv(
         os.path.join(result_dir, 'test_predictions.csv'), index=False)
@@ -181,6 +185,7 @@ def compute_losses(model, batch, criterion_cls, config, device, group_weight=Non
 
 
 def main():
+    """Train one run of the paper and evaluate it on the test set."""
     parser = argparse.ArgumentParser()
     parser.add_argument('--no_grid', action='store_true')
     parser.add_argument('--no_graph', action='store_true',
@@ -207,8 +212,7 @@ def main():
     parser.add_argument('--graph_dir', type=str, default=None,
                         help='graph .npz folder (default: data/graphs)')
     parser.add_argument('--grid_dir', type=str, default=None,
-                        help='grid folder (default: ../grids_fixed05)')
-    parser.add_argument('--grid_format', type=str, default=None, choices=['fixed05', 'legacy_npy'])
+                        help='grid folder (default: data/grids)')
     parser.add_argument('--norm_stats_file', type=str, default=None,
                         help='split-wise grid statistics json (train accessible points)')
     parser.add_argument('--result_dir', type=str, default=None,
@@ -249,7 +253,6 @@ def main():
     if args.group_file: config.group_file = args.group_file
     if args.graph_dir: config.graph_dir = args.graph_dir
     if args.grid_dir: config.grid_dir = args.grid_dir
-    if args.grid_format: config.grid_format = args.grid_format
     if args.norm_stats_file: config.norm_stats_file = args.norm_stats_file
     if args.result_dir: config.result_dir = args.result_dir
     run_name = args.run_name

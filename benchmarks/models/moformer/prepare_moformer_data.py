@@ -38,6 +38,7 @@ def to_moformer(raw: str):
 
 
 def main() -> int:
+    """Write the MOFid files MOFormer reads for one split."""
     p = argparse.ArgumentParser(
         description="Build the MOFid CSV MOFormer expects",
         formatter_class=argparse.RawTextHelpFormatter)

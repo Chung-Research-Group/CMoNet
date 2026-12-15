@@ -45,6 +45,7 @@ def parse(s, v):
 
 
 def elements(comp, v):
+    """Element symbols of one MOFid component (v1: SMILES, v2: SELFIES)."""
     if v == 'v1':
         return {x or y for x, y in re.findall(r'\[([A-Z][a-z]?)|(Cl|Br|[BCNOSPFI])', comp)}
     out = set()     # MOFid-v2 (SELFIES): all element symbols of each token, skipping Branch/Ring control tokens
@@ -55,16 +56,19 @@ def elements(comp, v):
 
 
 def linker(parts, v):
+    """Sorted organic components of a MOFid (metal-containing components removed)."""
     return '.'.join(sorted(c for c in parts if c and c != '*' and not (elements(c, v) & METALS)))
 
 
 def topology(r):
+    """Topology of one CrystalNets result: RCSR names or topological genomes, joined for several nets."""
     t = [n if s == 'named' else f'genome({g})'
          for s, n, g in zip(r.status.split(';'), r['name'].split(';'), r.genome.split(';'))]
     return '+'.join(sorted(set(t)))
 
 
 def main():
+    """Group the structures by their keys (union-find) and write the groups."""
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--table', required=True, help='filtered table (coreid, refcode, Metal Types, mofid-v1, mofid-v2)')
     p.add_argument('--topology', required=True, help='glob of the step 3 outputs (out_*.tsv)')
@@ -119,6 +123,7 @@ def main():
     parent = {}
 
     def find(x):
+        """Representative of the group of x (with path compression)."""
         parent.setdefault(x, x)
         while parent[x] != x:
             parent[x] = parent[parent[x]]; x = parent[x]

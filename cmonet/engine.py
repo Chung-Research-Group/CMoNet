@@ -98,6 +98,7 @@ def available(ids, graph_dir, grid_dir, use_grid=True):
 
 # ----------------------------------------------------------------- grid statistics
 def _moments(path):
+    """Number of accessible points, channel means and sums of squared deviations of one grid file."""
     z = np.load(path)
     v = z['grid'][:, z['accessible']].astype(np.float64)
     n = v.shape[1]
@@ -135,6 +136,7 @@ def compute_norm_stats(train_ids, grid_dir, out_file):
 
 
 def check_norm_stats(stats, train_ids, other_ids):
+    """Stop if the grid statistics were not computed from exactly these training structures."""
     tr = set(stats['train_ids'])
     if tr != set(train_ids) or stats['train_ids_sha256'] != ids_sha256(train_ids):
         sys.exit('the grid statistics were not computed from these training structures')
@@ -157,6 +159,7 @@ def apply_params(config, params_json):
 
 
 def set_seed(seed):
+    """Seed Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -165,6 +168,7 @@ def set_seed(seed):
 
 
 def model_inputs(batch, device):
+    """Move a collated batch to the device as keyword arguments of the model."""
     kw = dict(atom_fea=batch['atom_fea'].to(device), charges=batch['charges'].to(device),
               nbr_fea=batch['nbr_fea'].to(device), nbr_fea_idx=batch['nbr_fea_idx'].to(device),
               crystal_atom_idx=batch['crystal_atom_idx'].to(device), volume=batch['volume'].to(device),
@@ -176,9 +180,10 @@ def model_inputs(batch, device):
 
 
 def make_loader(ids, target, groups, config, stats, shuffle, threshold):
+    """DataLoader of the given structures; the class (target >= threshold) is attached as the label."""
     labels = {m: {'label': int(target.get(m, threshold - 1) >= threshold)} for m in ids}
     ds = GraphElectrostaticDataset(ids, labels, config.graph_dir, config.grid_dir, groups, use_grid=config.use_grid,
-                                   grid_format='fixed05', norm_stats=stats, patch_size=config.patch_size)
+                                   norm_stats=stats, patch_size=config.patch_size)
     kw = dict(num_workers=config.num_workers, pin_memory=torch.cuda.is_available(),
               collate_fn=collate_graph_electrostatic)
     if config.num_workers > 0:
@@ -187,6 +192,7 @@ def make_loader(ids, target, groups, config, stats, shuffle, threshold):
 
 
 def predict_loader(model, loader, device):
+    """Predictions of the model for every structure of a loader (ids, groups, predicted targets)."""
     model.eval()
     ids, groups, preds = [], [], []
     with torch.no_grad():
@@ -199,6 +205,7 @@ def predict_loader(model, loader, device):
 
 
 def reg_metrics(t, p, threshold=THRESHOLD):
+    """Regression metrics and the classification metrics at the threshold of true and predicted targets."""
     t, p = np.asarray(t, float), np.asarray(p, float)
     y, yh = (t >= threshold).astype(int), (p >= threshold).astype(int)
     out = dict(mae=float(np.mean(np.abs(p - t))), rmse=float(np.sqrt(np.mean((p - t) ** 2))))
@@ -294,6 +301,7 @@ def train_model(config, target, groups, split_ids, stats, device, threshold=THRE
 
 
 def save_config(config, path):
+    """Write the run configuration as JSON."""
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(asdict(config), f, indent=2)
 
@@ -333,6 +341,7 @@ def new_config(args):
 
 
 def add_data_args(p):
+    """Command-line options for the data (labels, split, groups, inputs, grid statistics) and the model variant."""
     p.add_argument('--label_file', required=True, help='CSV: id column (id/mof_id/coreid/name) and log10 K_H column')
     p.add_argument('--target_col', default=None, help='target column (default: first numeric column)')
     p.add_argument('--log10', action='store_true', help='the target column holds K_H; take log10')

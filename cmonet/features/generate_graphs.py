@@ -17,22 +17,26 @@ from charge_align import aligned_charges  # noqa: E402
 
 class GaussianDistance:
     def __init__(self, dmin, dmax, step, var=None):
+        """Gaussian centres from dmin to dmax in steps of step, width var (default: step)."""
         self.filter = np.arange(dmin, dmax+step, step)
         self.var = var if var else step
 
     def expand(self, distances):
+        """Expand distances into Gaussian features (last axis)."""
         return np.exp(-(distances[..., np.newaxis] - self.filter)**2 /
                       self.var**2)
 
 
 class AtomInitializer:
     def __init__(self, elem_embedding_file):
+        """Read the element embedding (atomic number -> feature vector) from a JSON file."""
         with open(elem_embedding_file) as f:
             elem_embedding = json.load(f)
         self._embedding = {int(k): np.array(v, dtype=np.float32)
                           for k, v in elem_embedding.items()}
 
     def get_atom_fea(self, atom_number):
+        """Feature vector of an element."""
         return self._embedding[atom_number]
 
 
@@ -104,6 +108,7 @@ def process_cif(cif_path, ari, gdf, max_num_nbr=12, radius=8, strict=True):
 
 
 def main():
+    """Build the crystal graphs of all CIF files of a folder."""
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--cif_dir', type=str, required=True)

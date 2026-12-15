@@ -33,6 +33,7 @@ from regression_common import load_target, group_weights, evaluate_frame   # noq
 
 @torch.no_grad()
 def predict(model, loader, device, mu, sd):
+    """Predicted log10 K_H (de-standardized) of every structure of a loader."""
     model.eval(); ids, lab, pred = [], [], []
     for inputs, target, cif_ids in loader:
         x = [inputs[0].to(device), inputs[1].to(device), inputs[2].to(device), [c.to(device) for c in inputs[3]]]
@@ -41,6 +42,7 @@ def predict(model, loader, device, mu, sd):
 
 
 def get_parser():
+    """Command-line options of the CGCNN regression run."""
     p = argparse.ArgumentParser()
     p.add_argument('--target_file', required=True)
     p.add_argument('--run_name', required=True); p.add_argument('--seed', type=int, default=42)
@@ -59,6 +61,7 @@ def get_parser():
 
 
 def run(a, quiet=False, save=True):
+    """Train CGCNN on log10 K_H with the group weights and evaluate it on the test set."""
     T.set_seed(a.seed)
     log = (lambda *x, **k: None) if quiet else print
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -130,6 +133,7 @@ def run(a, quiet=False, save=True):
 
 
 def main():
+    """Run from the command line."""
     run(get_parser().parse_args())
 
 

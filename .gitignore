@@ -3,7 +3,6 @@ examples/grids/
 examples/grid_stats.csv
 examples/grid_failed.csv
 examples/predictions.csv
-paper/_build_final/
 .downloads/
 __pycache__/
 *.pyc
@@ -15,9 +14,4 @@ data/split/
 data/split_random/
 results/train/
 results/tune/
-paper/_work/
-paper/_partial_test/
-paper/build_all.log
-paper/figure_status.csv
-paper/figures/figure_data/FigureS9/s9_input.tar.gz
-paper/figures/figure_data/*_stdout.txt
+paper/_build/

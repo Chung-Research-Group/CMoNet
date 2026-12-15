@@ -91,6 +91,7 @@ def letter_at(fig, x, y, ch, size=10):
 
 
 def save(fig, name, outdir="figures"):
+    """Save a figure as PDF and PNG (300 dpi) and close it."""
     fig.savefig(f"{outdir}/{name}.pdf")
     fig.savefig(f"{outdir}/{name}.png", dpi=300)
     plt.close(fig)

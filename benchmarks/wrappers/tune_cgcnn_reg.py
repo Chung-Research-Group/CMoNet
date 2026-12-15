@@ -50,6 +50,7 @@ def make_args(base, trial):
 
 
 def main() -> int:
+    """Optuna study of the CGCNN hyperparameters on one split."""
     p = argparse.ArgumentParser(
         description="Optuna tuning for CGCNN under the CMoNet protocol",
         formatter_class=argparse.RawTextHelpFormatter)
@@ -128,6 +129,7 @@ def main() -> int:
     trials_log = []
 
     def objective(trial):
+        """Validation ROC-AUC of one trial (with gradient accumulation when the batch does not fit in memory)."""
         a, chosen = make_args(base, trial)
         a.run_name = f"trial_{trial.number:03d}"
         try:
@@ -177,6 +179,7 @@ def main() -> int:
     if args.n_complete:                                        # fill to n COMPLETE trials
         need = max(0, args.n_complete - sum(t.state.name == 'COMPLETE' for t in study.trials))
         def _stop(st, tr, _n=args.n_complete):
+            """Stop the study when enough trials have completed."""
             if sum(t.state.name == 'COMPLETE' for t in st.trials) >= _n:
                 st.stop()
         stop_cb = [_stop]; n_run = 3 * need + 20 if need else 0

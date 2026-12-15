@@ -2,17 +2,6 @@
  "n_structures": 2674,
  "n_lnysc": 281,
  "n_lnysc_hydrophilic": 131,
- "n_lnysc_common_2609": 276,
- "n_lnysc_added65": 5,
- "lnysc_added65": [
-  "2015[Eu][nan]3[ASR]3",
-  "2015[Tb][nan]3[ASR]4",
-  "2016[Eu][nan]3[ASR]5",
-  "2016[Yb][lcy]3[ASR]1",
-  "2018[Eu][nan]3[ASR]1"
- ],
- "list_n": 276,
- "list_not_in_2674": [],
  "folds": {
   "0": {
    "counts": {

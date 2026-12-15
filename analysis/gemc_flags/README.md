@@ -1,8 +1,8 @@
 # gemc_flags
 
-**Manuscript:** Section 2.1 (structures with GEMC flags)
+**Paper:** caption of Figure S1
 
-Structures flagged GEMC_Error / GEMC_Incomplete in the source data.
+The 58 of the 2,674 structures for which CoRE MOF 2024 marks the water simulation as failed (`GEMC_Error`) or
+incomplete (`GEMC_Incomplete`); their labels were used as reported.
 
-Files:
-- `gemc_flagged_structures.csv`
+File: `gemc_flagged_structures.csv` (`Sim_Status` and `KH_Classes` from the database, label, K<sub>H</sub>).

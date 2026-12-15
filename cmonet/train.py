@@ -39,6 +39,7 @@ from models.model import GraphElectrostaticModel, patch_aux_loss
 
 
 def set_seed(seed):
+    """Seed Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -48,6 +49,7 @@ def set_seed(seed):
 
 
 def count_parameters(model):
+    """Trainable parameters in total and per branch."""
     total = sum(p.numel() for p in model.parameters() if p.requires_grad)
     groups = {
         'graph_encoder':  ('graph_encoder',),
@@ -239,6 +241,7 @@ def compute_losses(model, batch, criterion_cls, config, device, group_weight=Non
 
 
 def main():
+    """Train one classifier run and evaluate it on the test set."""
     parser = argparse.ArgumentParser()
     parser.add_argument('--no_grid', action='store_true')
     parser.add_argument('--no_graph', action='store_true',
@@ -263,8 +266,7 @@ def main():
     parser.add_argument('--graph_dir', type=str, default=None,
                         help='graph .npz folder (default: data/graphs)')
     parser.add_argument('--grid_dir', type=str, default=None,
-                        help='grid folder (default: ../grids_fixed05)')
-    parser.add_argument('--grid_format', type=str, default=None, choices=['fixed05', 'legacy_npy'])
+                        help='grid folder (default: data/grids)')
     parser.add_argument('--norm_stats_file', type=str, default=None,
                         help='split-wise grid statistics json (train accessible points)')
     parser.add_argument('--result_dir', type=str, default=None,
@@ -303,7 +305,6 @@ def main():
     if args.group_file: config.group_file = args.group_file
     if args.graph_dir: config.graph_dir = args.graph_dir
     if args.grid_dir: config.grid_dir = args.grid_dir
-    if args.grid_format: config.grid_format = args.grid_format
     if args.norm_stats_file: config.norm_stats_file = args.norm_stats_file
     if args.result_dir: config.result_dir = args.result_dir
     run_name = args.run_name

@@ -1,10 +1,10 @@
-"""Dataset numbers quoted in the manuscript (structure counts, class balance, filtering cascade,
-structural groups, split sizes, cell widths).
+"""Numbers about the data set quoted in the paper (structure counts, class balance, filtering cascade,
+duplicate groups, split sizes, cell widths).
 
   python -I dataset_numbers.py <out csv>
 
-Reads data/ of this repository. The cell-width numbers need the energy grids
-(data/inputs/grids, made with generate_grids.py) and are skipped when the grids are absent.
+Reads data/ of this repository. The cell-width numbers need the electrostatic grids (data/inputs/grids, from
+`bash download_data.sh --only inputs`) and are skipped when the grids are absent.
 """
 import json
 import os
@@ -16,22 +16,23 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 ROOT = Path(os.environ.get('CMONET_ROOT') or next(p for p in Path(__file__).resolve().parents if (p / '.cmonet_root').exists()))
-D = ROOT / 'data'; V3 = D / 'filtered'
+D = ROOT / 'data'; F = D / 'filtered'
 OUT = Path(sys.argv[1])
 
 
 def load():
+    """Data set, groups, splits, filtering summary and MOFid strings."""
     lab = pd.read_csv(D / 'labels.csv').rename(columns={'mof_id': 'coreid', 'label': 'KH_Label'})
     t = pd.read_csv(D / 'target.csv')
-    tab = pd.read_csv(V3 / 'dataset/ASR_data_without_error_unlabeled_OMS.csv')
+    tab = pd.read_csv(F / 'dataset/ASR_data_without_error_unlabeled_OMS.csv')
     d = lab.merge(t, on='coreid', validate='one_to_one').merge(
         tab[['coreid', 'LCD (Å)', 'PLD (Å)', 'Density (g/cm3)', 'ASA (m2/g)', 'PV (cm3/g)', 'VF']], on='coreid', validate='one_to_one')
-    g = pd.read_csv(D / 'groups/groups_2676/split_assignment_new.csv')
+    g = pd.read_csv(D / 'groups/groups.csv')
     g = g[g.coreid.isin(d.coreid)].reset_index(drop=True)
     folds = [json.load(open(D / f'splits/split_group/cv5_folds/split_fold{k}.json')) for k in range(5)]
-    labc = pd.read_csv(V3 / 'dataset/ASR_data_without_error_unlabeled.csv', usecols=['coreid', 'Has OMS', 'KH_Label_binary'])
-    casc = pd.read_csv(V3 / 'dataset/filter_summary.csv')
-    mof = pd.read_csv(V3 / 'mofid/mofid_noOMS.csv')[['coreid', 'mofid-v1']]
+    labc = pd.read_csv(F / 'dataset/ASR_data_without_error_unlabeled.csv', usecols=['coreid', 'Has OMS', 'KH_Label_binary'])
+    casc = pd.read_csv(F / 'dataset/filter_summary.csv')
+    mof = pd.read_csv(F / 'mofid.csv')[['coreid', 'mofid-v1']]
     grids = D / 'inputs/grids'
     mfm = D / 'inputs/bench/moformer'
     return dict(d=d, g=g, folds=folds, lab=labc, casc=casc, mofid=mof, tab=tab,
@@ -39,6 +40,7 @@ def load():
 
 
 def numbers(S):
+    """The numbers about the data set quoted in the paper."""
     d, g, folds = S['d'], S['g'], S['folds']
     out = {}
     lk = np.log10(d['K_H(mmol/g) Pa)'].astype(float).values); y = d.KH_Label.values
@@ -68,8 +70,8 @@ def numbers(S):
     mixed = gs[(gs.n0 > 0) & (gs.n1 > 0)]
     out['n_mixed_groups'] = len(mixed); out['n_structures_mixed'] = int(mixed['size'].sum())
     out['n_tie_groups'] = int((mixed.n0 == mixed.n1).sum())
-    # minority within 0.5 log units: rule A = non-tie groups whose minority structures are all within 0.5;
-    # rule B = as A, plus tie groups whose structures are all within 0.5
+    # groups with both labels whose labels differ only near the threshold (within 0.5 log units): groups with a majority
+    # label whose minority structures all lie within 0.5, and groups with equal counts whose structures all lie within 0.5
     cntA = cntB = 0
     for gid, r in mixed.iterrows():
         s = m[m.group_id == gid]
@@ -78,8 +80,9 @@ def numbers(S):
             ok = (np.abs(s[s.KH_Label == minor].lk + 3) <= 0.5).all(); cntA += ok; cntB += ok
         else:
             cntB += (np.abs(s.lk + 3) <= 0.5).all()
-    out['mixed_minority_within05_ruleA'] = cntA; out['mixed_minority_within05_ruleB'] = cntB
-    out['mixed_rest_ruleA'] = len(mixed) - cntA; out['mixed_rest_ruleB'] = len(mixed) - cntB
+    out['mixed_majority_groups_minority_within05'] = cntA
+    out['mixed_groups_only_near_threshold'] = cntB
+    out['mixed_groups_other'] = len(mixed) - cntB
     # same-label pairs and leave-one-out group mean
     mm = m[m.group_id.isin(gs.index[gs['size'] > 1])]
     same = tot = 0

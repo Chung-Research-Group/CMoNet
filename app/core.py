@@ -21,6 +21,7 @@ import torch  # noqa: E402
 
 
 def _load(name, rel):
+    """Import a module from a file of the repository."""
     spec = importlib.util.spec_from_file_location(name, ROOT / rel)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -28,7 +29,7 @@ def _load(name, rel):
 
 
 GRAPHS = _load('cmonet_generate_graphs', 'cmonet/features/generate_graphs.py')
-GRIDS = _load('cmonet_generate_grids', 'cmonet/features/generate_grids_fixed05.py')
+GRIDS = _load('cmonet_generate_grids', 'cmonet/features/grid_builder.py')
 ARI = GRAPHS.AtomInitializer(str(ROOT / 'cmonet/features/atom_init.json'))
 GDF = GRAPHS.GaussianDistance(dmin=0, dmax=8.0, step=0.2)
 RUNS = sorted((ROOT / 'results/runs/regression/group').glob('best_gcca_f*_s*'))
@@ -53,6 +54,7 @@ def clean_cif(cif_text):
 
 
 def has_charges(cif_text):
+    """True if the CIF text has an _atom_site_charge column."""
     return re.search(r'^\s*_atom_site_charge\b', cif_text, flags=re.M) is not None
 
 
@@ -94,6 +96,7 @@ def charges_usable(cif_text, tol=0.1):
 
 
 def pacman_available():
+    """True if PACMAN-charge is installed."""
     return importlib.util.find_spec('PACMANCharge') is not None
 
 
@@ -193,14 +196,17 @@ def potential_slice(grid_file, axis, index):
 
 
 def file_hash(data):
+    """Short hash of the file content."""
     return hashlib.sha256(data).hexdigest()[:16]
 
 
 def new_workdir():
+    """New temporary folder."""
     return tempfile.mkdtemp(prefix='cmonet_app_')
 
 
 def remove_workdir(path):
+    """Delete a temporary folder."""
     shutil.rmtree(path, ignore_errors=True)
 
 

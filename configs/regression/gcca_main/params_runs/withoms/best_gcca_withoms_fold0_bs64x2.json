@@ -18,7 +18,7 @@
     "charge_embed_dim": 16
   },
   "source": "configs/regression/params_tuned/tune_T2_gcca_f0.json",
-  "split_file": "data/splits/split_withOMS_cn/cv5_folds_reg/split_fold0.json",
+  "split_file": "data/splits/split_withOMS/cv5_folds_reg/split_fold0.json",
   "grad_accum": 2,
   "note_oom": "batch_size 128 -> 64 x 2 gradient accumulation after CUDA out-of-memory errors; other values unchanged"
 }

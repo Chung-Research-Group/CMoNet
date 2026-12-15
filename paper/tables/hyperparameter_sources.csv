@@ -1,46 +1,46 @@
-study,source
-tune_T2_gcca_f0,params_tuned/tune_T2_gcca_f0.json
-tune_T2_gcca_f1,params_tuned/tune_T2_gcca_f1.json
-tune_T2_gcca_f2,params_tuned/tune_T2_gcca_f2.json
-tune_T2_gcca_f3,params_tuned/tune_T2_gcca_f3.json
-tune_T2_gcca_f4,params_tuned/tune_T2_gcca_f4.json
-tune_T1_none_f0,params_tuned/tune_T1_none_f0.json
-tune_T1_none_f1,params_tuned/tune_T1_none_f1.json
-tune_T1_none_f2,params_tuned/tune_T1_none_f2.json
-tune_T1_none_f3,params_tuned/tune_T1_none_f3.json
-tune_T1_none_f4,params_tuned/tune_T1_none_f4.json
-tune_T3_gate_f0,params_tuned/tune_T3_gate_f0.json
-tune_T3_gate_f1,params_tuned/tune_T3_gate_f1.json
-tune_T3_gate_f2,params_tuned/tune_T3_gate_f2.json
-tune_T3_gate_f3,params_tuned/tune_T3_gate_f3.json
-tune_T3_gate_f4,params_tuned/tune_T3_gate_f4.json
-tune_C_cgcnn_f0,params_tuned/tune_C_cgcnn_f0.json
-tune_C_cgcnn_f1,params_tuned/tune_C_cgcnn_f1.json
-tune_C_cgcnn_f2,params_tuned/tune_C_cgcnn_f2.json
-tune_C_cgcnn_f3,params_tuned/tune_C_cgcnn_f3.json
-tune_C_cgcnn_f4,params_tuned/tune_C_cgcnn_f4.json
-tune_T4_nogrid_f0,params_tuned/tune_T4_nogrid_f0.json
-tune_T4_nogrid_f1,params_tuned/tune_T4_nogrid_f1.json
-tune_T4_nogrid_f2,params_tuned/tune_T4_nogrid_f2.json
-tune_T4_nogrid_f3,params_tuned/tune_T4_nogrid_f3.json
-tune_T4_nogrid_f4,params_tuned/tune_T4_nogrid_f4.json
-tune_T7_graphonly_nochg_f0,params_tuned/tune_T7_graphonly_nochg_f0.json
-tune_T7_graphonly_nochg_f1,params_tuned/tune_T7_graphonly_nochg_f1.json
-tune_T7_graphonly_nochg_f2,params_tuned/tune_T7_graphonly_nochg_f2.json
-tune_T7_graphonly_nochg_f3,params_tuned/tune_T7_graphonly_nochg_f3.json
-tune_T7_graphonly_nochg_f4,params_tuned/tune_T7_graphonly_nochg_f4.json
-tune_T5_nograph_f0,params_tuned/tune_T5_nograph_f0.json
-tune_T5_nograph_f1,params_tuned/tune_T5_nograph_f1.json
-tune_T5_nograph_f2,params_tuned/tune_T5_nograph_f2.json
-tune_T5_nograph_f3,params_tuned/tune_T5_nograph_f3.json
-tune_T5_nograph_f4,params_tuned/tune_T5_nograph_f4.json
-tune_T8_nochg_gcca_f0,gcca_main/params_tuned/tune_T8_nochg_gcca_f0.json
-tune_T8_nochg_gcca_f1,gcca_main/params_tuned/tune_T8_nochg_gcca_f1.json
-tune_T8_nochg_gcca_f2,gcca_main/params_tuned/tune_T8_nochg_gcca_f2.json
-tune_T8_nochg_gcca_f3,gcca_main/params_tuned/tune_T8_nochg_gcca_f3.json
-tune_T8_nochg_gcca_f4,gcca_main/params_tuned/tune_T8_nochg_gcca_f4.json
-tune_T6_nochg_mean_f0,params_tuned/tune_T6_nochg_mean_f0.json
-tune_T6_nochg_mean_f1,params_tuned/tune_T6_nochg_mean_f1.json
-tune_T6_nochg_mean_f2,params_tuned/tune_T6_nochg_mean_f2.json
-tune_T6_nochg_mean_f3,params_tuned/tune_T6_nochg_mean_f3.json
-tune_T6_nochg_mean_f4,params_tuned/tune_T6_nochg_mean_f4.json
+model,split,study,source
+CMoNet (GCCA),1,tune_T2_gcca_f0,configs/regression/params_tuned/tune_T2_gcca_f0.json
+CMoNet (GCCA),2,tune_T2_gcca_f1,configs/regression/params_tuned/tune_T2_gcca_f1.json
+CMoNet (GCCA),3,tune_T2_gcca_f2,configs/regression/params_tuned/tune_T2_gcca_f2.json
+CMoNet (GCCA),4,tune_T2_gcca_f3,configs/regression/params_tuned/tune_T2_gcca_f3.json
+CMoNet (GCCA),5,tune_T2_gcca_f4,configs/regression/params_tuned/tune_T2_gcca_f4.json
+CMoNet (Mean),1,tune_T1_none_f0,configs/regression/params_tuned/tune_T1_none_f0.json
+CMoNet (Mean),2,tune_T1_none_f1,configs/regression/params_tuned/tune_T1_none_f1.json
+CMoNet (Mean),3,tune_T1_none_f2,configs/regression/params_tuned/tune_T1_none_f2.json
+CMoNet (Mean),4,tune_T1_none_f3,configs/regression/params_tuned/tune_T1_none_f3.json
+CMoNet (Mean),5,tune_T1_none_f4,configs/regression/params_tuned/tune_T1_none_f4.json
+CMoNet (Gate),1,tune_T3_gate_f0,configs/regression/params_tuned/tune_T3_gate_f0.json
+CMoNet (Gate),2,tune_T3_gate_f1,configs/regression/params_tuned/tune_T3_gate_f1.json
+CMoNet (Gate),3,tune_T3_gate_f2,configs/regression/params_tuned/tune_T3_gate_f2.json
+CMoNet (Gate),4,tune_T3_gate_f3,configs/regression/params_tuned/tune_T3_gate_f3.json
+CMoNet (Gate),5,tune_T3_gate_f4,configs/regression/params_tuned/tune_T3_gate_f4.json
+CGCNN,1,tune_C_cgcnn_f0,configs/regression/params_tuned/tune_C_cgcnn_f0.json
+CGCNN,2,tune_C_cgcnn_f1,configs/regression/params_tuned/tune_C_cgcnn_f1.json
+CGCNN,3,tune_C_cgcnn_f2,configs/regression/params_tuned/tune_C_cgcnn_f2.json
+CGCNN,4,tune_C_cgcnn_f3,configs/regression/params_tuned/tune_C_cgcnn_f3.json
+CGCNN,5,tune_C_cgcnn_f4,configs/regression/params_tuned/tune_C_cgcnn_f4.json
+w/o grid and Graph only,1,tune_T4_nogrid_f0,configs/regression/params_tuned/tune_T4_nogrid_f0.json
+w/o grid and Graph only,2,tune_T4_nogrid_f1,configs/regression/params_tuned/tune_T4_nogrid_f1.json
+w/o grid and Graph only,3,tune_T4_nogrid_f2,configs/regression/params_tuned/tune_T4_nogrid_f2.json
+w/o grid and Graph only,4,tune_T4_nogrid_f3,configs/regression/params_tuned/tune_T4_nogrid_f3.json
+w/o grid and Graph only,5,tune_T4_nogrid_f4,configs/regression/params_tuned/tune_T4_nogrid_f4.json
+Graph only w/o charge,1,tune_T7_graphonly_nochg_f0,configs/regression/params_tuned/tune_T7_graphonly_nochg_f0.json
+Graph only w/o charge,2,tune_T7_graphonly_nochg_f1,configs/regression/params_tuned/tune_T7_graphonly_nochg_f1.json
+Graph only w/o charge,3,tune_T7_graphonly_nochg_f2,configs/regression/params_tuned/tune_T7_graphonly_nochg_f2.json
+Graph only w/o charge,4,tune_T7_graphonly_nochg_f3,configs/regression/params_tuned/tune_T7_graphonly_nochg_f3.json
+Graph only w/o charge,5,tune_T7_graphonly_nochg_f4,configs/regression/params_tuned/tune_T7_graphonly_nochg_f4.json
+w/o graph and Grid only,1,tune_T5_nograph_f0,configs/regression/params_tuned/tune_T5_nograph_f0.json
+w/o graph and Grid only,2,tune_T5_nograph_f1,configs/regression/params_tuned/tune_T5_nograph_f1.json
+w/o graph and Grid only,3,tune_T5_nograph_f2,configs/regression/params_tuned/tune_T5_nograph_f2.json
+w/o graph and Grid only,4,tune_T5_nograph_f3,configs/regression/params_tuned/tune_T5_nograph_f3.json
+w/o graph and Grid only,5,tune_T5_nograph_f4,configs/regression/params_tuned/tune_T5_nograph_f4.json
+w/o charge (GCCA),1,tune_T8_nochg_gcca_f0,configs/regression/gcca_main/params_tuned/tune_T8_nochg_gcca_f0.json
+w/o charge (GCCA),2,tune_T8_nochg_gcca_f1,configs/regression/gcca_main/params_tuned/tune_T8_nochg_gcca_f1.json
+w/o charge (GCCA),3,tune_T8_nochg_gcca_f2,configs/regression/gcca_main/params_tuned/tune_T8_nochg_gcca_f2.json
+w/o charge (GCCA),4,tune_T8_nochg_gcca_f3,configs/regression/gcca_main/params_tuned/tune_T8_nochg_gcca_f3.json
+w/o charge (GCCA),5,tune_T8_nochg_gcca_f4,configs/regression/gcca_main/params_tuned/tune_T8_nochg_gcca_f4.json
+w/o charge (Mean),1,tune_T6_nochg_mean_f0,configs/regression/params_tuned/tune_T6_nochg_mean_f0.json
+w/o charge (Mean),2,tune_T6_nochg_mean_f1,configs/regression/params_tuned/tune_T6_nochg_mean_f1.json
+w/o charge (Mean),3,tune_T6_nochg_mean_f2,configs/regression/params_tuned/tune_T6_nochg_mean_f2.json
+w/o charge (Mean),4,tune_T6_nochg_mean_f3,configs/regression/params_tuned/tune_T6_nochg_mean_f3.json
+w/o charge (Mean),5,tune_T6_nochg_mean_f4,configs/regression/params_tuned/tune_T6_nochg_mean_f4.json

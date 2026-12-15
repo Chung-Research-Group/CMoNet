@@ -23,11 +23,9 @@ class Config:
 
     use_grid: bool = True
     in_channels: int = 4          # phi, Ex, Ey, Ez
-    grid_size: int = 30           # only for the 30^3 legacy_npy grids
     patch_size: int = 5
-    # 0.5 A grids with an accessibility mask
-    grid_format: str = "fixed05"  # fixed05: <grid_dir>/<id>.npz (raw grid, accessible mask) | legacy_npy: 30^3 z-scored .npy
-    norm_stats_file: str = ""     # per-split json (train accessible points); required for fixed05
+    # 0.5 A grids with an accessibility mask: <grid_dir>/<id>.npz (raw grid, accessible mask)
+    norm_stats_file: str = ""     # per-split json (statistics over the accessible points of the training structures)
 
     fusion_type: str = "gate"     # gate | gcca | none (mean)
     n_attn_heads: int = 8
@@ -50,10 +48,10 @@ class Config:
     n_weak: int = 1530
 
     graph_dir: str = "data/graphs"
-    grid_dir: str = "../grids_fixed05"
-    label_file: str = "data/dataset/labels_KH_Label_binary.csv"
-    split_file: str = "data/splits/group/split_fold0.json"
-    group_file: str = "data/splits/split_assignment_new.csv"
+    grid_dir: str = "data/grids"
+    label_file: str = "data/labels.csv"
+    split_file: str = "data/splits/split_group/cv5_folds/split_fold0.json"
+    group_file: str = "data/groups/groups.csv"
     checkpoint_dir: str = "checkpoints"
     result_dir: str = "results/cmonet"
     num_workers: int = 2
@@ -67,11 +65,6 @@ class Config:
         """Inverse-frequency class weights for the loss."""
         total = self.n_strong + self.n_weak
         return [total / (2 * self.n_weak), total / (2 * self.n_strong)]
-
-
-def normalize_fusion_type(v):
-    """Configs saved before the renaming use the former name of GCCA (graph-conditioned cross-attention)."""
-    return "gcca" if v == "gcsa" else v  # earlier name of the same module
 
 
 def _absolute_paths(d):
@@ -88,5 +81,4 @@ def config_from_dict(d):
     names = {f.name for f in fields(Config)}
     d = _absolute_paths(d)
     c = Config(**{k: v for k, v in d.items() if k in names})
-    c.fusion_type = normalize_fusion_type(c.fusion_type)
     return c

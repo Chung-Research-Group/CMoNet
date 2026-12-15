@@ -10,9 +10,9 @@ the CIF files are on the GitHub release (`bash download_data.sh --only inputs`).
 | `bench/pmt/fold{k}/` | PMTransformer: `{train,val,test}_log10kh.json` (structure id → log<sub>10</sub> K<sub>H</sub>) of grouped split k |
 | `bench/pmt_src/fold{k}/` | PMTransformer: the same structures with class labels (`*_hydrophobicity.json`), the format its data preparation reads |
 | `bench/bench_other/` | The same files for the ungrouped and deposition-year splits |
-| `classification_vs_regression/` | Benchmark inputs of the classifier versions (SI Table S6) |
-| `time_split_control_pmt/`, `time_split_control_pmt_src/` | PMTransformer inputs of the old-to-new control |
-| `features_withOMS_add/` | Labels and K<sub>H</sub> of the data set with open metal sites ([README](features_withOMS_add/README.md)) |
+| `classification_vs_regression/` | Benchmark inputs of the classifier versions (Table S6) |
+| `time_split_control_pmt/`, `time_split_control_pmt_src/` | PMTransformer inputs of the control of the deposition-year split |
+| `withOMS/` | Labels and K<sub>H</sub> of the data set with open metal sites ([README](withOMS/README.md)) |
 
 The regression wrappers in `benchmarks/wrappers/` read log<sub>10</sub> K<sub>H</sub> from `data/target.csv`; the class labels in these files
 only define the structure lists.

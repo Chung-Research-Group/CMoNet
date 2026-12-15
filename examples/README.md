@@ -221,10 +221,10 @@ trained the model of split 1, seed 22 (`results/runs/regression/group/best_gcca_
 python paper/training/train_paper.py --run_name best_gcca_f0_s22 --seed 22 --fusion_type gcca \
     --params_json configs/regression/params_runs/group/best_gcca_fold0.json \
     --label_file data/labels.csv --target_file data/target.csv \
-    --graph_dir data/inputs/graphs --grid_dir data/inputs/grids --grid_format fixed05 \
+    --graph_dir data/inputs/graphs --grid_dir data/inputs/grids \
     --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
     --split_file data/splits/split_group/cv5_folds/split_fold0.json \
-    --group_file data/groups/groups_2676/split_assignment_new.csv --result_dir results/runs/retrain
+    --group_file data/groups/groups.csv --result_dir results/runs/retrain
 ```
 
 Splits 1–5 are `fold0`–`fold4`; the seeds are 22, 32, and 42. The settings of every stored run, including the
@@ -240,7 +240,7 @@ python paper/training/tune_paper.py --fusion_type gcca --n_trials 100 --max_epoc
     --graph_dir data/inputs/graphs --grid_dir data/inputs/grids \
     --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
     --split_file data/splits/split_group/cv5_folds/split_fold0.json \
-    --group_file data/groups/groups_2676/split_assignment_new.csv \
+    --group_file data/groups/groups.csv \
     --output tuning/gcca_fold0 --storage sqlite:///tuning/gcca_fold0.db
 ```
 
@@ -249,7 +249,7 @@ The same split with the scripts of Steps 4–6:
 ```bash
 python scripts/train.py --run_name gcca_fold0 --label_file data/target.csv --target_col "K_H(mmol/g) Pa)" --log10 \
     --split_file data/splits/split_group/cv5_folds/split_fold0.json \
-    --group_file data/groups/groups_2676/split_assignment_new.csv \
+    --group_file data/groups/groups.csv \
     --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
     --graph_dir data/inputs/graphs --grid_dir data/inputs/grids
 ```
@@ -286,7 +286,7 @@ Every script prints its options with `--help`. Options not given keep their defa
 | `--only` | all | Only these ids. |
 
 The grid spacing (0.5 Å), probe radius (1.4 Å), and Ewald settings are those of the trained models and are fixed in
-`cmonet/features/generate_grids_fixed05.py` and `cmonet/features/grid_core.py`.
+`cmonet/features/grid_builder.py` and `cmonet/features/grid_core.py`.
 
 </details>
 

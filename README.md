@@ -23,8 +23,8 @@ pore space accessible to a 1.4 Å probe, and the unit-cell volume.
 **What you can do**
 - [Predict](#predict-your-mofs) the hydrophilicity class and log<sub>10</sub> K<sub>H</sub> of a MOF from its CIF with partial atomic
   charges (ensemble of 15 models)
-- [Train](#train-on-your-own-data) CMoNet on your own labels, with splits that keep duplicate structures of one MOF
-  together
+- [Train](#train-on-your-own-data) CMoNet on another property of your own structures, with splits that keep duplicate
+  structures of one MOF together
 - [Reproduce](#reproduce-the-paper) every table and figure of the paper from the stored predictions
 
 **Key results** (manuscript under review; values may change)
@@ -66,17 +66,28 @@ python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output
 
 ## Train on your own data
 
-Make the graphs and grids as above, add a label CSV (`id`, log<sub>10</sub> K<sub>H</sub>) and a structure CSV with MOFid and metal types
-(or your own group column, `--group_col`), then split by duplicate groups, train, and evaluate:
+CMoNet can be trained on any numeric property given per structure (a regression target), for example the logarithm of an
+adsorption constant. Make the graphs and grids as above, and add a label CSV with an id column (`id`, `mof_id`, `coreid`
+or `name`, equal to the CIF name) and the property, and a structure CSV with MOFid and metal types (or your own group
+column, `--group_col`) to keep duplicate structures of one MOF in the same set. Then split, train and evaluate:
 
 ```bash
 python scripts/split_group.py --labels my_labels.csv --structures my_structures.csv \
     --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --outdir data/split
-python scripts/train.py --run_name my_run --label_file my_labels.csv \
+python scripts/train.py --run_name my_run --label_file my_labels.csv --target_col my_property \
+    --threshold <value> --select_by mae \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 python scripts/predict.py --model_dir results/train/my_run --graph_dir data/graphs --grid_dir data/grids \
-    --split_file data/split/split.json --subset test --label_file my_labels.csv --output results/train/my_run/test_pred.csv
+    --split_file data/split/split.json --subset test --label_file my_labels.csv --target_col my_property \
+    --threshold <value> --output results/train/my_run/test_pred.csv
 ```
+
+- The property is used as given (no rescaling); bring it to the order of 1, as the paper did with log<sub>10</sub>
+  K<sub>H</sub> (take `--log10` of a positive property, or standardize it).
+- `--threshold` divides the structures into two classes. The classes balance the loss weights, give the classification
+  metrics, and, with `--select_by auc` (the paper), choose the epoch by the validation ROC-AUC. Without a meaningful
+  threshold, use `--select_by mae`.
+- The output columns keep the names of the paper (`log10_KH_*`, `hydrophilic`/`hydrophobic`) whatever the property.
 
 Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and all options:
 [`examples/README.md`](examples/README.md).
@@ -84,12 +95,11 @@ Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and al
 ## Reproduce the paper
 
 ```bash
-bash paper/build_all.sh             # SI figures, tables and dataset numbers (CPU, a few minutes)
-bash paper/build_final_figures.sh   # main figures
+bash paper/build.sh      # all figures and tables of the paper (CPU, a few minutes)
 ```
 
-The figures and tables are built from the stored predictions in `results/` and the analysis outputs in `analysis/`;
-neither retraining nor the release files are needed. `bash download_data.sh` fetches the large files (model inputs,
+The figures and tables are built from the analysis outputs in `analysis/` and the data in `data/`; neither retraining
+nor the release files are needed. `bash download_data.sh` fetches the large files (model inputs,
 weights of all runs, tuning studies) from the GitHub release, with sha256 checks. Retraining
 commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details: [`paper/README.md`](paper/README.md).
 
@@ -119,14 +129,9 @@ commands: [`examples/README.md`](examples/README.md#runs-of-the-paper); details:
 
 ## Data and references
 
-Structures, partial charges, and Henry's constants are from CoRE MOF 2024 (G. Zhao et al., *Matter* 2025,
-[paper](https://doi.org/10.1016/j.matt.2025.102140), [data](https://zenodo.org/records/15055758), CC BY 4.0). The CIF
-files are not included. Charges: PACMAN (G. Zhao and Y. G. Chung, *J. Chem. Theory Comput.* 2024,
-[paper](https://doi.org/10.1021/acs.jctc.4c00434)). Graph encoder: CGCNN (T. Xie and J. C. Grossman, *Phys. Rev.
-Lett.* 2018, [paper](https://doi.org/10.1103/PhysRevLett.120.145301)). Grouping: MOFid (B. J. Bucior et al., *Cryst.
-Growth Des.* 2019, [paper](https://doi.org/10.1021/acs.cgd.9b01050)) and CrystalNets.jl (L. Zoubritzky and F.-X.
-Coudert, *SciPost Chem.* 2022, [paper](https://doi.org/10.21468/SciPostChem.1.2.005)). Structure checks: MOFClassifier
-(https://github.com/Chung-Research-Group/MOFClassifier).
+Structures, partial charges and Henry's constants: CoRE MOF 2024 (G. Zhao et al., *Matter* 2025,
+[paper](https://doi.org/10.1016/j.matt.2025.102140), [data](https://zenodo.org/records/15055758), CC BY 4.0; the CIF
+files are not included). Software used: PACMAN, CGCNN, MOFid, CrystalNets.jl and MOFClassifier (references in the paper).
 
 ## License
 

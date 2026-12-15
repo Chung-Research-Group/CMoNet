@@ -24,10 +24,9 @@ second_group,50.0
 n_mixed_groups,33.0
 n_structures_mixed,228.0
 n_tie_groups,8.0
-mixed_minority_within05_ruleA,10.0
-mixed_minority_within05_ruleB,15.0
-mixed_rest_ruleA,23.0
-mixed_rest_ruleB,18.0
+mixed_majority_groups_minority_within05,10.0
+mixed_groups_only_near_threshold,15.0
+mixed_groups_other,18.0
 same_label_pair_pct,96.35863964273446
 n_structures_multi,1336.0
 loo_group_mean_auc,0.967121907796102

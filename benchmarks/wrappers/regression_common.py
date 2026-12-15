@@ -20,6 +20,7 @@ FIG1 = ROOT / 'data/target.csv'
 
 
 def load_target(path=FIG1):
+    """log10 K_H of every structure."""
     t = pd.read_csv(path, usecols=['coreid', 'K_H(mmol/g) Pa)'])
     v = np.log10(t['K_H(mmol/g) Pa)'].astype(float))
     assert not (v == -3).any()
@@ -27,12 +28,14 @@ def load_target(path=FIG1):
 
 
 def group_weights(ids, labels, groups):
+    """Loss weight of every structure: 1 / size of its (group, label) unit."""
     keys = [f"{groups.get(i, i)}__{int(l)}" for i, l in zip(ids, labels)]
     cnt = Counter(keys)
     return {i: 1.0 / cnt[k] for i, k in zip(ids, keys)}
 
 
 def reg_metrics(y_true_bin, t, p):
+    """Regression metrics and the classification metrics at log10 K_H = -3."""
     t, p = np.asarray(t, float), np.asarray(p, float); yh = (p >= -3).astype(int); y = np.asarray(y_true_bin, int)
     out = dict(mae=float(np.mean(np.abs(p - t))), rmse=float(np.sqrt(np.mean((p - t) ** 2))),
                r2=float(1 - np.sum((p - t) ** 2) / np.sum((t - t.mean()) ** 2)), spearman=float(spearmanr(t, p).correlation),

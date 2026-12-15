@@ -37,6 +37,7 @@ class MOFTokenizerLite:
 
     """Minimal MOFormer tokenizer (SMILES regex plus topology token)."""
     def __init__(self, vocab_file, max_length=512):
+        """Read the MOFormer vocabulary."""
         self.vocab = {}
         with open(vocab_file, encoding="utf-8") as f:
             for i, line in enumerate(f):
@@ -52,6 +53,7 @@ class MOFTokenizerLite:
         self.sep_id = self.vocab["[SEP]"]
 
     def _tokenize(self, text):
+        """Tokens of a MOFid string (SMILES tokens, then topology and catenation)."""
         if "&&" not in text:
             raise ValueError(
                 f"missing '&&'. Expected the `<smiles>&&<topo>.catN` format: "
@@ -67,6 +69,7 @@ class MOFTokenizerLite:
 
     def encode(self, text, max_length=None, truncation=True,
                padding="max_length"):
+        """Token ids with start and end tokens, truncated and padded to max_length."""
         n = max_length or self.max_length
         ids = [self.vocab.get(t, self.unk_id) for t in self._tokenize(text)]
         ids = [self.cls_id] + ids + [self.sep_id]
@@ -78,6 +81,7 @@ class MOFTokenizerLite:
 
 
 def set_seed(seed: int):
+    """Seed Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -90,6 +94,7 @@ class MOFidDataset(Dataset):
 
     """MOFormer CSV split with structure ids."""
     def __init__(self, csv_path, id_map_path, split_name, tokenizer):
+        """MOFid strings, labels and ids of one set, tokenized once."""
         with open(csv_path, encoding="utf-8") as f:
             rows = [r for r in csv.reader(f) if r]
         self.mofid = [r[0] for r in rows]
@@ -108,15 +113,18 @@ class MOFidDataset(Dataset):
                              padding="max_length") for s in self.mofid])
 
     def __len__(self):
+        """Number of structures."""
         return len(self.label)
 
     def __getitem__(self, i):
+        """Token ids, label and id of one structure."""
         return (torch.LongTensor(self.tokens[i]),
                 int(self.label[i]),
                 self.ids[i])
 
 
 def collate(batch):
+    """Stack the token ids, labels and ids of a batch."""
     x = torch.stack([b[0] for b in batch])
     y = torch.LongTensor([b[1] for b in batch])
     ids = [b[2] for b in batch]
@@ -127,6 +135,7 @@ class MOFormerClassifier(nn.Module):
 
     """MOFormer backbone with a binary classification head."""
     def __init__(self, backbone, d_model=512, dropout=0.1):
+        """Pretrained MOFormer transformer with a prediction head on the first token."""
         super().__init__()
         self.transformer = backbone
         self.head = nn.Sequential(
@@ -137,6 +146,7 @@ class MOFormerClassifier(nn.Module):
         )
 
     def forward(self, x):
+        """Outputs of the head."""
         seq = self.transformer(x)
         z = seq[:, 0, :]
         return self.head(z)
@@ -408,6 +418,7 @@ def run(args, quiet=False):
 
 
 def get_parser():
+    """Command-line options."""
     p = argparse.ArgumentParser(
         description="Fine-tune MOFormer under the CMoNet protocol",
         formatter_class=argparse.RawTextHelpFormatter)

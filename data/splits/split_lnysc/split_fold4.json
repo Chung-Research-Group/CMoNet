@@ -1,12 +1,25 @@
 {
  "name": "split_lnysc",
- "note": "Grouped split (split_group) with Ln, Y and Sc structures removed from train, validation and test.",
- "group_file": "data/groups/groups_2676/split_assignment_new.csv",
+ "description": "The grouped split split_group with the structures containing Ln, Y or Sc removed from all three sets.",
+ "group_file": "data/groups/groups.csv",
  "n_structures": 2393,
  "fold": 4,
  "n_folds": 5,
- "ratio": "70:10:20 (original folds kept)",
- "source": "data/splits/split_group/cv5_folds/split_fold4.json",
+ "counts": {
+  "train": 1673,
+  "val": 229,
+  "test": 491
+ },
+ "removed": {
+  "train": 200,
+  "val": 38,
+  "test": 43
+ },
+ "hydrophilic": {
+  "train": 418,
+  "val": 51,
+  "test": 119
+ },
  "train": [
   "0000[AsCd][cds]3[ASR]1",
   "0000[Cd][bcu]3[ASR]1",
@@ -2405,20 +2418,5 @@
   "2024[Zn][crb]3[ASR]7",
   "2024[Zn][crb]3[ASR]8",
   "2024[Zn][crb]3[ASR]9"
- ],
- "counts": {
-  "train": 1673,
-  "val": 229,
-  "test": 491
- },
- "removed": {
-  "train": 200,
-  "val": 38,
-  "test": 43
- },
- "hydrophilic": {
-  "train": 418,
-  "val": 51,
-  "test": 119
- }
+ ]
 }

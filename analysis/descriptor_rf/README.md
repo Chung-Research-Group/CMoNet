@@ -1,6 +1,6 @@
 # descriptor_rf
 
-**Manuscript:** Table 1 (three descriptor RF rows), Section 3.1
+**Paper:** Table 1 (three descriptor RF rows), Tables S12 and S22, Section 3.1
 
 Random forest on 60 descriptors (6 Zeo++ pore descriptors, metal one-hot with an Ln/Y/Sc flag, element counts of the
 MOFid-v1 linker SMILES, topology one-hot; `benchmarks/wrappers/train_rf_reg.py`), alone and with statistics of the

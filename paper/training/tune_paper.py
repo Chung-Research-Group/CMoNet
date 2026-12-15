@@ -43,6 +43,7 @@ TARGET = {}
 
 
 def set_seed(seed):
+    """Seed Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -50,6 +51,7 @@ def set_seed(seed):
 
 
 def compute_auc(model, loader, device):
+    """Validation ROC-AUC per MOF (predicted log10 K_H averaged over the structures of a group and label)."""
     from sklearn.metrics import roc_auc_score
     model.eval()
     all_labels, all_probs, all_groups = [], [], []
@@ -199,6 +201,7 @@ FIXED_PARAMS = {
 
 
 def active_conditions(config):
+    """Which parts of the model are used (decides the hyperparameters to search)."""
     use_graph = bool(getattr(config, 'use_graph', True))
     use_grid = bool(config.use_grid)
     return {
@@ -238,6 +241,7 @@ def suggest_params(trial, config):
 
 
 def build_config(trial, args):
+    """Configuration of one trial with the sampled hyperparameters."""
     config = Config()
 
     config.use_grid = not args.no_grid
@@ -251,7 +255,6 @@ def build_config(trial, args):
     config.label_file = args.label_file
     config.graph_dir = args.graph_dir
     config.grid_dir = args.grid_dir
-    config.grid_format = args.grid_format
     config.norm_stats_file = args.norm_stats_file
     config.n_strong = args.n_strong
     config.n_weak = args.n_weak
@@ -267,6 +270,7 @@ def build_config(trial, args):
 
 
 def objective(trial):
+    """Validation ROC-AUC of one trial (with gradient accumulation when the batch does not fit in memory)."""
     args = objective.args
     config, chosen = build_config(trial, args)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -306,6 +310,7 @@ def objective(trial):
 
 
 def print_callback(study, trial):
+    """Print the result of a trial and the best value so far."""
     if trial.value is None:                                # FAIL (OOM) trial
         print(f"\nTrial {trial.number:03d} FAIL ({trial.state.name})"); return
     print(f"\nTrial {trial.number:03d} done")
@@ -315,6 +320,7 @@ def print_callback(study, trial):
 
 
 def main():
+    """Optuna study of the hyperparameters of one model variant on one split."""
     import argparse
     parser = argparse.ArgumentParser(
         description='CMoNet hyperparameter tuning.\n'
@@ -338,7 +344,6 @@ def main():
     parser.add_argument('--label_file', type=str, required=True)
     parser.add_argument('--graph_dir', type=str, required=True)
     parser.add_argument('--grid_dir', type=str, required=True)
-    parser.add_argument('--grid_format', type=str, default='fixed05', choices=['fixed05', 'legacy_npy'])
     parser.add_argument('--norm_stats_file', type=str, default='')
     parser.add_argument('--n_strong', type=int, default=1)
     parser.add_argument('--n_weak', type=int, default=1)
@@ -424,6 +429,7 @@ def main():
         _target = args.n_complete
         class _StopAtN:
             def __call__(self, st, tr):
+                """Stop the study when enough trials have completed."""
                 if sum(t.state.name == 'COMPLETE' for t in st.trials) >= _target:
                     st.stop()
         _stop_cb = [_StopAtN()]
@@ -490,7 +496,7 @@ def main():
         'optuna_version': optuna.__version__,
         'torch_version':  torch.__version__,
         'data': {k: getattr(args, k) for k in ('split_file', 'group_file', 'label_file',
-                                               'graph_dir', 'grid_dir', 'grid_format', 'norm_stats_file',
+                                               'graph_dir', 'grid_dir', 'norm_stats_file',
                                                'n_strong', 'n_weak', 'storage')},
     }
     with open(os.path.join(args.output, 'best_params.json'), 'w') as f:

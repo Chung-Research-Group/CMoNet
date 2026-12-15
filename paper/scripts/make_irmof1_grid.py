@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Electrostatic grids of IRMOF-1 for SI Figure S7, Scheme 1 and the TOC graphic.
+"""Electrostatic grid of IRMOF-1 for Figure S7, Scheme 1 and the TOC graphic.
 
-  python -I make_irmof1_grid.py <out.npz>          (CPU only)
+  python -I make_irmof1_grid.py <out.npz>          (CPU only, about a minute)
 
 IRMOF-1 (MOF-5) = CoRE MOF 2024 1999[Zn][pcu]3[ASR]2 (primitive rhombohedral cell, 106 atoms, PACMAN charges in the CIF;
-the CIF is app/examples/1999[Zn][pcu]3[ASR]2.cif).
-<out.npz>: potential on 30 x 30 x 30 points at (k+0.5)/30 (Ewald, alpha 0.25 A^-1, +-1 real-space images, automatic
-k-vectors, 0.75 A clamp; cmonet/features/grid_core.py); keys phi (27000, C order a, b, c), d (distance of each point to
-the nearest atom, periodic, A), lat, frac (atoms), q (charges), el (elements).
-<out>_fixed05.npz: the 0.5 A grid used by the models (data/inputs/grids, from download_data.sh), channel phi,
-with d for its points and the accessibility mask.
+the CIF is app/examples/1999[Zn][pcu]3[ASR]2.cif). The grid is made exactly as for the models
+(cmonet/features/grid_builder.py: 0.5 A spacing, 37 x 37 x 37 points, accessibility mask).
+<out.npz> keys:
+  lat (3, 3), frac (atoms, 3), q (charges), el (elements)   the structure
+  n (3,), phi (n1*n2*n3,)                                    grid shape and potential (V; 0 at inaccessible points)
+  accessible (n1*n2*n3,)                                     accessibility mask
+  d (n1*n2*n3,)                                              distance of each grid point to the nearest atom (A)
+Points are in C order of the fractional coordinates k / n_i.
 """
 import sys
 from pathlib import Path
@@ -18,14 +20,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'cmonet/features'))
+import grid_builder as B  # noqa: E402
 import grid_core as G  # noqa: E402
 
 CIF = ROOT / 'app/examples/1999[Zn][pcu]3[ASR]2.cif'
-GRID = ROOT / 'data/inputs/grids/1999[Zn][pcu]3[ASR]2.npz'
-OUT = Path(sys.argv[1])
 
 
 def nearest(frac_pts, frac_atoms, lat):
+    """Distance (A) from each fractional point to the nearest atom, over the 27 neighbouring periodic images."""
     sh = np.array([[i, j, k] for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)], float)
     out = np.empty(len(frac_pts))
     for s in range(0, len(frac_pts), 500):
@@ -34,21 +36,21 @@ def nearest(frac_pts, frac_atoms, lat):
     return out
 
 
-st, q = G.load_structure_and_charges(str(CIF))
-lat = np.asarray(st.lattice.matrix, float); frac = np.asarray(st.frac_coords, float) % 1.0
-el = np.array([s.specie.symbol for s in st])
-pts = G.legacy_fractional_grid_points(30).astype(float)
-phi = G.ewald_at_points(st, q, pts, G.EwaldGridConfig())[0][0]   # returns (out (4, N), info)
-d = nearest(pts, frac, lat)
-OUT.parent.mkdir(parents=True, exist_ok=True)
-np.savez_compressed(OUT, phi=phi, d=d, lat=lat, frac=frac, q=np.asarray(q, float), el=el,
-                    source=str(CIF), settings='EwaldGridConfig defaults (30^3, (k+0.5)/30, alpha 0.25, +-1, auto, 0.75 A)')
-print('atoms', len(st), 'net charge', float(np.sum(q)), 'phi mean/std', phi.mean(), phi.std(), 'd max', d.max())
+def main():
+    """Write the IRMOF-1 structure and grid."""
+    out = Path(sys.argv[1])
+    st, q = G.load_structure_and_charges(str(CIF))
+    lat = np.asarray(st.lattice.matrix, float)
+    frac = np.asarray(st.frac_coords, float) % 1.0
+    el = np.array([s.specie.symbol for s in st])
+    grid, acc, _ = B.build_one(str(CIF), None)
+    n = np.array(acc.shape)
+    pts = G.fixed_fractional_points(n)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out, lat=lat, frac=frac, q=np.asarray(q, float), el=el, n=n,
+                        phi=grid[0].ravel().astype(float), accessible=acc.ravel(), d=nearest(pts, frac, lat))
+    print('atoms', len(st), 'net charge', float(np.sum(q)), 'grid', n.tolist(), 'accessible share', acc.mean())
 
-g = np.load(GRID)
-n = g['n']; acc = g['accessible'].ravel()
-ii = np.stack(np.meshgrid(*[np.arange(k) / k for k in n], indexing='ij'), -1).reshape(-1, 3)
-assert np.allclose(g['lattice'], lat, atol=1e-3), 'grid lattice differs from the CIF lattice'
-np.savez_compressed(OUT.with_name(OUT.stem + '_fixed05.npz'), phi=g['grid'][0].ravel().astype(float), d=nearest(ii, frac, lat),
-                    accessible=acc, n=n, lat=lat, source=str(GRID))
-print('fixed05 grid', n.tolist(), 'accessible share', acc.mean())
+
+if __name__ == '__main__':
+    main()

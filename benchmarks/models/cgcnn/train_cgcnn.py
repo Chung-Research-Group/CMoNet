@@ -54,6 +54,7 @@ class CachedCIFData(CIFData):
     """
 
     def __init__(self, root_dir, cache_dir, **kw):
+        """CGCNN data set that reads stored neighbour lists instead of the CIF files."""
         super().__init__(root_dir, **kw)
         self.cache_dir = Path(cache_dir)
         meta_path = self.cache_dir / "meta.json"
@@ -79,6 +80,7 @@ class CachedCIFData(CIFData):
         self._lut = lut
 
     def __getitem__(self, idx):
+        """Inputs, target and id of one structure."""
         cif_id, target = self.id_prop_data[idx]
         d = np.load(self.cache_dir / f"{cif_id}.npz")
         atom_fea = torch.Tensor(self._lut[d["atomic_numbers"]])
@@ -92,6 +94,7 @@ class CachedCIFData(CIFData):
 # 1. reproducibility
 # ════════════════════════════════════════════════════════════════
 def set_seed(seed: int):
+    """Seed Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -131,6 +134,7 @@ def group_weights(ids, labels, groups):
 # 3. metrics (same definitions as CMoNet)
 # ════════════════════════════════════════════════════════════════
 def per_class(y_true, y_pred, prefix=""):
+    """Precision, recall and F1-score of each class."""
     out = {}
     for cls, name in ((0, "weak"), (1, "strong")):
         out[f"{prefix}precision_{name}"] = float(
@@ -211,6 +215,7 @@ def build(args, dataset, device):
 
 
 def run(args, quiet=False):
+    """Train CGCNN on one split and evaluate it."""
     set_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -403,6 +408,7 @@ def run(args, quiet=False):
 
 
 def get_parser():
+    """Command-line options."""
     p = argparse.ArgumentParser(
         description="Train stock CGCNN under the CMoNet protocol",
         formatter_class=argparse.RawTextHelpFormatter)
@@ -414,7 +420,7 @@ def get_parser():
     p.add_argument("--split_file",
                    default="data/splits/split_group/cv5_folds/split_fold0.json")
     p.add_argument("--group_file",
-                   default="data/groups/groups_2676/split_assignment_new.csv")
+                   default="data/groups/groups.csv")
     p.add_argument("--result_dir", default="results")
     p.add_argument("--graph_cache", default=None,
                    help="cache folder made by cache_graphs.py (much faster: the CIFs are not parsed again)")

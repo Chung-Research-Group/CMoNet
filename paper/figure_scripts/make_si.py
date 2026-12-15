@@ -1,9 +1,8 @@
-"""Supporting Information Figures S1-S8 (same style as the main figures).
+"""Figures S1 and S3-S8 of the Supporting Information (Figure S2: fig_roc_threshold.py).
 
-Inputs (placed in figbuild/data/ by paper/scripts/prep_figure_inputs.py): structure table with K_H, labels
-and descriptors, duplicate groups and the five grouped splits, UMAP coordinates, confusion counts, test metrics
-per run (grouped and ungrouped splits), and data/irmof1/irmof1_grid.npz (IRMOF-1 CoRE CIF with PACMAN charges; Ewald grid re-implemented with
-the settings of generate_grids.py).
+Inputs (placed in the build folder data/ by paper/scripts/prepare_inputs.py): structure table with K_H, labels and
+descriptors, duplicate groups and the five grouped splits, confusion counts, test metrics per run (grouped and
+ungrouped splits), and data/irmof1_grid.npz (IRMOF-1 with its 0.5 A grid, paper/scripts/make_irmof1_grid.py).
 Evaluation units ("MOFs") are (duplicate group, class) pairs of the test structures, as in the evaluation code.
 """
 import json
@@ -21,19 +20,20 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
 D = pd.read_csv("data/dataset/fig_data_slim.csv")
-A = pd.read_csv("data/splits/split_assignment_new.csv", usecols=["coreid", "group_id"])
+A = pd.read_csv("data/groups.csv", usecols=["coreid", "group_id"])
 D = D.merge(A, on="coreid", validate="one_to_one")
 D["unit"] = D.group_id.astype(str) + "_" + D.KH_Label.astype(str)
 D["w"] = 1.0 / D.groupby("unit").coreid.transform("size")          # weight so that each MOF counts once
 FOLD = {}
 for k in range(5):
-    for c in json.load(open(f"data/splits/group/split_fold{k}.json"))["test"]:
+    for c in json.load(open(f"data/splits/split_fold{k}.json"))["test"]:
         FOLD[c] = k + 1
 D["fold"] = D.coreid.map(FOLD)
 CLASS_LEG = [Patch(facecolor=PHOBIC, label="Hydrophobic"), Patch(facecolor=PHILIC, label="Hydrophilic")]
 
 
 def s1():
+    """Figure S1: class composition of the data set and of the test sets of the five folds."""
     fig = plt.figure(figsize=(W2, 1.95))
     out = {}
     for i, (level, title) in enumerate((("structure", "Structures"), ("unit", "MOFs (evaluation units)"))):
@@ -65,30 +65,8 @@ def s1():
     return out
 
 
-def s2():
-    u = pd.read_csv("data/umap_coordinates.csv")
-    fig = plt.figure(figsize=(W2, 2.9))
-    FOLDC = {1: "#E69F00", 2: "#56B4E9", 3: "#009E73", 4: "#CC79A7", 5: "#0072B2"}
-    idx = np.random.default_rng(42).permutation(len(u))
-    for i in range(2):
-        ax = axes_in(fig, 0.30 + i * 3.25, 0.30, 2.9, 2.45)
-        col = (np.where(u.KH_Label.values[idx] == 1, PHILIC, PHOBIC) if i == 0
-               else [FOLDC[f] for f in u.fold.values[idx]])
-        ax.scatter(u.umap1.values[idx], u.umap2.values[idx], s=1.6, c=col, alpha=0.8, linewidths=0,
-                   rasterized=True)
-        for s in ax.spines.values():
-            s.set_visible(True); s.set_linewidth(0.6)
-        ax.set_xticks([]); ax.set_yticks([])
-        ax.set_xlabel("UMAP 1"); ax.set_ylabel("UMAP 2")
-        h = ([Line2D([], [], marker="o", ls="", ms=3.5, color=c, label=l) for c, l in
-              ((PHOBIC, "Hydrophobic"), (PHILIC, "Hydrophilic"))] if i == 0 else
-             [Line2D([], [], marker="o", ls="", ms=3.5, color=FOLDC[f], label=f"Fold {f}") for f in FOLDC])
-        ax.legend(handles=h, loc="upper left", handletextpad=0.1)
-    letter_at(fig, 0.02, 2.88, "a"); letter_at(fig, 3.27, 2.88, "b")
-    save(fig, "FigureS2")
-
-
 def s3():
+    """Figure S3: distributions of the pore descriptors of the two classes."""
     F = [("LCD (Å)", "Largest cavity diameter (Å)", (0, 25), False),
          ("PLD (Å)", "Pore limiting diameter (Å)", (0, 20), False),
          ("Density (g/cm3)", "Density (g cm$^{-3}$)", (0, 3), False),
@@ -121,6 +99,7 @@ def s3():
 
 
 def s4():
+    """Figure S4: metals and topologies of the two classes."""
     M = pd.read_csv("data/dataset/fig1_data.csv", usecols=["coreid", "Metal Types", "topology(SingleNodes)"])
     X = D.merge(M, on="coreid")
     fig = plt.figure(figsize=(W2, 3.5))
@@ -157,6 +136,7 @@ CC = pd.read_csv("data/confusion_counts.csv").set_index("model")
 
 
 def cm_grid(models, ncol, name, side=1.45):
+    """Confusion matrices of the given models (Figures S5, S6)."""
     nrow = int(np.ceil(len(models) / ncol))
     spare = nrow * ncol > len(models)
     left, gapx, gapy, top, bottom, right = 0.70, 0.22, 0.78, 0.48, 0.45, (0.25 if spare else 0.70)
@@ -202,7 +182,49 @@ def cm_grid(models, ncol, name, side=1.45):
 
 
 def s7():
-    R = pd.read_csv("data/nested_per_run.csv").groupby(["model", "fold"])[["acc", "f1w", "auc"]].mean()
+    """Figure S7: standardized potential of IRMOF-1 on one plane of its 0.5 A grid, and the cumulative share of grid
+    points and of the variance of the potential against the distance to the nearest atom."""
+    G = np.load("data/irmof1_grid.npz")
+    phi, d, n = G["phi"], G["d"], int(G["n"][0])     # inaccessible points are 0, as stored
+    z = (phi - phi.mean()) / phi.std()
+    k = int(np.argmax([(np.abs(z.reshape(n, n, n)[:, :, i]) > 0.5).mean() for i in range(n)]))   # plane with the largest share of |z| > 0.5
+    fig = plt.figure(figsize=(W2, 2.3))
+    ax = axes_in(fig, 0.35, 0.35, 1.75, 1.75)
+    img = ax.imshow(np.clip(z.reshape(n, n, n)[:, :, k].T, -3, 3), cmap="RdBu_r", vmin=-3, vmax=3,
+                    origin="lower", interpolation="nearest")
+    ax.set_xticks([]); ax.set_yticks([])
+    for s in ax.spines.values():
+        s.set_visible(True); s.set_linewidth(0.6)
+    ax.set_xlabel("grid index along a"); ax.set_ylabel("grid index along b")
+    cax = axes_in(fig, 2.15, 0.35, 0.07, 1.75)
+    cb = fig.colorbar(img, cax=cax, ticks=[-3, 0, 3])
+    cb.outline.set_linewidth(0.5); cb.ax.tick_params(labelsize=6.5, width=0.5, length=2)
+    cb.set_label("standardized $\\phi$", fontsize=7, labelpad=6)
+    ax2 = axes_in(fig, 3.25, 0.40, 3.0, 1.70)
+    order = np.argsort(d)
+    dv = (phi - phi.mean()) ** 2
+    cum_var = np.cumsum(dv[order]) / dv.sum()
+    cum_pts = np.arange(1, len(d) + 1) / len(d)
+    ax2.plot(d[order], cum_var, color=PHILIC, lw=1.4, label="share of $\\phi$ variance")
+    ax2.plot(d[order], cum_pts, color=MUTED, lw=1.2, ls=(0, (3, 2)), label="share of grid points")
+    for x in (1.5, 3.0):
+        ax2.axvline(x, color=GRID, lw=0.6, zorder=0)
+    v15, p15 = cum_var[np.searchsorted(d[order], 1.5)], cum_pts[np.searchsorted(d[order], 1.5)]
+    ax2.plot([1.5, 1.5], [p15, v15], ls="", marker="o", ms=3.2, mfc="white", mec=INK, mew=0.7, zorder=4)
+    ax2.text(5.0, 0.42, f"Within 1.5 Å of an atom:\n{100 * p15:.1f}% of grid points,\n{100 * v15:.2f}% of the variance",
+             fontsize=6.8, color=INK, ha="left", va="center", linespacing=1.25)
+    ax2.set_xlim(0, max(6.0, d.max())); ax2.set_ylim(0, 1.02)
+    ax2.set_xlabel("Distance to the nearest atom (Å)")
+    ax2.set_ylabel("Cumulative share")
+    ax2.legend(loc="lower right")
+    letter_at(fig, 0.02, 2.28, "a"); letter_at(fig, 2.75, 2.28, "b")
+    save(fig, "FigureS7")
+    return dict(slice=k, pts_15=round(p15, 3), var_15=round(v15, 3), far3=round(float((d > 3).mean()), 3))
+
+
+def s8():
+    """Figure S8: accuracy, weighted F1-score and ROC-AUC under the grouped and the ungrouped splits."""
+    R = pd.read_csv("data/grouped_cv_per_run.csv").groupby(["model", "fold"])[["acc", "f1w", "auc"]].mean()
     U = pd.read_csv("data/ungrouped_material_runs.csv").groupby(["model", "fold"])[
         ["accuracy_material", "f1_weighted_material", "roc_auc_material"]].mean()
     U.columns = ["acc", "f1w", "auc"]
@@ -226,54 +248,15 @@ def s7():
          Line2D([], [], marker="s", ls="", ms=3.8, color=UNGROUP, label="Ungrouped split")]
     fig.legend(handles=h, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0))
     letter_at(fig, 0.02, 1.95, "a"); letter_at(fig, 2.17, 1.95, "b"); letter_at(fig, 4.32, 1.95, "c")
-    save(fig, "FigureS7")
-
-
-def s8():
-    G = np.load("data/irmof1/irmof1_grid.npz")
-    phi, d = G["phi"], G["d"]
-    z = (phi - phi.mean()) / phi.std()
-    k = 28  # slice with the largest share of |z| > 0.5
-    fig = plt.figure(figsize=(W2, 2.3))
-    ax = axes_in(fig, 0.35, 0.35, 1.75, 1.75)
-    img = ax.imshow(np.clip(z.reshape(30, 30, 30)[:, :, k].T, -3, 3), cmap="RdBu_r", vmin=-3, vmax=3,
-                    origin="lower", interpolation="nearest")
-    ax.set_xticks([]); ax.set_yticks([])
-    for s in ax.spines.values():
-        s.set_visible(True); s.set_linewidth(0.6)
-    ax.set_xlabel("grid index along a"); ax.set_ylabel("grid index along b")
-    cax = axes_in(fig, 2.15, 0.35, 0.07, 1.75)
-    cb = fig.colorbar(img, cax=cax, ticks=[-3, 0, 3])
-    cb.outline.set_linewidth(0.5); cb.ax.tick_params(labelsize=6.5, width=0.5, length=2)
-    cb.set_label("standardized $\\phi$", fontsize=7, labelpad=6)
-    ax2 = axes_in(fig, 3.25, 0.40, 3.0, 1.70)
-    order = np.argsort(d)
-    dv = (phi - phi.mean()) ** 2
-    cum_var = np.cumsum(dv[order]) / dv.sum()
-    cum_pts = np.arange(1, len(d) + 1) / len(d)
-    ax2.plot(d[order], cum_var, color=PHILIC, lw=1.4, label="share of $\\phi$ variance")
-    ax2.plot(d[order], cum_pts, color=MUTED, lw=1.2, ls=(0, (3, 2)), label="share of grid points")
-    for x in (1.5, 3.0):
-        ax2.axvline(x, color=GRID, lw=0.6, zorder=0)
-    v15, p15 = cum_var[np.searchsorted(d[order], 1.5)], cum_pts[np.searchsorted(d[order], 1.5)]
-    ax2.plot([1.5, 1.5], [p15, v15], ls="", marker="o", ms=3.2, mfc="white", mec=INK, mew=0.7, zorder=4)
-    ax2.text(5.0, 0.42, f"Within 1.5 Å of an atom:\n{100 * p15:.0f}% of grid points,\n{100 * v15:.0f}% of the variance",
-             fontsize=6.8, color=INK, ha="left", va="center", linespacing=1.25)
-    ax2.set_xlim(0, max(6.0, d.max())); ax2.set_ylim(0, 1.02)
-    ax2.set_xlabel("Distance to the nearest atom (Å)")
-    ax2.set_ylabel("Cumulative share")
-    ax2.legend(loc="lower right")
-    letter_at(fig, 0.02, 2.28, "a"); letter_at(fig, 2.75, 2.28, "b")
     save(fig, "FigureS8")
-    return dict(slice=k, pts_15=round(p15, 3), var_15=round(v15, 3), far3=round(float((d > 3).mean()), 3))
 
 
 if __name__ == "__main__":
     print("S1", s1())
-    s2(); s3()
+    s3()
     print("S4", {k: list(v.items())[:4] for k, v in s4().items()})
     cm_grid(["CMoNet (GCCA)", "CMoNet (Mean)", "CMoNet (Gate)", "PMTransformer", "CGCNN", "MOFormer"], 3, "FigureS5")
     cm_grid(["CMoNet (GCCA)", "w/o volume", "w/o charge", "w/o grid", "Graph only", "Graph only w/o charge",
              "w/o graph", "Grid only"], 3, "FigureS6")
-    s7()
-    print("S8", s8())
+    print("S7", s7())
+    s8()

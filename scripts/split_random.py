@@ -13,6 +13,7 @@ from sklearn.model_selection import train_test_split
 
 
 def main():
+    """Write a random split stratified by class."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--labels", required=True, help="label CSV: id column and log10 K_H column")
     p.add_argument("--target_col", default=None, help="log10 K_H column (default: first column after the id)")

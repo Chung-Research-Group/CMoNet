@@ -13,6 +13,7 @@ from data.dataset import load_split, ids_sha256   # noqa: E402
 
 
 def moments(path):
+    """Number of accessible points, channel means and sums of squared deviations of one grid file."""
     z = np.load(path)
     v = z['grid'][:, z['accessible']].astype(np.float64)      # (4, n_acc)
     n = v.shape[1]
@@ -23,6 +24,7 @@ def moments(path):
 
 
 def combine(items):
+    """Pool per-structure moments into the mean and standard deviation of each channel (parallel algorithm)."""
     N, M, S = 0, np.zeros(4), np.zeros(4)
     for n, m, s in items:
         if n == 0:
@@ -36,6 +38,7 @@ def combine(items):
 
 
 def main():
+    """Write the grid statistics of the training structures of every split."""
     ap = argparse.ArgumentParser()
     ap.add_argument('--grid_dir', required=True)
     ap.add_argument('--split_root', required=True, help='.../data/splits')

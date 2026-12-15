@@ -1,9 +1,12 @@
 # duplicate_label_effects
 
-**Manuscript:** Table S20 (duplicates and opposite labels)
+**Paper:** Table S19 (top)
 
-Prediction changes of MOFs with duplicates of the same or the opposite label.
+Test MOFs of the ungrouped splits that have duplicate structures in the training or validation set, grouped by the
+labels of these duplicates (all the same as the MOF, mixed, all opposite): accuracy under the grouped and the ungrouped
+split and the number of MOFs whose prediction changed from wrong to correct and from correct to wrong.
 
 Files:
-- `transitions.csv`
-- `units.csv`
+- `transitions.csv`: per model and duplicate type: number of MOFs, accuracy under both splits, the four transitions
+- `units.csv`: one row per MOF and model: score under the ungrouped (`score_u`) and the grouped split (`score_g`), the
+  labels of its duplicates, and whether each prediction is correct

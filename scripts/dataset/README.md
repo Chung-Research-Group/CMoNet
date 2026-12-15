@@ -13,7 +13,6 @@ its own (`--help`).
 | 4 | `step4_formula.py` | reduced formula |
 | 5 | `step5_groups.py` | duplicate groups (metal, linker or formula, topology) |
 | 6 | `step6_splits.py` | grouped 5-fold splits (70:10:20) |
-| 6b | `step6b_extend_splits.py` | the folds of the paper (extends the folds of the earlier data set; see below) |
 | 7 | `scripts/generate_graphs.py`, `scripts/generate_grids.py` | crystal graphs and electrostatic grids |
 
 ## Inputs
@@ -21,7 +20,7 @@ its own (`--help`).
 | File | Content | Source |
 |---|---|---|
 | `ASR_data.csv` | CoRE MOF 2024 table of the all-solvent-removed (ASR) structures: `coreid`, `refcode`, `Metal Types`, `Has OMS`, `mofid-v1`, `mofid-v2`, `KH_Classes`, ... (8,856 rows; the public release holds the Supporting-Information subset) | CoRE MOF 2024 |
-| `ASR_water.csv` | water Henry's constants (`coreid`, `K_H(mmol/g) Pa)`); a copy is in `data/dataset_earlier/raw/` | CoRE MOF 2024 |
+| `ASR_water.csv` | water Henry's constants (`coreid`, `K_H(mmol/g) Pa)`); a copy is in `data/raw/` | CoRE MOF 2024 |
 | `checkers/<MOSAEC, MOFChecker, Chen-Manz, MOFClassifier>/CoREMOF_v8.csv` | per-structure results of the structure checkers | CoRE MOF 2024 team (not included here) |
 | `CoREMOF2024DB/` | the unpacked database; CIF files with PACMAN charges | CoRE MOF 2024 |
 
@@ -43,40 +42,24 @@ of PyTorch, pymatgen and scikit-learn); Julia 1.11 with CrystalNets 1.2.0 (`envi
   strong_high_loading, superstrong, superstrong_high_loading; hydrophobic = weak, weak_KH, superweak; none, unknown,
   KH_1 and eq_none are removed. For all 2,674 structures the label equals log<sub>10</sub> K<sub>H</sub> > −3.
 - **Open metal sites**: structures with `Has OMS = Yes` are removed (2,458 of 5,132 labelled structures).
-- **Duplicate groups** and **splits**: docstrings of `step5_groups.py`, `step6_splits.py` and `step6b_extend_splits.py`.
+- **Duplicate groups** and **splits**: docstrings of `step5_groups.py` and `step6_splits.py`.
 
-## Reproducing the data of the paper
-
-The paper data were built in two stages: first an earlier data set (2,611 structures; MOFClassifier scores taken from
-the MOFClassifier file of the checker results), then the final data set (2,674 structures; MOFClassifier scores
-computed on the CIF files, step 1), whose folds keep the folds of the 2,609 structures that are in both.
-
-```bash
-# earlier data set (2,611) and its folds
-python scripts/dataset/step2_filter.py --asr core/ASR_data.csv --water core/ASR_water.csv --checkers core/checkers \
-    --mofclassifier core/checkers/MOFClassifier/CoREMOF_v8.csv --outdir work/earlier
-python scripts/dataset/step5_groups.py --table work/earlier/ASR_data_without_error_unlabeled_OMS.csv \
-    --topology 'work/topology/out_*.tsv' --formula work/formula.csv --out work/earlier/groups.csv
-python scripts/dataset/step6_splits.py --groups work/earlier/groups.csv --outdir work/earlier/splits
-# final data set (2,674): steps 0-5 of build_dataset.sh, then
-python scripts/dataset/step6b_extend_splits.py --groups work/groups.csv --previous work/earlier/splits \
-    --previous_811 data/splits/earlier/split_8_1_1/split_assignment.csv --outdir work/splits_paper
-```
-
-Topology and formula must cover the structures of both data sets (run steps 3 and 4 on the union of their ids).
+## Comparison with the stored data
 
 Checked against the stored data (`data/`), with the database files of the CoRE MOF 2024 team:
 
 | Output | Compared with | Result |
 |---|---|---|
-| step 1 on 6 example CIFs (MOFClassifier 0.1.2, `core` model) | `data/filtered/dataset/mofclassifier_direct_scores.csv` | equal to 1e-8 |
+| step 1 on 20 example CIFs (MOFClassifier 0.1.2, `core` model) | `data/filtered/dataset/mofclassifier_scores.csv` | equal to 1e-8 |
 | step 2 with the stored step 1 scores | `data/filtered/dataset/*.csv`, `data/labels.csv`, `data/target.csv` | identical (2,674 structures) |
-| step 2 with the checker-file MOFClassifier scores | the 2,611 structures of the earlier data set | identical |
-| step 4 on the 20 example CIFs | stored reduced formulas | identical |
-| step 5 with the stored topologies and formulas | `data/groups/groups_2676/` (2,674 structures), `data/groups/earlier/groups/` (2,611) | identical groups |
-| step 6 on the earlier data set | `data/splits/earlier/group/` | identical folds |
-| step 6b | `data/splits/split_group/cv5_folds/`, `split_8_1_1/` | identical folds |
+| step 4 on the 20 example CIFs | reduced formulas in `data/groups/groups.csv` | identical |
+| step 5 with the stored topologies and formulas | `data/groups/groups.csv` | identical groups |
 
-Not run here: step 3 (CrystalNets; the stored outputs are in `data/groups/earlier/crystalnets_singlenodes/` and
-`data/groups/cn_65/`), and steps 0 and 1 on the full database. The 8:1:1 split of the earlier data set
-(`data/splits/earlier/split_8_1_1/`) is an input of step 6b and is not rebuilt.
+Not run here: step 3 (CrystalNets; its result is the `topology_sn` column of `data/groups/groups.csv`), and steps 0 and 1
+on the full database.
+
+The folds of the paper (`data/splits/split_group/cv5_folds/`) were made with the procedure of step 6 before the data
+set reached its final 2,674 structures, and then extended: the structures already present kept their fold, and each
+added structure joined the fold of its duplicate group, or a fold chosen to keep the class balance when its group was
+new. Step 6 on the final data set gives folds with the same rules but a different assignment; to compare with the
+paper, use the stored folds.

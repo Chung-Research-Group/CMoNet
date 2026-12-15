@@ -17,6 +17,7 @@ CIF_DIR = None
 
 
 def formula(cid):
+    """Reduced formula and number of atoms of one structure."""
     warnings.filterwarnings('ignore')
     from pymatgen.core import Structure
     try:
@@ -27,11 +28,13 @@ def formula(cid):
 
 
 def init(d):
+    """Set the CIF folder in a worker process."""
     global CIF_DIR
     CIF_DIR = Path(d)
 
 
 def main():
+    """Reduced formula of every structure."""
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--cif_dir', required=True)
     p.add_argument('--ids', default=None)

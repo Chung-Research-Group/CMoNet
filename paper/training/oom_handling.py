@@ -17,11 +17,13 @@ class OOMTrial(Exception):
 
 
 def is_oom(e):
+    """True if the exception is a GPU out-of-memory error."""
     s = f'{type(e).__name__}: {e}'.lower()
     return 'out of memory' in s or 'outofmemory' in s or 'cuda error: out of memory' in s or 'cudnn_status_alloc_failed' in s
 
 
 def record(output, trial_number, params, e):
+    """Record a trial that ran out of GPU memory."""
     p = Path(output) / 'oom_trials.json'
     d = json.loads(p.read_text()) if p.exists() else []
     d.append(dict(trial=trial_number, params=params, error=f'{type(e).__name__}: {str(e)[:300]}')); p.write_text(json.dumps(d, indent=1))
@@ -34,4 +36,5 @@ def record(output, trial_number, params, e):
 
 
 def remaining(study, n_trials):
+    """Trials still to run."""
     return max(0, n_trials - len(study.trials))

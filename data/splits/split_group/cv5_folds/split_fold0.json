@@ -1,12 +1,10 @@
 {
  "name": "split_group",
- "note": "Grouped 5-fold split of the 2,674 structures. The 2,609 structures of the original data set keep their assignment; each of the 65 added structures joins the fold of its CrystalNets group, or is assigned class-balanced (seed 42) when its group is new (split_group/assignment_65.csv).",
- "group_file": "data/groups/groups_2676/split_assignment_new.csv",
+ "description": "Grouped 5-fold split of the 2,674 structures (duplicate groups in data/groups/groups.csv; 70:10:20).",
+ "group_file": "data/groups/groups.csv",
  "n_structures": 2674,
  "fold": 0,
  "n_folds": 5,
- "ratio": "70:10:20 (original folds kept)",
- "source": "data/splits/earlier/group/split_fold0.json",
  "counts": {
   "train": 1873,
   "val": 266,

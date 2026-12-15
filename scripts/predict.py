@@ -31,6 +31,7 @@ DEFAULT_RUNS = 'results/runs/regression/group/best_gcca_f*_s*'
 
 
 def main():
+    """Predict with the given (or the 15 final) models and optionally evaluate."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--graph_dir', required=True)
     p.add_argument('--grid_dir', required=True)

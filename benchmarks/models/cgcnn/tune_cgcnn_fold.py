@@ -42,6 +42,7 @@ def make_args(base, trial):
 
 
 def main() -> int:
+    """Optuna study of the CGCNN hyperparameters on one split."""
     p = argparse.ArgumentParser(
         description="Optuna tuning for CGCNN under the CMoNet protocol",
         formatter_class=argparse.RawTextHelpFormatter)
@@ -107,6 +108,7 @@ def main() -> int:
     trials_log = []
 
     def objective(trial):
+        """Validation ROC-AUC of one trial."""
         a, chosen = make_args(base, trial)
         a.run_name = f"trial_{trial.number:03d}"
         try:

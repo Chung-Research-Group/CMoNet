@@ -39,6 +39,7 @@ def patch_aux_loss(pred: torch.Tensor, target: torch.Tensor, mask: torch.Tensor)
 
 class ClassificationHead(nn.Module):
     def __init__(self, embed_dim: int, n_classes: int = 2, dropout: float = 0.1):
+        """Two-layer MLP from the fused vector to the outputs."""
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(embed_dim, embed_dim),
@@ -48,12 +49,14 @@ class ClassificationHead(nn.Module):
         )
 
     def forward(self, x):
+        """Outputs of the head."""
         return self.net(x)
 
 
 class GraphElectrostaticModel(nn.Module):
     """CMoNet with gate / gcca / none (mean) grid pooling."""
     def __init__(self, config):
+        """Graph encoder, grid encoder, volume projection, pooling of the grid tokens and the head, as set in config."""
         super().__init__()
         self.config = config
         self.use_graph = bool(getattr(config, 'use_graph', True))
@@ -217,6 +220,7 @@ class GraphElectrostaticModel(nn.Module):
 
     def forward(self, atom_fea, charges, nbr_fea, nbr_fea_idx, crystal_atom_idx, grid, volume, token_mask=None,
                 return_aux=False, return_attention=False):
+        """Predicted target (and, on request, auxiliary outputs and attention weights) of a batch."""
         encoded = self.encode(atom_fea, charges, nbr_fea, nbr_fea_idx, crystal_atom_idx, grid, volume, token_mask)
         logits = self.classifier(encoded['latent'])
         if not return_aux and not return_attention:

@@ -9,7 +9,7 @@
   "args": {
     "run_name": "moformer_f0_s22",
     "data_dir": "data/inputs/bench/moformer/fold0",
-    "group_file": "data/groups/groups_2676/split_assignment_new.csv",
+    "group_file": "data/groups/groups.csv",
     "result_dir": "results/runs/regression/moformer",
     "vocab_path": "MOFormer/tokenizer/vocab_full.txt",
     "pretrained": "MOFormer/ckpt/pretraining/model_transformer_14.pth",

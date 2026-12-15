@@ -7,10 +7,10 @@ test set once; of the remaining structures, the first of 8 StratifiedGroupKFold 
   python scripts/dataset/step6_splits.py --groups work/groups.csv --outdir work/splits
 
 Writes split_fold{0..4}.json (train, val, test ids; input of scripts/train.py --split_file).
-The folds of the paper (data/splits/split_group/cv5_folds) were made with this rule on the earlier 2,611-structure
-data set; the 65 structures added later joined the fold of their group (or a class-balanced fold when the group was
-new), and the 2 removed structures were dropped, so that the first 2,609 structures kept their folds. Run on the
-2,674 structures, this script gives a valid grouped split, but not the same folds.
+The folds of the paper (data/splits/split_group/cv5_folds) were made with this rule before the data set reached its
+final 2,674 structures and then extended (structures added later joined the fold of their duplicate group, or a fold
+chosen to keep the class balance); run on the final data set, this script gives folds with the same rules but a
+different assignment.
 """
 import argparse
 import json
@@ -22,6 +22,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 
 def main():
+    """Grouped, class-stratified 5-fold splits with a validation set."""
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--groups', required=True, help='step 5 output (coreid, group_id, KH_Label_binary)')
     p.add_argument('--label_col', default='KH_Label_binary')

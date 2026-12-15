@@ -1,1 +1,0 @@
-CGCNN: excluded from the table because tuning stopped before 100 finished trials: split 3: 37 COMPLETE / 283 FAIL (CUDA out of memory); split 5: 26 COMPLETE / 294 FAIL (CUDA out of memory)

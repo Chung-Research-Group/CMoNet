@@ -1,9 +1,10 @@
 # moformer_unhandled_units
 
-**Manuscript:** Section 2.5 / Table 1 caption (MOFs without MOFid)
+**Paper:** Section 3.2 (test MOFs that MOFormer could not process)
 
-Test evaluation units that MOFormer cannot process and their MOFid overlap.
+For the test MOFs that MOFormer cannot process (no MOFid could be generated), whether the same MOFid (complete string, or
+linker SMILES only) occurs in the training or validation set, where a second version of the MOFid (MOFid-v2) exists.
 
 Files:
-- `moformer_unhandled_summary.csv`
-- `moformer_unhandled_units.csv`
+- `moformer_unhandled_units.csv`: one row per such MOF and split
+- `moformer_unhandled_summary.csv`: counts per split

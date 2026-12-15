@@ -1,11 +1,13 @@
 # prefilter_cost
 
-**Manuscript:** Section 3.2 (saved simulation time 1.8 / 2.4; Spearman 0.77)
+**Paper:** Table S20 (Widom insertion time of the discarded MOFs), Section 3.5
 
-Screening savings weighted by the Widom time of each MOF.
+Share of the Widom insertion time that the screening of Table S20 would save. Each test MOF is weighted by the median
+time to a relative error of 10% of the 30 structures of Table S21 in its log<sub>10</sub> K<sub>H</sub> bin.
 
 Files:
-- `bin_median_time.csv`
-- `prefilter_time_weighted_per_run.csv`
-- `prefilter_time_weighted_summary.csv`
-- `spearman_widom_vs_logKH.csv`
+- `bin_median_time.csv`: median time (s) and number of the 30 structures in each log<sub>10</sub> K<sub>H</sub> bin
+- `spearman_widom_vs_logKH.csv`: Spearman correlation between this time and log<sub>10</sub> K<sub>H</sub>
+- `prefilter_time_weighted_per_run.csv`: share of the test MOFs discarded and share of their time, per run and target
+  hydrophobic recall
+- `prefilter_time_weighted_summary.csv`: mean and SD over the 15 runs

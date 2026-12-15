@@ -38,6 +38,7 @@ FIXED_PARAMS = {'charge_embed_dim': 16}
 
 
 def suggest(trial, config):
+    """Draw the hyperparameters of one trial into config."""
     cond = {'graph': config.use_graph, 'grid': config.use_grid,
             'gcca': config.use_grid and config.use_graph and config.fusion_type == 'gcca'}
     chosen = {}
@@ -57,6 +58,7 @@ def suggest(trial, config):
 
 
 def main():
+    """Optuna study of the hyperparameters on one split."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--output', required=True)
     p.add_argument('--n_trials', type=int, default=100)
@@ -79,6 +81,7 @@ def main():
     device = torch.device(a.device)
 
     def objective(trial):
+        """Best validation score of one trial."""
         config = E.new_config(a)
         params = suggest(trial, config)
         E.set_seed(a.seed)

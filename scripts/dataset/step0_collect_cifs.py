@@ -18,6 +18,7 @@ import pandas as pd
 
 
 def main():
+    """Copy the CIF file of every ASR structure to <coreid>.cif."""
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--asr', required=True)
     p.add_argument('--core_dir', required=True)

@@ -22,6 +22,7 @@ import torch  # noqa: E402
 
 
 def main():
+    """Train one run and evaluate it on the test set of the split."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--run_name', required=True)
     p.add_argument('--result_dir', default='results/train')

@@ -8,6 +8,7 @@ class GraphConvLayer(nn.Module):
     """Gated graph convolution with charge embedding."""
     def __init__(self, atom_fea_len: int, nbr_fea_len: int, charge_embed_dim: int = 16,
                  use_charge_embedding: bool = True):
+        """Gated graph convolution (CGCNN) whose messages can include the charge embeddings of both atoms."""
         super().__init__()
         self.use_charge_embedding = use_charge_embedding
         msg_in = atom_fea_len * 2 + nbr_fea_len
@@ -22,6 +23,7 @@ class GraphConvLayer(nn.Module):
         self.softplus2 = nn.Softplus()
 
     def forward(self, atom_fea, charge_emb, nbr_fea, nbr_fea_idx):
+        """Update the atom features from their neighbours and bond features."""
         n_atoms, max_nbr = nbr_fea_idx.shape
         nbr_atom_fea = atom_fea[nbr_fea_idx]
         self_atom = atom_fea.unsqueeze(1).expand(n_atoms, max_nbr, atom_fea.size(-1))
@@ -59,6 +61,7 @@ class GraphEncoder(nn.Module):
         use_charge_embedding: bool = True,
         charge_embed_dim: int = 16,
     ):
+        """Atom embedding, optional charge embedding, graph convolutions and the projection to the graph vector."""
         super().__init__()
         self.use_charge_embedding = use_charge_embedding
         self.charge_embed_dim = charge_embed_dim
@@ -85,6 +88,7 @@ class GraphEncoder(nn.Module):
         self.out_proj = nn.Linear(atom_fea_len, graph_hidden_dim)
 
     def forward(self, atom_fea, charges, nbr_fea, nbr_fea_idx):
+        """Atom features after the convolutions."""
         atom_fea = self.embedding(atom_fea)
         charge_emb = None
         if self.use_charge_embedding:

@@ -37,11 +37,14 @@ LABELS = ROOT / 'data/labels.csv'
 
 
 def labels():
+    """Class label of every structure."""
     d = pd.read_csv(LABELS); return dict(zip(d.iloc[:, 0], d.iloc[:, 1].astype(int)))
 
 
 def make_patched_regression(gw, lab):
+    """Regression loss of PMTransformer with the group weights (replaces its own loss)."""
     def compute_regression(pl_module, batch, normalizer):
+        """Group-weighted mean squared error of the standardized target."""
         infer = pl_module.infer(batch)
         logits = pl_module.regression_head(infer["cls_feats"]).squeeze(-1)
         labels_ = normalizer.encode(torch.FloatTensor(batch["target"]).to(logits.device))
@@ -81,6 +84,7 @@ def make_root(src, dst):
 
 
 def train(a):
+    """Fine-tune PMTransformer on log10 K_H."""
     mu, sd = make_root(a.src_dataset, a.root_dataset); lab = labels()
     groups = T.load_groups(a.group_file)
     tr = json.loads((Path(a.root_dataset) / 'train_log10kh.json').read_text())
@@ -99,6 +103,7 @@ def train(a):
 
 
 def predict(a):
+    """Test predictions of the fine-tuned model and their metrics."""
     ids, pred, out, ck, nrm = test_predict(a)
     lab = labels(); groups = T.load_groups(a.group_file); TG = load_target(ROOT / 'data/target.csv')
     test = json.loads((Path(a.root_dataset) / 'test_log10kh.json').read_text())
@@ -115,6 +120,7 @@ def predict(a):
 
 
 def slim(a):
+    """Keep only the weights of the best checkpoint."""
     import shutil
     log_dir = Path(a.log_dir) / a.run_name; out = Path(a.result_dir) / a.run_name
     ck = sorted(log_dir.rglob('best.ckpt')); assert len(ck) == 1, ck
@@ -138,6 +144,7 @@ def slim(a):
 
 
 def test_predict(a, load_path=None):
+    """Predicted log10 K_H of the test structures with a checkpoint."""
     import copy
     import pytorch_lightning as pl
     from moftransformer.config import config as _default_config
@@ -174,6 +181,7 @@ def test_predict(a, load_path=None):
     return ids, pred, out, ck, nrm
 
 def main():
+    """Train, predict or slim, as given by the first argument."""
     p = argparse.ArgumentParser()
     p.add_argument('mode', choices=['train', 'predict', 'slim'])
     for k in ('run_name', 'root_dataset', 'group_file', 'log_dir', 'result_dir'):

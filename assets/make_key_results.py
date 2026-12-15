@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 def read(path):
+    """Mean and SD of the ROC-AUC of each model from a table of the paper."""
     out = {}
     for r in csv.DictReader(open(path)):
         m = re.match(r"([\d.]+) \(([\d.]+)\)", r["ROC-AUC"])

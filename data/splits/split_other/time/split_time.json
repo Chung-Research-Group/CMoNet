@@ -1,7 +1,7 @@
 {
- "rule": "group year = earliest known coreid year (0000 = unknown, ignored); all-unknown groups excluded; < 2019 train+val, >= 2019 test; val = StratifiedGroupKFold(8, shuffle, random_state=0) first piece; the 2,609 structures of the original data set keep their part, the 65 added structures follow their CrystalNets group (see split_other/added65_time.csv)",
- "group_file": "data/groups/groups_2676/split_assignment_new.csv",
- "excluded": 61,
+ "name": "time",
+ "description": "Group year = earliest known deposition year (from the CoRE ID) among the structures of the duplicate group; groups whose years are all unknown are excluded. Group year < 2019: training and validation; >= 2019: test.",
+ "group_file": "data/groups/groups.csv",
  "counts": {
   "train": 1771,
   "val": 251,

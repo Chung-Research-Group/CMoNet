@@ -1,11 +1,11 @@
 # mixed_label_groups
 
-**Manuscript:** Table S9
+**Paper:** Table S9, Section 3.1
 
-Change in ROC-AUC when the 33 groups with both labels are removed from the test sets.
+Change in ROC-AUC when the 228 structures of the 33 groups with both labels are removed from the test sets (no model
+retrained).
 
 Files:
-- `Table1_mixed_excluded.csv`
-- `Table2_mixed_excluded.csv`
-- `numeric.csv`
-- `per_run.csv`
+- `Table1_mixed_excluded.csv`, `Table2_mixed_excluded.csv`: Tables 1 and 2 without these groups, with the change in ROC-AUC
+- `numeric.csv`: mean and SD over the five splits, without these groups and with all MOFs (`*_full`)
+- `per_run.csv`: metrics of every run (`set`: `full` or without the groups)

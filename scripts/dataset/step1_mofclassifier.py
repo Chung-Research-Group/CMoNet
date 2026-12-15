@@ -2,7 +2,7 @@
 """Step 1. MOFClassifier score (CLscore) of every CIF file, used by the structure check of step 2.
 
 The paper used MOFClassifier 0.1.2 with the 'core' model (mean CLscore of the 100 bagged models); its scores are in
-data/filtered/dataset/mofclassifier_direct_scores.csv. MOFClassifier needs its own environment (it pins other
+data/filtered/dataset/mofclassifier_scores.csv. MOFClassifier needs its own environment (it pins other
 versions of PyTorch, pymatgen and scikit-learn than CMoNet):
     python -m venv mofclassifier && . mofclassifier/bin/activate && pip install MOFClassifier==0.1.2
 On first import it downloads its model files from GitHub.
@@ -22,6 +22,7 @@ from pathlib import Path
 
 
 def main():
+    """Score every CIF file of a folder with MOFClassifier."""
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--cif_dir', required=True)
     p.add_argument('--out', required=True)

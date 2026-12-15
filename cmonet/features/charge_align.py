@@ -17,10 +17,12 @@ _SHIFTS = np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (
 
 
 def _num(s: str) -> float:
+    """Number from a CIF value, ignoring a standard uncertainty in parentheses."""
     return float(re.sub(r"\(.*\)$", "", str(s).strip()))
 
 
 def _element(sym: str) -> str:
+    """Element symbol at the start of a CIF type symbol or label."""
     m = re.match(r"[A-Z][a-z]?", str(sym).strip())
     if not m:
         raise ValueError(f"cannot read an element from {sym!r}")

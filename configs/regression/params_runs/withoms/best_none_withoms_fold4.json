@@ -17,5 +17,5 @@
     "charge_embed_dim": 16
   },
   "source": "configs/regression/params_tuned/tune_T1_none_f4.json",
-  "split_file": "data/splits/split_withOMS_cn/cv5_folds_reg/split_fold4.json"
+  "split_file": "data/splits/split_withOMS/cv5_folds_reg/split_fold4.json"
 }

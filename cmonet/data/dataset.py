@@ -1,14 +1,12 @@
 """Dataset, collate function and DataLoader construction for graph + grid + volume inputs.
 
-Grid input (fixed05):
+Grid input (0.5 A grids made by scripts/generate_grids.py):
   <grid_dir>/<id>.npz : grid float32 (4,n1,n2,n3) raw values, accessible bool (n1,n2,n3)
   -> accessible points (x - mu_c) / sigma_c with split-wise train statistics, inaccessible points 0
   -> pad every axis at the end to a multiple of patch_size (padded points = inaccessible, value 0)
   -> 5x5x5 patches in C order (p1, p2, p3); keep only patches with >= 1 accessible point (valid tokens)
   -> patch target = channel mean over the accessible points of the patch (normalised values)
 Collate pads the token axis to the largest number of valid tokens IN THE BATCH and builds token_mask (B, Tmax).
-Alternative format (legacy_npy): 30^3 grids stored as per-structure z-scored .npy files, every point accessible
-(the grid of an earlier model version, Figure S7).
 use_grid=False: grid files are neither checked (_filter) nor read (__getitem__).
 """
 import csv
@@ -76,6 +74,7 @@ def load_split(split_file: str) -> SplitData:
 
 
 def ids_sha256(ids) -> str:
+    """SHA-256 of the sorted structure ids (records which structures the grid statistics come from)."""
     return hashlib.sha256('\n'.join(sorted(ids)).encode()).hexdigest()
 
 
@@ -107,25 +106,27 @@ def patchify(grid: np.ndarray, acc: np.ndarray, patch: int):
 class GraphElectrostaticDataset(Dataset):
     """Loads one structure: graph (.npz), grid tokens (if use_grid), volume and label."""
     def __init__(self, mof_ids, labels, graph_dir, grid_dir, groups=None, use_grid=True,
-                 grid_format='fixed05', norm_stats=None, patch_size=5):
+                 norm_stats=None, patch_size=5):
+        """Structures, labels, input folders and the grid statistics used for standardization."""
         self.mof_ids = list(mof_ids)
         self.labels = labels
         self.groups = groups or {}
         self.graph_dir = graph_dir
         self.grid_dir = grid_dir
         self.use_grid = bool(use_grid)
-        self.grid_format = grid_format
         self.patch = int(patch_size)
-        if self.use_grid and grid_format == 'fixed05':
+        if self.use_grid:
             if norm_stats is None:
-                raise ValueError('fixed05 grids need norm_stats')
+                raise ValueError('the grids need norm_stats (grid statistics of the training structures)')
             self.mu = np.asarray(norm_stats['mean'], dtype=np.float32).reshape(-1, 1, 1, 1)
             self.sd = np.asarray(norm_stats['std'], dtype=np.float32).reshape(-1, 1, 1, 1)
 
     def __len__(self):
+        """Number of structures."""
         return len(self.mof_ids)
 
     def _load_graph(self, mof_id):
+        """Read the crystal graph of one structure (.npz) and check its arrays."""
         path = os.path.join(self.graph_dir, f'{mof_id}.npz')
         if not os.path.exists(path):
             raise FileNotFoundError(path)
@@ -146,15 +147,13 @@ class GraphElectrostaticDataset(Dataset):
 
     def load_grid(self, mof_id):
         """-> normalised grid (C,n1,n2,n3) with inaccessible = 0, accessible mask."""
-        if self.grid_format == 'legacy_npy':
-            grid = np.load(os.path.join(self.grid_dir, f'{mof_id}.npy')).astype(np.float32)
-            return grid, np.ones(grid.shape[1:], dtype=bool)
         z = np.load(os.path.join(self.grid_dir, f'{mof_id}.npz'), allow_pickle=False)
         acc = z['accessible']
         grid = np.where(acc[None], (z['grid'].astype(np.float32) - self.mu) / self.sd, np.float32(0.0))
         return grid.astype(np.float32), acc
 
     def __getitem__(self, idx):
+        """Graph, grid tokens (if the grid is used), volume, label and group of one structure."""
         mof_id = self.mof_ids[idx]
         graph = self._load_graph(mof_id)
         item = {
@@ -255,9 +254,10 @@ def create_dataloaders(config, return_datasets=False) -> Tuple[DataLoader, DataL
     split = load_split(config.split_file)
     groups = load_groups(config.group_file)
     use_grid = bool(config.use_grid)
-    ext = '.npy' if config.grid_format == 'legacy_npy' else '.npz'
+    ext = '.npz'
 
     def _filter(ids):
+        """Keep the structures that have a label, a graph and (if used) a grid file."""
         kept = []
         for mof_id in ids:
             g = os.path.join(config.graph_dir, f'{mof_id}.npz')
@@ -278,14 +278,15 @@ def create_dataloaders(config, return_datasets=False) -> Tuple[DataLoader, DataL
             f"({config.group_file}); e.g. {missing_g[:3]}")
 
     norm_stats = None
-    if use_grid and config.grid_format == 'fixed05':
+    if use_grid:
         if not config.norm_stats_file:
-            raise ValueError('norm_stats_file is required for fixed05 grids')
+            raise ValueError('norm_stats_file is required when the grid is used')
         norm_stats = load_norm_stats(config.norm_stats_file, split.train_ids, split.val_ids, split.test_ids)
 
     def ds(ids):
+        """Dataset of the given structures with the shared settings."""
         return GraphElectrostaticDataset(ids, labels, config.graph_dir, config.grid_dir, groups,
-                                         use_grid=use_grid, grid_format=config.grid_format,
+                                         use_grid=use_grid,
                                          norm_stats=norm_stats, patch_size=config.patch_size)
     train_ds, val_ds, test_ds = ds(train_ids), ds(val_ids), ds(test_ids)
     kwargs = dict(num_workers=config.num_workers, pin_memory=config.pin_memory,

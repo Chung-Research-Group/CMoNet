@@ -6,6 +6,7 @@ import torch.nn as nn
 class PatchEmbed3D(nn.Module):
     """Split the grid into cubic patches and embed each patch."""
     def __init__(self, in_channels=4, embed_dim=128, patch_size=5):
+        """Linear embedding of non-overlapping 3D patches (a strided 3D convolution)."""
         super().__init__()
         self.proj = nn.Conv3d(
             in_channels=in_channels,
@@ -15,6 +16,7 @@ class PatchEmbed3D(nn.Module):
         )
 
     def forward(self, x):
+        """Patch tokens (batch, patches, embed_dim) of a grid (batch, channels, n1, n2, n3)."""
         x = self.proj(x)
         x = x.flatten(2).transpose(1, 2)
         return x
@@ -24,6 +26,7 @@ class SmallGridEncoder(nn.Module):
 
     """Patch embedding followed by a token MLP."""
     def __init__(self, in_channels=4, embed_dim=128, patch_size=5, dropout=0.1):
+        """Patch embedding followed by layer normalization and an MLP."""
         super().__init__()
         self.patch_embed = PatchEmbed3D(in_channels, embed_dim, patch_size)
         self.norm = nn.LayerNorm(embed_dim)

@@ -30,6 +30,7 @@ from regression_common import load_target, group_weights, evaluate_frame   # noq
 
 @torch.no_grad()
 def predict(model, loader, device, mu, sd):
+    """Predicted log10 K_H (de-standardized) of every structure of a loader."""
     model.eval(); ids, lab, pred = [], [], []
     for x, y, cid in loader:
         pred.append((model(x.to(device)).view(-1) * sd + mu).cpu().numpy()); lab.append(y.numpy()); ids += list(cid)
@@ -37,6 +38,7 @@ def predict(model, loader, device, mu, sd):
 
 
 def main():
+    """Fine-tune MOFormer on log10 K_H and evaluate it on the test set."""
     p = argparse.ArgumentParser()
     for k in ('run_name', 'data_dir', 'group_file', 'result_dir', 'vocab_path', 'pretrained'):
         p.add_argument(f'--{k}', required=True)

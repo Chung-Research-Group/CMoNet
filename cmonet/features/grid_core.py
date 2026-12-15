@@ -32,6 +32,7 @@ RADII_JSON = HERE / "radii_zeopp_ccdc.json"
 
 # -------------------------------------------------------------------- structure and charges
 def load_structure(cif_path: str):
+    """Structure of a CIF file (pymatgen, conventional cell as given)."""
     parser = CifParser(cif_path)
     try:
         structures = parser.parse_structures(primitive=False)
@@ -43,6 +44,7 @@ def load_structure(cif_path: str):
 
 
 def _first_block(parser: CifParser):
+    """First data block of a parsed CIF."""
     data = parser._cif.data
     if not data:
         raise ValueError("Empty CIF data block")
@@ -50,6 +52,7 @@ def _first_block(parser: CifParser):
 
 
 def extract_cif_charges(parser: CifParser):
+    """Partial charges listed in the CIF, or None."""
     block = _first_block(parser)
     for key in ("_atom_site_charge", "_atom_site_partial_charge", "_atom_site_net_charge"):
         if key in block.data:
@@ -73,19 +76,18 @@ def load_structure_and_charges(cif_path: str):
 # -------------------------------------------------------------------- Ewald summation
 @dataclass
 class EwaldGridConfig:
-    grid_size: int = 30
     alpha: float = 0.25
     real_nmax: int = 1
     recip_hmax: int | str = "auto"
     ewald_precision: float = 1.0e-6
     real_cutoff: float = 12.0
-    normalize: bool = True
     min_distance: float = 0.75
     chunk_size: int = 512
     include_self_term: bool = False
 
 
 def _reciprocal_matrix(lattice) -> np.ndarray:
+    """Reciprocal lattice vectors (rows, including the factor 2 pi)."""
     recip = getattr(lattice, "reciprocal_lattice", None)
     if recip is not None:
         return np.asarray(recip.matrix, dtype=np.float64)
@@ -93,24 +95,20 @@ def _reciprocal_matrix(lattice) -> np.ndarray:
     return 2.0 * np.pi * np.linalg.inv(A).T
 
 
-def legacy_fractional_grid_points(grid_size: int) -> np.ndarray:
-    """Original point set: (k+0.5)/n, C-order (ij)."""
-    coords = (np.arange(grid_size, dtype=np.float32) + 0.5) / float(grid_size)
-    fx, fy, fz = np.meshgrid(coords, coords, coords, indexing="ij")
-    return np.stack([fx, fy, fz], axis=-1).reshape(-1, 3)
-
-
 def _direct_image_shifts(nmax: int):
+    """Integer lattice translations from -nmax to nmax along each axis."""
     return np.asarray(list(itertools.product(range(-nmax, nmax + 1), repeat=3)), dtype=np.float32)
 
 
 def raspa_kvec(lengths, alpha: float, precision: float = 1.0e-6, rcut: float = 12.0):
+    """Number of reciprocal lattice vectors along each axis, as chosen by RASPA for this precision and cutoff."""
     tol = np.sqrt(abs(np.log(precision * rcut)))
     tol1 = np.sqrt(-np.log(precision * rcut * (2.0 * tol * alpha) ** 2))
     return [max(1, int(round(0.25 + float(L) * alpha * tol1 / np.pi))) for L in lengths]
 
 
 def _reciprocal_vectors(recip_hmax) -> np.ndarray:
+    """All (h, k, l) except (0, 0, 0) up to the given maximum along each axis."""
     if np.isscalar(recip_hmax):
         hx = hy = hz = int(recip_hmax)
     else:
@@ -123,17 +121,6 @@ def _reciprocal_vectors(recip_hmax) -> np.ndarray:
                     continue
                 hkls.append((h, k, l))
     return np.asarray(hkls, dtype=np.int32)
-
-
-def zscore_channels(grid: np.ndarray):
-    out = grid.copy()
-    for i in range(grid.shape[0]):
-        mean = float(out[i].mean())
-        std = float(out[i].std())
-        if std < 1e-12:
-            std = 1.0
-        out[i] = (out[i] - mean) / std
-    return out
 
 
 def ewald_at_points(structure, charges: np.ndarray, frac_points: np.ndarray,
@@ -207,6 +194,7 @@ def ewald_at_points(structure, charges: np.ndarray, frac_points: np.ndarray,
 
 # -------------------------------------------------------------------- new: grid + mask
 def grid_shape(structure, target_spacing: float = 0.5, factor: int = 1):
+    """Grid points along each lattice vector for the target spacing, and the resulting spacing."""
     lengths = np.asarray(structure.lattice.abc, dtype=np.float64)
     n = np.array([math.ceil(L / target_spacing) for L in lengths], dtype=np.int64) * factor
     return n, lengths / n
@@ -220,6 +208,7 @@ def fixed_fractional_points(n) -> np.ndarray:
 
 
 def load_radii():
+    """Atomic radii for the accessibility mask (Zeo++ defaults) and their source."""
     d = json.loads(RADII_JSON.read_text())
     return d["radii"], d["source"]
 

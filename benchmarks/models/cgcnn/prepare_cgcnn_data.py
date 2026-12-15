@@ -23,6 +23,7 @@ from pathlib import Path
 
 
 def main() -> int:
+    """Write the data folder CGCNN reads (id_prop.csv, atom_init.json, CIF links)."""
     p = argparse.ArgumentParser(
         description="Build a CGCNN-compatible data directory",
         formatter_class=argparse.RawTextHelpFormatter)

@@ -27,6 +27,7 @@ import numpy as np
 
 
 def _pin_threads():
+    """One thread per process for the numerical libraries."""
     for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
               "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
         os.environ[v] = "1"
@@ -76,6 +77,7 @@ def _worker(task):
 
 
 def main() -> int:
+    """Compute and store the neighbour lists of all structures."""
     p = argparse.ArgumentParser(
         description="Pre-compute CGCNN neighbour lists",
         formatter_class=argparse.RawTextHelpFormatter)

@@ -18,7 +18,7 @@ hydrophobic (0) = weak, weak_KH, superweak. Target: K_H(mmol/g) Pa) of the water
       --checkers core/checkers --mofclassifier work/mofclassifier_scores.csv --outdir work/filtered
 
 Outputs in --outdir: ASR_data_without_error.csv (after stage 1), ..._unlabeled.csv (stage 2), ..._unlabeled_OMS.csv
-(stage 3), id_prop_{withOMS,noOMS}_{binary,quaternary}.csv, labels.csv (mof_id,label) and target.csv
+(stage 3), id_prop_{withOMS,noOMS}_binary.csv, labels.csv (mof_id,label) and target.csv
 (coreid, K_H(mmol/g) Pa)) of the structures without open metal sites, filter_summary.csv, filter_log.txt.
 """
 import argparse
@@ -43,6 +43,7 @@ KH_COL = 'K_H(mmol/g) Pa)'
 
 
 def checker(path, cols_false, cols_true=()):
+    """Pass (True) or fail (False) of every structure in the result file of one structure checker."""
     d = pd.read_csv(path)
     missing = [c for c in ['id', *cols_false, *cols_true] if c not in d.columns]
     if missing:
@@ -54,6 +55,7 @@ def checker(path, cols_false, cols_true=()):
 
 
 def main():
+    """Filter the structures and write the tables, labels and targets."""
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--asr', required=True, help='CoRE MOF 2024 ASR table (coreid, KH_Classes, Has OMS, ...)')
     p.add_argument('--water', required=True, help='CoRE MOF 2024 water Henry table (coreid, K_H(mmol/g) Pa))')
@@ -67,6 +69,7 @@ def main():
     lines = []
 
     def log(*x):
+        """Print a line and keep it for the log file."""
         s = ' '.join(str(v) for v in x); print(s); lines.append(s)
 
     df0 = pd.read_csv(a.asr)
@@ -121,6 +124,7 @@ def main():
         rows.append(dict(stage='cascade', item=nm, removed=rm, remaining=rem))
 
     def labelled(d):
+        """The table with the binary and four-class labels from the K_H classes."""
         d = d.copy()
         d['KH_Label_quaternary'] = d.KH_Classes.map(QUATERNARY).astype('Int64')
         d['KH_Label_binary'] = d.KH_Classes.map(BINARY).astype('Int64')
@@ -130,7 +134,7 @@ def main():
     labelled(df2).to_csv(out / 'ASR_data_without_error_unlabeled.csv', index=False)
     labelled(df3).to_csv(out / 'ASR_data_without_error_unlabeled_OMS.csv', index=False)
     for tag, d in (('withOMS', labelled(df2)), ('noOMS', labelled(df3))):
-        for scheme in ('binary', 'quaternary'):
+        for scheme in ('binary',):
             d[['coreid', f'KH_Label_{scheme}']].rename(columns={f'KH_Label_{scheme}': 'KH_Label'}).to_csv(
                 out / f'id_prop_{tag}_{scheme}.csv', index=False)
 

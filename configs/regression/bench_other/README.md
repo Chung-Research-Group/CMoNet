@@ -11,7 +11,7 @@ and `results/runs/regression/time_bench/`.
   the deposition-year split uses those of fold 0.
 - MOFormer and PMTransformer: the original settings of each model (MOFormer: learning rate 0.01, weight decay 1e-6,
   batch 64, dropout 0.1, backbone learning rate x0.005, 200 epochs, patience 10).
-- Training weights and evaluation units use the CrystalNets duplicate groups (`data/groups/groups_2676`), as for CMoNet.
+- Training weights and evaluation units use the CrystalNets duplicate groups (`data/groups`), as for CMoNet.
 - PMTransformer and MOFormer skip the structures they cannot featurize (PMTransformer: `2017[Al][fon]3[ASR]7`;
   MOFormer: structures without a MOFid).
 

@@ -33,11 +33,13 @@ ELEMENT_COLORS = {'H': '#e8e8e8', 'C': '#555555', 'N': '#3050f8', 'O': '#ff2010'
 
 @st.cache_resource(show_spinner='Loading the 15 trained CMoNet models...')
 def models():
+    """The 15 CMoNet models, loaded once per server process."""
     return core.load_models('cpu')
 
 
 @st.cache_resource
 def workdir():
+    """Temporary folder of the session."""
     return core.new_workdir()
 
 
@@ -49,11 +51,13 @@ def num(v):
 
 
 def start_over():
+    """Clear the uploaded files and results."""
     st.session_state['round'] = st.session_state.get('round', 0) + 1
     st.session_state.pop('ran', None)
 
 
 def model_name(n):
+    """Readable name (split and seed) of a model folder."""
     m = re.search(r'_f(\d)_s(\d+)', n)
     return f'split {m.group(1)} · seed {m.group(2)}' if m else n
 
@@ -119,6 +123,7 @@ def verdict(res):
 
 
 def cell_edges(lat):
+    """The 12 edges of the unit cell as a 3D line trace."""
     corners = np.array([[i, j, k] for i in (0, 1) for j in (0, 1) for k in (0, 1)], float) @ lat
     pairs = [(0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 6), (3, 7), (4, 5), (4, 6), (5, 7), (6, 7)]
     x, y, z = [], [], []
@@ -131,6 +136,7 @@ def cell_edges(lat):
 
 @st.cache_data(show_spinner='Processing… building the 3D potential')
 def volume_data(grid_file):
+    """Potential on a coarser grid for the 3D view, relative to its mean over the pore space."""
     x, y, z, phi, acc, lat = core.potential_volume(grid_file, spacing=0.4, max_points=60_000)  # lighter page
     pore = acc >= 0.5
     ref = float(phi[pore].mean()) if pore.any() else 0.0
@@ -140,6 +146,7 @@ def volume_data(grid_file):
 
 
 def atom_traces(res, atom_color):
+    """Atoms (and unit cell) as 3D traces, colored by element or by partial charge."""
     xyz, sym, q, lat = core.structure_for_plot(res['cif'])
     if atom_color == 'Element':
         colors = [ELEMENT_COLORS.get(s, '#b0b0b0') for s in sym]
@@ -172,6 +179,7 @@ def bond_trace(xyz, sym):
 
 
 def structure_figure(res, bonds, atom_color, height=330):
+    """3D view of the structure."""
     traces = atom_traces(res, atom_color)
     if bonds:
         xyz, sym, _, _ = core.structure_for_plot(res['cif'])
@@ -184,6 +192,7 @@ def structure_figure(res, bonds, atom_color, height=330):
 
 
 def field_figure(res, mode, level, show_pore, show_atoms, atom_color, max_points, bonds=False):
+    """3D view of the electrostatic potential (points or isosurface) with optional atoms."""
     traces = []
     if mode == 'Points':
         pts, phi, _, _ = core.potential_points(res['grid'], max_points)
@@ -234,6 +243,7 @@ def field_figure(res, mode, level, show_pore, show_atoms, atom_color, max_points
 
 
 def slice_figure(res, axis, index):
+    """Potential on one plane of the grid."""
     plane, n = core.potential_slice(res['grid'], axis, index)
     lim = float(np.nanpercentile(np.abs(plane), 98)) if np.isfinite(plane).any() else 1.0
     names = 'abc'
@@ -255,6 +265,7 @@ def slice_figure(res, axis, index):
 
 
 def element_key(res):
+    """HTML legend of the element colors."""
     _, sym, _, _ = core.structure_for_plot(res['cif'])
     order = sorted(set(sym), key=lambda e: (e not in ('C', 'H'), e != 'C', e))
     return ''.join(f'<span><i style="background:{ELEMENT_COLORS.get(e, "#b0b0b0")}"></i>{e}</span>' for e in order)
@@ -368,12 +379,14 @@ EXAMPLES = sorted(_EX.glob('*.cif'), key=lambda p: (core.dataset_entry(p.name)['
 
 
 def example_label(p):
+    """Name and database class of an example structure."""
     e = core.dataset_entry(p.name)
     kind = 'hydrophilic' if e and e['log10_KH_sim'] >= core.THRESHOLD else 'hydrophobic'
     return f'{_NAMES.get(p.stem, p.stem)} ({kind})'
 
 
 def footer():
+    """Citation, links and license at the bottom of the page."""
     st.markdown(
         '<div class="cm-foot">Sunghyun Yoon, Juhwan Noh, Yongchul G. Chung. Framework Charges Inform Deep Learning '
         'of Metal–Organic Framework Hydrophobicity through the Pore Electrostatic Potential. '
@@ -437,6 +450,7 @@ if not ok:
     st.stop()
 
 def short_notes(r):
+    """Short warnings of one result for the results table."""
     out = []
     if verdict(r)[3]:
         out.append('borderline')
@@ -450,6 +464,7 @@ def short_notes(r):
 
 
 def csv_rows(results):
+    """Rows of the downloadable results table."""
     rows = []
     for r in results:
         if r['status'] != 'ok':

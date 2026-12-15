@@ -30,6 +30,7 @@ _ELEMENT = re.compile(r"([A-Z][a-z]?)")
 
 
 def parse_mofid(s):
+    """Metal and linker parts of a MOFid string, or None if it cannot be used."""
     if not isinstance(s, str) or s.strip().lower() in BAD:
         return None
     body = s.split(";")[0].strip()
@@ -59,9 +60,11 @@ def parse_mofid(s):
 class DSU:
 
     def __init__(self):
+        """Empty union-find structure."""
         self.p: dict = {}
 
     def find(self, x):
+        """Representative of the set of x (with path compression)."""
         self.p.setdefault(x, x)
         r = x
         while self.p[r] != r:
@@ -71,12 +74,14 @@ class DSU:
         return r
 
     def union(self, a, b):
+        """Merge the sets of a and b."""
         ra, rb = self.find(a), self.find(b)
         if ra != rb:
             self.p[rb] = ra
 
 
 def mofid_terminal_id(s):
+    """Identifier after the last ";" of a MOFid string (the structure name)."""
     if not isinstance(s, str) or s.strip().lower() in BAD:
         return None
     return s.rsplit(";", 1)[-1].strip() if ";" in s else None
@@ -178,6 +183,7 @@ def stratified_group_split(strata, groups, n_folds, seed):
 
 
 def main() -> int:
+    """Group duplicate structures and write a grouped split."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--labels", required=True, help="label CSV: id column and log10 K_H column")
     p.add_argument("--target_col", default=None, help="log10 K_H column (default: first column after the id)")
@@ -202,6 +208,7 @@ def main() -> int:
     lines = []
 
     def log(*a):
+        """Print a line and keep it for the log file."""
         s = " ".join(str(x) for x in a)
         print(s)
         lines.append(s)

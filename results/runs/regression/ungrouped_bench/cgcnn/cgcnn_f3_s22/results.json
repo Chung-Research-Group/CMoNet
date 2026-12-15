@@ -13,7 +13,7 @@
     "data_root": "data/inputs/bench/cgcnn_root",
     "graph_cache": "data/inputs/bench/cgcnn_root/_graph_cache",
     "split_file": "data/splits/split_other/ungrouped/split_fold3.json",
-    "group_file": "data/groups/groups_2676/split_assignment_new.csv",
+    "group_file": "data/groups/groups.csv",
     "result_dir": "results/runs/regression/ungrouped_bench/cgcnn",
     "atom_fea_len": 64,
     "n_conv": 4,

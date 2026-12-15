@@ -22,7 +22,7 @@ from regression_common import load_target, group_weights, evaluate_frame   # noq
 
 D = ROOT / 'data'; OUT = ROOT / 'results/runs/regression'; FEAT = ROOT / 'analysis/descriptor_rf'
 ASR = D / 'filtered/dataset/ASR_data_without_error_unlabeled.csv'
-GRP = D / 'groups/groups_2676/split_assignment_new.csv'
+GRP = D / 'groups/groups.csv'
 SEEDS = (22, 32, 42); NJ = 8
 HP = dict(n_estimators=500, min_samples_leaf=2, max_features='sqrt')
 

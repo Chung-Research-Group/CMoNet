@@ -1,9 +1,7 @@
 # model_size
 
-**Manuscript:** Section 3.1 (0.9 to 3.1 million parameters; MOFormer 11.7 million), fusion usage
-
-Trainable parameters per split and branch.
+**Paper:** Section 3.2 (0.9 to 3.1 million trainable parameters; MOFormer 11.7 million, PMTransformer 86.1 million)
 
 Files:
-- `fusion_usage.csv`
-- `param_counts.csv`
+- `param_counts.csv`: trainable parameters of every model in each split (the hyperparameters differ between splits)
+- `pmt_parameter_count.csv`: parameters of every PMTransformer checkpoint
