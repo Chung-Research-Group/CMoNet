@@ -10,3 +10,5 @@ Files:
 - `transitions.csv`: per model and duplicate type: number of MOFs, accuracy under both splits, the four transitions
 - `units.csv`: one row per MOF and model: score under the ungrouped (`score_u`) and the grouped split (`score_g`), the
   labels of its duplicates, and whether each prediction is correct
+
+Code: `duplicate_labels.py`.

@@ -9,10 +9,14 @@ validation structures of each split, sample weight 1/n per (duplicate group, cla
 Score = predicted log10 K_H; hydrophilic when >= -3; metrics at the material level (regression_common.evaluate_frame).
 Splits: the 5 group splits and the deposition-year split. Output per run: test_predictions.csv and results.json;
 existing run folders are skipped.   Usage: python train_rf_reg.py
+With --charge_stats pacman|eqeq (Table 1, "+ PACMAN / EQeq statistics"; grouped splits only): statistics of the partial
+charges of all atoms of the cell are added to the 60 descriptors (PACMAN: mean, variance, max, min, fraction |q| > 0.5 e,
+from the graphs data/inputs/graphs; EQeq: the same without the mean, from data/inputs/graphs_eqeq_all); runs in
+results/runs/descriptor_rf/rf_<charges>/, statistics in analysis/descriptor_rf/charge_stats_<charges>.csv.
 """
 import os as _os; from pathlib import Path as _P
 ROOT = _P(_os.environ.get('CMONET_ROOT') or next(p for p in _P(__file__).resolve().parents if (p / '.cmonet_root').exists()))  # repository root
-import json, re, sys
+import argparse, json, re, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.ensemble import RandomForestRegressor
@@ -20,6 +24,9 @@ import sklearn
 sys.path.insert(0, str(_P(__file__).resolve().parent))
 from regression_common import load_target, group_weights, evaluate_frame   # noqa: E402
 
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument('--charge_stats', choices=['none', 'pacman', 'eqeq'], default='none')
+ARGS = ap.parse_args()
 D = ROOT / 'data'; OUT = ROOT / 'results/runs/regression'; FEAT = ROOT / 'analysis/descriptor_rf'
 ASR = D / 'filtered/dataset/ASR_data_without_error_unlabeled.csv'
 GRP = D / 'groups/groups.csv'
@@ -56,9 +63,24 @@ assert not X.isna().any().any(), X.columns[X.isna().any()].tolist()
 FEAT.mkdir(exist_ok=True)
 X.assign(coreid=m.coreid.values)[['coreid'] + list(X.columns)].to_csv(FEAT / 'descriptor_features_2674.csv', index=False)
 ids = m.coreid.values; y = np.array([TG[i] for i in ids]); yb = np.array([lab[i] for i in ids])
+CH = ARGS.charge_stats
+if CH != 'none':
+    gdir = D / ('inputs/graphs' if CH == 'pacman' else 'inputs/graphs_eqeq_all')
+    Q = []
+    for cid in ids:
+        q = np.load(gdir / f'{cid}.npz')['charges'].astype(float)
+        Q.append(({'q_mean': q.mean()} if CH == 'pacman' else {}) | dict(q_var=q.var(), q_max=q.max(), q_min=q.min(),
+                                                                         q_frac_abs_gt05=float((np.abs(q) > 0.5).mean())))
+    Q = pd.DataFrame(Q)
+    Q.assign(coreid=ids).to_csv(FEAT / f'charge_stats_{CH}.csv', index=False)
+    X = pd.concat([X, Q], axis=1)
 
-JOBS = [(f'rf_f{k}', 'group_cv5', k, D / f'splits/split_group/cv5_folds/split_fold{k}.json', OUT / 'rf') for k in range(5)]
-JOBS.append(('rf_time', 'time', None, D / 'splits/split_other/time/split_time.json', OUT / 'time_bench/rf'))
+if CH == 'none':
+    JOBS = [(f'rf_f{k}', 'group_cv5', k, D / f'splits/split_group/cv5_folds/split_fold{k}.json', OUT / 'rf') for k in range(5)]
+    JOBS.append(('rf_time', 'time', None, D / 'splits/split_other/time/split_time.json', OUT / 'time_bench/rf'))
+else:
+    JOBS = [(f'rf_{CH}_f{k}', 'group_cv5', k, D / f'splits/split_group/cv5_folds/split_fold{k}.json',
+             ROOT / f'results/runs/descriptor_rf/rf_{CH}') for k in range(5)]
 rows = []
 for pre, split, k, sf, rd in JOBS:
     sp = json.loads(sf.read_text()); trv = set(sp['train']) | set(sp['val']); te = set(sp['test'])
@@ -72,7 +94,7 @@ for pre, split, k, sf, rd in JOBS:
             rf = RandomForestRegressor(**HP, n_jobs=NJ, random_state=s).fit(X.values[tr], y[tr], sample_weight=gw)
             res, d = evaluate_frame(ids[ts], yb[ts], rf.predict(X.values[ts]), groups, TG)
             out.mkdir(parents=True); d.to_csv(out / 'test_predictions.csv', index=False)
-            r = dict(run_name=run, model='Descriptor RF regression', split=split, fold=k, seed=s, split_file=str(sf),
+            r = dict(run_name=run, model='Descriptor RF regression' + ('' if CH == 'none' else f' + {CH} charge statistics'), split=split, fold=k, seed=s, split_file=str(sf),
                      **{kk: round(v, 6) if isinstance(v, float) else v for kk, v in res.items()},
                      n_train=int(tr.sum()), n_features=int(X.shape[1]), hyperparameters=HP,
                      sample_weight='1/n per (CrystalNets group, label) unit of train+val; no class weight',
@@ -84,5 +106,7 @@ for pre, split, k, sf, rd in JOBS:
                                        'recall_hydrophobic_material', 'mae_material', 'rmse_material', 'r2_material',
                                        'spearman_material', 'auc_structure')})
         print(run, f"AUC_mat {r['auc_material']:.4f}  MAE_mat {r['mae_material']:.4f}  n_mat {r['n_materials']}", flush=True)
-R = pd.DataFrame(rows); R.to_csv(FEAT / 'rf_runs.csv', index=False)
+R = pd.DataFrame(rows)
+if CH == 'none':
+    R.to_csv(FEAT / 'rf_runs.csv', index=False)
 print(R.groupby('split')[['auc_material', 'accuracy_material', 'mcc_material', 'mae_material', 'spearman_material']].agg(['mean', 'std']).round(4).T)

@@ -23,3 +23,6 @@ Files:
 - `widom_runs.csv`: every Widom run (cycles, wall time, K<sub>H</sub>, relative error)
 - `uff_parameters.csv`: Lennard-Jones parameters of the framework atoms
 - `raspa_input_example/`: RASPA3 input of the smallest structure
+- `raw/`: the 30 structures (`sample_30.csv`) and the measured time of each CMoNet step (`time_<step>.csv`)
+
+Code: `time_steps.py` (CMoNet steps), `prep_widom.py` and `run_widom.py` (RASPA3), `summarize.py`; per-step times in `raw/`.

@@ -9,3 +9,5 @@ Files:
 - `lnysc_summary.csv`: mean and SD over the five splits for each model and variant
 - `lnysc_tests.csv`: differences between the variants (corrected t-test, 95% interval)
 - `lnysc_per_run.csv`: metrics of every run
+
+Code: `lnysc.py`.

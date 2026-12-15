@@ -14,3 +14,5 @@ Files:
   rows: mean difference, splits in which the first model is higher, p-value of the corrected resampled t-test,
   hierarchical bootstrap 95% interval `boot_ci95`, interval of the corrected t-test `nb_ci95`, difference per split)
 - `table_s12_rows.csv`: the comparisons in the layout of Table S12
+
+Code: `analyze.py`.

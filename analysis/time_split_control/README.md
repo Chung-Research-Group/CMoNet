@@ -14,3 +14,5 @@ Files:
 - `desc_i_near_threshold.csv`: share of structures within 0.5 log units of the threshold among the older and newer MOFs
 - `desc_ii_linker_overlap.csv`: share of test structures whose linker combination (MOFid-v2) occurs among the older
   training structures
+
+Code: `make_splits.py` (splits), `analyze.py`, `descriptive.py`.

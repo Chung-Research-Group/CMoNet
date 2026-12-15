@@ -9,7 +9,11 @@ partial charges (PACMAN or EQeq). Structures whose MOFid-v1 is `unknown` (404) g
 Files:
 - `descriptor_features_2674.csv`: the 60 descriptors of each structure
 - `charge_stats_pacman.csv`, `charge_stats_eqeq.csv`: charge statistics added for the "+ PACMAN" / "+ EQeq" models
-- `rf_runs.csv`: metrics of each descriptor RF run (5 grouped splits and the deposition-year split, 3 seeds)
+- `rf_runs.csv`: metrics of each descriptor RF run (5 grouped splits and the deposition-year split, 3 seeds;
+  runs in `results/runs/regression/rf` and `results/runs/regression/time_bench/rf`; the runs with charge statistics are in
+  `results/runs/descriptor_rf/`)
 - `per_run.csv`, `per_split.csv`: grouped-CV metrics per run and per split (mean of 3 seeds), with CMoNet (GCCA) for reference
 - `table1_rows.csv`: mean (SD) over the 5 splits, as in Table 1
 - `nb_tests.csv`: pairwise Nadeau-Bengio corrected t tests of the split-wise ROC-AUC
+
+Code: `rf_stats.py`; the runs: `benchmarks/wrappers/train_rf_reg.py [--charge_stats pacman|eqeq]`.

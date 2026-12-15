@@ -1,6 +1,6 @@
 model,min,max
 CGCNN,0.033,0.392
-Descriptor RF,0.251,0.31
+Descriptor RF,0.244,0.301
 GCCA,0.19,0.348
 Gate,0.16,0.389
 Graph only,0.126,0.619

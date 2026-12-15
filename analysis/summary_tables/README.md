@@ -18,3 +18,5 @@ Files:
   training with open-metal-site structures and removing Ln, Y and Sc (Table S23); share of Ln/Y/Sc structures among
   those with log<sub>10</sub> K<sub>H</sub> > 0 and > 2
 - `ungrouped_split.csv`, `ungrouped_per_run.csv`: grouped against ungrouped splits (Figure S8)
+
+Code: `make_summary_tables.py`.

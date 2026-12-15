@@ -237,7 +237,7 @@ def collate_graph_electrostatic(batch, pad_to=None, packed=True):
 
 
 def load_norm_stats(path, train_ids, val_ids, test_ids):
-    """Load split-wise grid statistics and assert they come from exactly this split's train structures (T5)."""
+    """Load split-wise grid statistics and assert they come from exactly this split's train structures."""
     with open(path, 'r', encoding='utf-8') as f:
         st = json.load(f)
     tr = set(st['train_ids'])

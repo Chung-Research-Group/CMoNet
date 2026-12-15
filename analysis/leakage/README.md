@@ -13,3 +13,5 @@ Files:
 - `each_mof_once.csv`: the change in ROC-AUC when each MOF is counted once
 - `lookup_pairs.csv`, `lookup_vs_models.csv`: scoring the MOFs of (b) by the fraction of hydrophilic structures of the
   same MOF in the training and validation sets alone (ROC-AUC 0.932), compared with the models
+
+Code: `lookup_pairs.py`, `leakage.py`.

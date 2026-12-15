@@ -11,6 +11,9 @@ the 2nd-percentile lattice length, and the median.
 Files:
 - `ewald_nmax_comparison.csv`: per structure, pair of settings (`nmax_a`, `nmax_b`) and channel (`phi` in V; `Ex`, `Ey`,
   `Ez` in V/Å): maximum, mean and standard deviation of the difference, Pearson r, and the maximum difference in units
-  of the training standard deviation of the channel (`max_abs_diff_in_train_std`, the value of Table S2)
+  of the training standard deviation of the channel (`max_abs_diff_in_train_std`, the value of Table S2;
+  `max_abs_diff_in_train_std_final`: the same with the standard deviation of split 1 of the final data set)
 - `cell_widths.csv`: lattice lengths and perpendicular widths (Å) of the unit cells from which the four were chosen
+  (the structures of an earlier version of the data set that are in the final one)
 - `raw/`: the grids of each structure and setting (`<id>_n<k>.npy`: 4 channels × accessible points) and the run times
+- Code: `ewald_nmax.py` (grids), `analyze.py` (comparison), `cell_widths.py` (cell geometry)

@@ -9,3 +9,5 @@ Files:
 - `summary.csv`: mean and SD over the five splits
 - `tests.csv`: CMoNet (GCCA) minus PMTransformer (corrected t-test, 95% interval)
 - `per_run.csv`: values of every run
+
+Code: `operating_point.py`.

@@ -17,3 +17,5 @@ Files:
 - `other_metrics.csv`: the same for accuracy, MCC and hydrophilic recall
 - `per_split.csv`: metrics of both versions per split (mean over the three seeds)
 - `per_run.csv`: metrics of every run (`task`: `cls` = classifier, `reg` = regression)
+
+Code: `compare.py`.

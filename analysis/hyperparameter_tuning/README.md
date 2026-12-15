@@ -18,3 +18,5 @@ Files:
 - `micro_batch_counts.csv`: completed trials per micro-batch size, for each study and extended search
 
 The selected parameters are in `configs/regression/params_tuned/`.
+
+Code: `tuning_summary.py` (reads the study databases of the release).

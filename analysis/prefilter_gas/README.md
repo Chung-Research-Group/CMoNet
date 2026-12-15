@@ -17,3 +17,5 @@ Files:
 - `three_way_per_run.csv`, `three_way_summary.csv`: the rule with a reject option
 - `reject_option_no_threshold.csv`: runs in which no upper threshold reached a precision of 0.95 (`t_hi_inf`)
 - `val_predictions/`: validation and test predictions of the 15 runs
+
+Code: `repredict_val.py` (validation predictions; inputs of the release), `prefilter.py`.

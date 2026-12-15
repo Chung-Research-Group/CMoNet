@@ -5,3 +5,5 @@
 Files:
 - `param_counts.csv`: trainable parameters of every model in each split (the hyperparameters differ between splits)
 - `pmt_parameter_count.csv`: parameters of every PMTransformer checkpoint
+
+Code: `param_counts.py`, `pmt_parameter_count.py` (weights of the release).

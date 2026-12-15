@@ -10,3 +10,5 @@ Files:
 - `predictions_ungrouped.csv`: the ungrouped splits (Figure 4)
 - `predictions_charge_control.csv`: Graph only with other charge inputs (Table S17)
 - `predictions_inventory.csv`: number of rows, runs and structures of each model in each file
+
+Code: `make_predictions.py`.

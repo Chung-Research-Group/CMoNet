@@ -10,3 +10,5 @@ Files:
 - `summary.csv`: mean and SD over the splits and runs, mean ranks, number of first places
 - `tests.csv`: pairwise differences (corrected t-test, 95% intervals)
 - `per_run.csv`, `per_run_ranked.csv`: values of every run (`tune_val_auc`: best validation ROC-AUC of the tuning study)
+
+Code: `pooling_selection.py`.

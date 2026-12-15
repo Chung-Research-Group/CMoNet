@@ -22,3 +22,5 @@ Files:
 - `leakage_material.json`: ROC-AUC of the test MOFs with and without duplicates in training under both splits (Figure 4)
 - `tables/`: Tables 1, 2, S12 and S13 as computed (`table1_2_numeric.csv` = mean and SD of Tables 1 and 2;
   `table_s12_formatted.csv` = Table S12 in the layout of the paper)
+
+Code: `compare_models.py`.
