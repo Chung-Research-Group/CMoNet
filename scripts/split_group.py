@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Group-based train/val/test split: structures sharing a group never end up in different subsets.
 
-Stratified by class (hydrophilic when log10 K_H >= --threshold, default -3), as the splits of the paper.
+Stratified by the target (strata_of): by class labels for a non-numeric target column, by the two classes of
+--threshold for a numeric one (the splits of the paper: log10 K_H of water, --threshold -3), otherwise by --n_bins
+quantile bins of the numeric target (--n_bins 0: no stratification).
 
 Groups come from an existing group column, from MOFid (metal|linker|topology), or, if neither is given,
 each structure is its own group (equivalent to a random split)."""
@@ -172,6 +174,25 @@ def build_groups(df: pd.DataFrame, id_col, v1_col, v2_col, metal_col_name, refco
 
 
 
+def strata_of(values, threshold=None, n_bins=5, min_count=1):
+    """Strata of the target column and their names: class labels for a non-numeric column, below/above threshold,
+    or quantile bins of a numeric column; the number of bins is lowered until every bin has min_count structures
+    (one stratum with n_bins 0 or when no binning fits)."""
+    num = pd.to_numeric(values, errors="coerce")
+    if values.isna().any():
+        sys.exit(f"{int(values.isna().sum())} missing targets")
+    if num.isna().any():                                 # class labels
+        codes, names = pd.factorize(values.astype(str), sort=True)
+        return codes, [str(n) for n in names]
+    if threshold is not None:
+        return (num >= threshold).astype(int).to_numpy(), [f"< {threshold:g}", f">= {threshold:g}"]
+    for nb in range(n_bins or 0, 1, -1):
+        codes, edges = pd.qcut(num, nb, labels=False, retbins=True, duplicates="drop")
+        if np.bincount(codes.astype(int)).min() >= min_count and len(edges) > 2:
+            return codes.astype(int).to_numpy(), [f"[{a:.3g}, {b:.3g}]" for a, b in zip(edges[:-1], edges[1:])]
+    return np.zeros(len(values), dtype=int), ["all"]
+
+
 def stratified_group_split(strata, groups, n_folds, seed):
     """Fold k = n_folds-2 -> val, n_folds-1 -> test, the rest train (n_folds=10 gives 8:1:1)."""
     from sklearn.model_selection import StratifiedGroupKFold
@@ -185,9 +206,12 @@ def stratified_group_split(strata, groups, n_folds, seed):
 def main() -> int:
     """Group duplicate structures and write a grouped split."""
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--labels", required=True, help="label CSV: id column and log10 K_H column")
-    p.add_argument("--target_col", default=None, help="log10 K_H column (default: first column after the id)")
-    p.add_argument("--threshold", type=float, default=-3.0, help="hydrophilic when log10 K_H >= threshold")
+    p.add_argument("--labels", required=True, help="label CSV: id column and target column")
+    p.add_argument("--target_col", default=None, help="target column (default: first column after the id)")
+    p.add_argument("--threshold", type=float, default=None,
+                   help="stratify by target >= threshold (paper: -3 for log10 K_H of water)")
+    p.add_argument("--n_bins", type=int, default=5,
+                   help="numeric target without --threshold: stratify by this many quantile bins (0: none)")
     p.add_argument("--outdir", default="data/split", help="output folder (default: data/split)")
     p.add_argument("--id_col", default="id", help="id column in the label file and --structures (default: id)")
     p.add_argument("--structures", default=None,
@@ -259,8 +283,7 @@ def main() -> int:
     tcol = args.target_col or target_cols[0]
     if tcol not in lab.columns:
         sys.exit(f"column {tcol} not in {args.labels}")
-    cls = (lab[tcol].astype(float) >= args.threshold).astype(int)
-    strata = cls.to_numpy()
+    strata, names = strata_of(lab[tcol], args.threshold, args.n_bins, min_count=args.n_folds)
     n_groups = df["group_id"].nunique()
     if n_groups < args.n_folds:
         sys.exit(f"{n_groups} groups are fewer than --n_folds {args.n_folds}; lower --n_folds")
@@ -268,14 +291,16 @@ def main() -> int:
     assert (df.groupby("group_id")["split"].nunique() == 1).all(), "a group spans several subsets"
 
     log(f"\nstructures {len(df)}   groups {n_groups}")
-    log(f"{'split':8s} {'structures':>11s} {'groups':>8s}   hydrophobic/hydrophilic")
+    log(f"strata of {tcol}: " + ", ".join(names))
+    log(f"{'split':8s} {'structures':>11s} {'groups':>8s}   structures per stratum")
     for s in ("train", "val", "test"):
-        sub = df["split"] == s
-        extra = f"   {int((cls[sub] == 0).sum())}/{int((cls[sub] == 1).sum())}"
+        sub = (df["split"] == s).to_numpy()
+        extra = "   " + "/".join(str(int((strata[sub] == k).sum())) for k in range(len(names)))
         log(f"{s:8s} {int(sub.sum()):11d} {df.loc[sub, 'group_id'].nunique():8d}{extra}")
 
     js = {s: sorted(df.loc[df["split"] == s, "id"]) for s in ("train", "val", "test")}
-    meta = dict(seed=args.seed, n_folds=args.n_folds, threshold=args.threshold, n_structures=len(df),
+    meta = dict(seed=args.seed, n_folds=args.n_folds, target_col=tcol, threshold=args.threshold,
+                strata=names, n_structures=len(df),
                 n_groups=int(n_groups), counts={k: len(v) for k, v in js.items()})
     (outdir / "split.json").write_text(json.dumps({**meta, **js}, indent=1), encoding="utf-8")
     df.to_csv(outdir / "split_assignment.csv", index=False)

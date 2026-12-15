@@ -2,6 +2,8 @@
 
 This guide runs the whole CMoNet workflow on 20 example structures, on a CPU, in a few minutes. Run every command from
 the repository folder. To use your own MOFs, replace the example files with yours (Step 1) and run the same commands.
+The example target is log<sub>10</sub> K<sub>H</sub> of water with the class boundary of the paper (`--threshold -3`,
+`--target_name log10_KH`); for another property or for class labels see [Other properties](#other-properties).
 
 The examples are 20 MOFs from the literature-SI subset of the CoRE MOF 2024 database
 (https://zenodo.org/records/15055758), unmodified; the CIFs contain PACMAN partial charges (`_atom_site_charge`).
@@ -81,18 +83,20 @@ structure grows with the cell size, so use more `--workers` for large sets. The 
 
 Duplicate structures of the same MOF must stay in the same subset; otherwise the test set contains copies of training
 structures. `split_group.py` groups structures with the same metal, linkers, and topology from their MOFid and
-splits by group, stratified by class:
+splits by group, stratified by class (here hydrophobic / hydrophilic at `--threshold -3`):
 
 ```bash
 python scripts/split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
-    --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --n_folds 5 --outdir data/split
+    --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --n_folds 5 --threshold -3 \
+    --outdir data/split
 ```
 
 Expected output:
 
 ```
 structures 20   groups 16
-split     structures   groups   hydrophobic/hydrophilic
+strata of log_KH: < -3, >= -3
+split     structures   groups   structures per stratum
 train             12        9   6/6
 val                4        3   2/2
 test               4        4   2/2
@@ -113,6 +117,7 @@ test               4        4   2/2
 
 ```bash
 python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label_file examples/labels_regression.csv \
+    --threshold -3 --target_name log10_KH \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 ```
 
@@ -125,14 +130,14 @@ the final CMoNet of the paper.
 
 ```bash
 python scripts/train.py --run_name example --params_json results/tune/best_params.json --max_epochs 10 --patience 10 \
-    --label_file examples/labels_regression.csv --split_file data/split/split.json \
-    --group_file data/split/split_assignment.csv
+    --label_file examples/labels_regression.csv --threshold -3 --target_name log10_KH \
+    --split_file data/split/split.json --group_file data/split/split_assignment.csv
 ```
 
 Expected output (one line per epoch, then the test metrics):
 
 ```
-epoch 001 | loss ... | val MAE ... | val ROC-AUC ... | 2.6 s
+epoch 001 | loss ... | val mae ... | val auc ... | 2.6 s
 ...
 test mae       material ...   structure ...
 ...
@@ -143,8 +148,9 @@ saved to results/train/example
 |---|---|
 | `best.pt` | Weights of the epoch with the best validation ROC-AUC |
 | `config.json` | All settings of the run |
+| `task.json` | Task, output name, threshold, classes and epoch selection (read by `predict.py`) |
 | `norm_stats.json` | Grid mean and standard deviation over the training structures |
-| `history.json` | Training loss, validation MAE and ROC-AUC per epoch |
+| `history.json` | Training loss, selection score, validation MAE and ROC-AUC per epoch |
 | `results.json` | Test MAE, RMSE, R², Spearman, ROC-AUC, accuracy, MCC, recall (structure and material level) |
 | `test_predictions.csv` | `id`, `group_id`, `y_true`, `log10_KH_true`, `log10_KH_pred` |
 
@@ -187,6 +193,22 @@ reproduce the stored predictions of the paper to within 1e-3.
 2. Only prediction: Step 2 with `--cif_dir <your folder>`, then the second command of Step 6.
 3. Training on your data: write a label CSV (Step 1b), then Steps 2–6 with your files in place of the examples.
 
+## Other properties
+
+The commands are the same for any property; only the target options change:
+
+| Target | Options of `split_group.py` | Options of `tune.py` and `train.py` |
+|---|---|---|
+| Numeric property | `--target_col <column>` (stratified by quantile bins) | `--target_col <column>` (epoch by validation MAE) |
+| Numeric property with a class boundary | `--target_col <column> --threshold <t>` | `--target_col <column> --threshold <t>` (epoch by validation ROC-AUC) |
+| Class labels (two or more) | `--target_col <column>` | `--target_col <column> --task classification` |
+| Two classes from a numeric property | `--target_col <column> --threshold <t>` | `--target_col <column> --task classification --threshold <t>` |
+
+For classification the classes are the sorted distinct labels, the loss is cross-entropy with the classes weighted
+equally, the epoch is chosen by the material-level validation ROC-AUC (one-vs-rest mean for more than two classes;
+`--select_by f1` for macro F1), and `test_predictions.csv` holds `<name>_true`, `<name>_pred` and one `prob_<class>`
+column per class. `predict.py` averages the class probabilities of the models.
+
 All options of every script are listed at the end of this page and with `--help`.
 
 ## All commands of the example
@@ -196,14 +218,16 @@ python scripts/generate_graphs.py --cif_dir examples/cifs --output_dir data/grap
 python scripts/generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
 
 python scripts/split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
-    --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --n_folds 5 --outdir data/split
+    --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --n_folds 5 --threshold -3 \
+    --outdir data/split
 
 python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label_file examples/labels_regression.csv \
+    --threshold -3 --target_name log10_KH \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 
 python scripts/train.py --run_name example --params_json results/tune/best_params.json --max_epochs 10 --patience 10 \
-    --label_file examples/labels_regression.csv --split_file data/split/split.json \
-    --group_file data/split/split_assignment.csv
+    --label_file examples/labels_regression.csv --threshold -3 --target_name log10_KH \
+    --split_file data/split/split.json --group_file data/split/split_assignment.csv
 
 python scripts/predict.py --model_dir results/train/example --graph_dir data/graphs --grid_dir data/grids \
     --split_file data/split/split.json --subset test --label_file examples/labels_regression.csv \
@@ -248,6 +272,7 @@ The same split with the scripts of Steps 4–6:
 
 ```bash
 python scripts/train.py --run_name gcca_fold0 --label_file data/target.csv --target_col "K_H(mmol/g) Pa)" --log10 \
+    --threshold -3 --target_name log10_KH \
     --split_file data/splits/split_group/cv5_folds/split_fold0.json \
     --group_file data/groups/groups.csv \
     --norm_stats_file data/norm_stats/norm_group/cv5_fold0.json \
@@ -296,8 +321,9 @@ The grid spacing (0.5 Å), probe radius (1.4 Å), and Ewald settings are those o
 | Option | Default | Description |
 |---|---|---|
 | `--labels` | required | Label CSV. |
-| `--target_col` | first column after the id | log<sub>10</sub> K<sub>H</sub> column. |
-| `--threshold` | `-3` | Class boundary used for stratification. |
+| `--target_col` | first column after the id | Target column; class labels or a numeric property. |
+| `--threshold` | none | Stratify a numeric target by the classes ≥ / < threshold (paper: `-3`). |
+| `--n_bins` | `5` | Numeric target without `--threshold`: stratify by quantile bins (fewer when a bin would hold fewer structures than `--n_folds`; `0`: no stratification). |
 | `--outdir` | `data/split` | Output folder. |
 | `--id_col` | `id` | Id column in the label CSV and in `--structures`. |
 | `--structures` | none | CSV with one row per structure and the grouping columns below. Without it every structure is its own group. |
@@ -316,7 +342,7 @@ The grid spacing (0.5 Å), probe radius (1.4 Å), and Ewald settings are those o
 | Option | Default | Description |
 |---|---|---|
 | `--labels` | required | Label CSV. |
-| `--target_col`, `--threshold` | first column after the id, `-3` | Class used for stratification. |
+| `--target_col`, `--threshold`, `--n_bins` | first column after the id, none, `5` | Stratification, as in `split_group.py`. |
 | `--outdir` | `data/split_random` | Output folder. |
 | `--id_col` | `id` | Id column. |
 | `--val_frac`, `--test_frac` | `0.1`, `0.1` | Fractions of the validation and test sets. |
@@ -334,13 +360,15 @@ Data and output:
 | `--run_name` | required | Run folder name; results go to `<result_dir>/<run_name>/`. |
 | `--result_dir` | `results/train` | Parent folder of the run folders. |
 | `--label_file` | required | Label CSV. |
-| `--target_col` | first numeric column | log<sub>10</sub> K<sub>H</sub> column. |
-| `--log10` | off | The target column holds K<sub>H</sub>; its log<sub>10</sub> is used. |
+| `--target_col` | first column after the id (first numeric one for regression) | Target column. |
+| `--task` | `regression` | `regression` of a numeric target or `classification` of class labels. |
+| `--target_name` | the target column name | Prefix of the output columns `<name>_true`, `<name>_pred`. |
+| `--log10` | off | Take log<sub>10</sub> of the target column (positive values; for example K<sub>H</sub>). |
 | `--split_file` | required | `split.json` from `split_group.py` or `split_random.py`. |
 | `--group_file` | none | CSV with `id` and `group_id` (`split_assignment.csv`). Without it every structure is its own group. |
 | `--graph_dir`, `--grid_dir` | `data/graphs`, `data/grids` | Input folders. Structures without input files are skipped and reported. |
 | `--norm_stats_file` | computed | Grid statistics of this split; by default computed from the training structures. |
-| `--threshold` | `-3` | Hydrophilic when log<sub>10</sub> K<sub>H</sub> ≥ threshold (classes for the loss weights and the classification metrics). |
+| `--threshold` | none | Class boundary of a numeric target. Regression: classes for the unit weights, the classification metrics and the epoch selection (paper: `-3`, hydrophilic when log<sub>10</sub> K<sub>H</sub> ≥ −3). Classification: makes two classes from a numeric column. |
 
 Model and training:
 
@@ -351,7 +379,7 @@ Model and training:
 | `--params_json` | paper, split 1 | `best_params.json` from `tune.py`, or a file in `configs/regression/params_runs/`. |
 | `--batch_size` | from `--params_json` | Structures per batch. |
 | `--max_epochs`, `--patience` | `300`, `30` | Epoch budget and early stopping. |
-| `--select_by` | `auc` | Epoch selection by the material-level validation ROC-AUC (paper) or MAE. With one class in the validation set, MAE is used. |
+| `--select_by` | `auc` with classes, else `mae` | Epoch selection by a material-level validation metric: `auc` (ROC-AUC), `mae` (regression) or `f1` (macro F1). With one class in the validation set, `mae` (regression) or `f1` is used. |
 | `--seed` | `42` | Training seed. |
 | `--num_workers` | `2` | Data-loading processes. |
 | `--device` | `cuda` if available | `cpu` or `cuda`. |
@@ -378,12 +406,12 @@ Model and training:
 |---|---|---|
 | `--graph_dir`, `--grid_dir` | required | Input folders. |
 | `--output` | required | Output CSV. |
-| `--model_dir` | the 15 final CMoNet models | One or more run folders with `config.json` and `best.pt` (`train.py` output or `results/runs/...`). |
+| `--model_dir` | the 15 final CMoNet models | One or more run folders with `config.json` and `best.pt` (`train.py` output or `results/runs/...`), all of one task (`task.json`; the runs of the paper have none and predict log<sub>10</sub> K<sub>H</sub>). |
 | `--ids` | every graph in `--graph_dir` | Structure ids to predict. |
 | `--split_file` + `--subset` | none, `test` | Predict one subset of a split. |
 | `--label_file`, `--target_col`, `--log10` | none | Evaluate against these targets; metrics go to `<output>_metrics.json`. |
 | `--group_file` | none | Adds material-level metrics. |
-| `--threshold` | `-3` | Class boundary. |
+| `--threshold` | that of the models | Regression: class boundary of the mean prediction (`class` column). |
 | `--batch_size` | `8` | Structures per batch (speed and memory only). |
 | `--device` | `cuda` if available | `cpu` or `cuda`. |
 

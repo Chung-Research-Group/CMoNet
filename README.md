@@ -66,28 +66,41 @@ python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output
 
 ## Train on your own data
 
-CMoNet can be trained on any numeric property given per structure (a regression target), for example the logarithm of an
-adsorption constant. Make the graphs and grids as above, and add a label CSV with an id column (`id`, `mof_id`, `coreid`
-or `name`, equal to the CIF name) and the property, and a structure CSV with MOFid and metal types (or your own group
-column, `--group_col`) to keep duplicate structures of one MOF in the same set. Then split, train and evaluate:
+The same architecture can be trained on any property given per structure: **regression** of a numeric value, or
+**classification** into two or more classes. Make the graphs and grids as above and add a label CSV with an id column
+(`id`, `mof_id`, `coreid` or `name`, equal to the CIF name) and your property column. A structure CSV with MOFid and
+metal types (or your own group column, `--group_col`) keeps duplicate structures of one MOF in the same set.
 
 ```bash
-python scripts/split_group.py --labels my_labels.csv --structures my_structures.csv \
+# split (stratified by the classes, or by quantile bins of a numeric property)
+python scripts/split_group.py --labels my_labels.csv --target_col my_property --structures my_structures.csv \
     --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --outdir data/split
-python scripts/train.py --run_name my_run --label_file my_labels.csv --target_col my_property \
-    --threshold <value> --select_by mae \
+
+# regression of a numeric property
+python scripts/train.py --run_name my_reg --label_file my_labels.csv --target_col my_property \
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
-python scripts/predict.py --model_dir results/train/my_run --graph_dir data/graphs --grid_dir data/grids \
-    --split_file data/split/split.json --subset test --label_file my_labels.csv --target_col my_property \
-    --threshold <value> --output results/train/my_run/test_pred.csv
+
+# classification of class labels (strings or integers)
+python scripts/train.py --run_name my_cls --label_file my_labels.csv --target_col my_class --task classification \
+    --split_file data/split/split.json --group_file data/split/split_assignment.csv
+
+# predict with the trained models (several run folders are averaged)
+python scripts/predict.py --model_dir results/train/my_reg --graph_dir data/graphs --grid_dir data/grids \
+    --output my_predictions.csv
 ```
 
-- The property is used as given (no rescaling); bring it to the order of 1, as the paper did with log<sub>10</sub>
-  K<sub>H</sub> (take `--log10` of a positive property, or standardize it).
-- `--threshold` divides the structures into two classes. The classes balance the loss weights, give the classification
-  metrics, and, with `--select_by auc` (the paper), choose the epoch by the validation ROC-AUC. Without a meaningful
-  threshold, use `--select_by mae`.
-- The output columns keep the names of the paper (`log10_KH_*`, `hydrophilic`/`hydrophobic`) whatever the property.
+| Task | Loss | Epoch selection (validation) | Output columns |
+|---|---|---|---|
+| regression | SmoothL1 | MAE | `<name>_true`, `<name>_pred` |
+| regression with `--threshold t` | SmoothL1 | ROC-AUC of the classes ≥ t / < t | as above, plus `y_true` |
+| classification | cross-entropy, classes balanced | ROC-AUC (`--select_by f1`: macro F1) | `<name>_true`, `<name>_pred`, `prob_<class>` |
+
+- `<name>` is the target column name, or `--target_name`. `--log10` takes log<sub>10</sub> of a positive property.
+- The property is used as given; for regression bring it to the order of 1 (for example with `--log10`, or by
+  standardizing it).
+- The model, hyperparameters (`--params_json`, or your own from `tune.py`) and training schedule are those of the
+  final CMoNet. The paper setting is regression of log<sub>10</sub> K<sub>H</sub> with `--threshold -3`.
+- Each run folder keeps its task in `task.json`, which `predict.py` reads.
 
 Step-by-step guide on 20 example MOFs, hyperparameter tuning (`tune.py`), and all options:
 [`examples/README.md`](examples/README.md).

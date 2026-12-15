@@ -3,11 +3,12 @@
 
 Search space, objective and training settings of the paper (paper/training/tune_paper.py): each trial trains
 up to --max_epochs (default 100) with patience --patience (default 10) and is scored by the best material-level
-validation ROC-AUC. The test set is not used. Outputs in --output: best_params.json (input of train.py --params_json),
+validation metric of --select_by (as in train.py; the paper: ROC-AUC with --threshold -3). The test set is not used.
+Outputs in --output: best_params.json (input of train.py --params_json),
 all_trials.csv, norm_stats.json.
 
 Example:
-    python scripts/tune.py --output results/tune --n_trials 100 --label_file examples/labels_regression.csv \
+    python scripts/tune.py --output results/tune --n_trials 100 --label_file examples/labels_regression.csv --threshold -3 \
         --split_file data/split/split.json --group_file data/split/split_assignment.csv
 """
 import argparse
@@ -69,8 +70,8 @@ def main():
     a = p.parse_args()
 
     os.makedirs(a.output, exist_ok=True)
-    target, groups, split = E.prepare_data(a)
-    base = E.new_config(a)
+    task, target, groups, split = E.prepare_data(a)
+    base = E.new_config(a, task)
     stats = None
     if base.use_grid:
         if a.norm_stats_file:
@@ -82,18 +83,18 @@ def main():
 
     def objective(trial):
         """Best validation score of one trial."""
-        config = E.new_config(a)
+        config = E.new_config(a, task)
         params = suggest(trial, config)
         E.set_seed(a.seed)
-        _, best, _ = E.train_model(config, target, groups, split, stats, device, a.threshold,
-                                   log=lambda *x: None)
+        _, best, _ = E.train_model(config, target, groups, split, stats, device, task, log=lambda *x: None)
         print(f'trial {trial.number}: val score {best:.4f} {params}', flush=True)
         return best
 
     study = optuna.create_study(direction='maximize', sampler=optuna.samplers.TPESampler(seed=42))
     study.optimize(objective, n_trials=a.n_trials)
     best = dict(best_params=study.best_params, fixed_params=FIXED_PARAMS, best_value=study.best_value,
-                n_trials=a.n_trials, fusion_type=a.fusion_type, split_file=os.path.abspath(a.split_file))
+                n_trials=a.n_trials, fusion_type=a.fusion_type, **task.to_dict(),
+                split_file=os.path.abspath(a.split_file))
     json.dump(best, open(os.path.join(a.output, 'best_params.json'), 'w'), indent=2)
     study.trials_dataframe().to_csv(os.path.join(a.output, 'all_trials.csv'), index=False)
     print(f'best value {study.best_value:.4f}: {study.best_params}\nsaved to {a.output}')

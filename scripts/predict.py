@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Predict log10 K_H of water with trained CMoNet models.
+"""Predict a property with trained CMoNet models and average them.
 
 By default the 15 final CMoNet (GCCA) models of the paper are used (results/runs/regression/group/best_gcca_f*_s*,
-5 splits x 3 seeds); --model_dir takes run folders written by train.py instead. Each model standardizes the grid with
-the statistics of its own training set. The output CSV has the prediction of every model, their mean
-(log10_KH_pred_mean) and standard deviation, and the class from the mean (hydrophilic when >= --threshold).
+5 splits x 3 seeds; log10 K_H of water, hydrophilic when >= -3); --model_dir takes run folders written by train.py
+instead (all of one task, read from their task.json). Each model standardizes the grid with the statistics of its own
+training set.
+Regression output: the prediction of every model, their mean (<name>_pred_mean) and standard deviation
+(<name>_pred_std), and, when the task has a threshold, the class of the mean.
+Classification output: the predicted class of every model, the mean class probabilities (prob_<class>) and the class
+of the highest mean probability (<name>_pred).
 With --label_file the predictions are evaluated (structure level; material level with --group_file).
 
 Examples:
@@ -45,7 +49,8 @@ def main():
     p.add_argument('--target_col', default=None)
     p.add_argument('--log10', action='store_true')
     p.add_argument('--group_file', default=None, help='split_assignment.csv for material-level metrics')
-    p.add_argument('--threshold', type=float, default=E.THRESHOLD)
+    p.add_argument('--threshold', type=float, default=None,
+                   help='regression: class boundary of the mean prediction (default: that of the models)')
     p.add_argument('--batch_size', type=int, default=8)
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     a = p.parse_args()
@@ -65,37 +70,62 @@ def main():
     runs = a.model_dir or sorted(glob.glob(str(E.ROOT / DEFAULT_RUNS)))
     if not runs:
         sys.exit('no trained model found')
+    tasks = [E.load_task(r).to_dict() for r in runs]
+    if any({k: t[k] for k in ('task', 'classes')} != {k: tasks[0][k] for k in ('task', 'classes')} for t in tasks):
+        sys.exit('the models have different tasks or classes (task.json)')
+    task = E.Task.from_dict(tasks[0])
+    if a.threshold is not None and task.kind == 'regression':
+        task = E.Task('regression', task.name, a.threshold, None, None)
     device = torch.device(a.device)
     groups = E.read_groups(a.group_file, ids)
 
-    table = pd.DataFrame(index=ids)
+    n = task.name
+    per_model, probs = pd.DataFrame(index=ids), []
     for r in runs:
-        model, config, stats = E.load_run(r, device)
+        model, config, stats, _ = E.load_run(r, device)
         config.graph_dir, config.grid_dir = a.graph_dir, a.grid_dir
         config.batch_size, config.num_workers = a.batch_size, 0
-        loader = E.make_loader(ids, {}, groups, config, stats, False, a.threshold)
-        pr = E.predict_loader(model, loader, device)
+        loader = E.make_loader(ids, {}, groups, config, stats, False, task)
+        pr = E.predict_loader(model, loader, device, task).set_index('id').loc[ids]
         name = os.path.basename(os.path.normpath(r))
-        table[name] = pd.Series(pr.log10_KH_pred.values, index=pr.id.values)
+        if task.kind == 'classification':
+            P = pr[[f'prob_{k}' for k in range(task.n_out)]].values
+            probs.append(P)
+            per_model[name] = [task.classes[k] for k in P.argmax(axis=1)]
+        else:
+            per_model[name] = pr['pred'].values
         print(f'{name}: done')
-    cols = list(table.columns)
-    table['log10_KH_pred_mean'] = table[cols].mean(axis=1)
-    table['log10_KH_pred_std'] = table[cols].std(axis=1, ddof=1) if len(cols) > 1 else np.nan
-    table['class'] = np.where(table['log10_KH_pred_mean'] >= a.threshold, 'hydrophilic', 'hydrophobic')
+    cols = list(per_model.columns)
+    table = per_model.copy()
+    if task.kind == 'classification':
+        P = np.mean(probs, axis=0)
+        for k, c in enumerate(task.classes):
+            table[f'prob_{c}'] = P[:, k]
+        table[f'{n}_pred'] = [task.classes[k] for k in P.argmax(axis=1)]
+    else:
+        table[f'{n}_pred_mean'] = table[cols].mean(axis=1)
+        table[f'{n}_pred_std'] = table[cols].std(axis=1, ddof=1) if len(cols) > 1 else np.nan
+        if task.threshold is not None:
+            table['class'] = np.where(table[f'{n}_pred_mean'] >= task.threshold, task.classes[1], task.classes[0])
     table.index.name = 'id'
     os.makedirs(os.path.dirname(os.path.abspath(a.output)), exist_ok=True)
     table.to_csv(a.output)
     print(f'{len(ids)} structures, {len(cols)} models -> {a.output}')
 
     if a.label_file:
-        target, _ = E.read_targets(a.label_file, a.target_col, a.log10)
+        target, _, _ = E.read_targets(a.label_file, a.target_col, a.log10, task.kind,
+                                      task.threshold if task.kind == 'classification' else None, task.classes)
         known = [m for m in ids if m in target]
-        pr = pd.DataFrame(dict(id=known, group_id=[groups[m] for m in known],
-                               log10_KH_pred=table.loc[known, 'log10_KH_pred_mean'].values))
-        m, _ = E.evaluate(pr, target, a.threshold)
+        pr = pd.DataFrame(dict(id=known, group_id=[groups[m] for m in known]))
+        if task.kind == 'classification':
+            for k, c in enumerate(task.classes):
+                pr[f'prob_{k}'] = table.loc[known, f'prob_{c}'].values
+        else:
+            pr['pred'] = table.loc[known, f'{n}_pred_mean'].values
+        m, _ = E.evaluate(pr, target, task)
         out = os.path.splitext(a.output)[0] + '_metrics.json'
         json.dump(m, open(out, 'w'), indent=2)
-        for k in ('mae', 'rmse', 'r2', 'spearman', 'auc', 'accuracy', 'mcc'):
+        for k in ('mae', 'rmse', 'r2', 'spearman', 'auc', 'accuracy', 'f1_macro', 'mcc'):
             if f'{k}_structure' in m:
                 print(f'{k:9s} structure {m[k + "_structure"]:.4f}' +
                       (f'   material {m[k + "_material"]:.4f}' if a.group_file else ''))

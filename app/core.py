@@ -139,9 +139,10 @@ def predict(models, ids, work, device='cpu'):
     for name, model, config, stats in models:
         config.graph_dir, config.grid_dir = str(Path(work) / 'graphs'), str(Path(work) / 'grids')
         config.batch_size, config.num_workers = 4, 0
-        pr = E.predict_loader(model, E.make_loader(ids, {}, groups, config, stats, False, THRESHOLD),
-                              torch.device(device))
-        for i, p in zip(pr.id, pr.log10_KH_pred):
+        task = E.Task.from_dict(E.PAPER_TASK)
+        pr = E.predict_loader(model, E.make_loader(ids, {}, groups, config, stats, False, task),
+                              torch.device(device), task)
+        for i, p in zip(pr.id, pr.pred):
             per[i].append(float(p))
     return {i: (float(np.mean(v)), float(np.std(v, ddof=1)), v) for i, v in per.items()}
 
