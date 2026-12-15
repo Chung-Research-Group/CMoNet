@@ -4,8 +4,8 @@
 same MOF in the training or validation set, under the group-based and the ungrouped split; (b) also shows the
 ROC-AUC obtained from the labels of the duplicates alone. (c) Change under the ungrouped split with the group
 bootstrap 95% intervals of Table S18.
-Inputs: data/leakage_material.json, data/leakage_delta_ci.csv (analysis/leakage/fig4_delta_ci.csv),
-data/leakage_lookup.csv (analysis/leakage/lookup_vs_models.csv).
+Inputs: data/leakage_material.json, data/leakage_delta_ci.csv (analysis/leakage_and_duplicates/leakage/fig4_delta_ci.csv),
+data/leakage_lookup.csv (analysis/leakage_and_duplicates/leakage/lookup_vs_models.csv).
 Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
   python3 -I scripts/make_fig4.py [OUTDIR]
 """

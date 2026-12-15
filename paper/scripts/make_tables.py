@@ -5,13 +5,13 @@ hyperparameters.
   python -I make_tables.py <analysis root> <out tables dir>
 
 Sources (nothing is recomputed here):
-  Table1, Table2    <analysis>/main_comparison/tables/table1_2_numeric.csv (mean and SD over the five split averages,
+  Table1, Table2    <analysis>/main_results/main_comparison/tables/table1_2_numeric.csv (mean and SD over the five split averages,
                     each the mean of three seeds; class at log10 K_H >= -3) and, for the three descriptor random
-                    forests, <analysis>/descriptor_rf/per_split.csv
+                    forests, <analysis>/main_results/descriptor_rf/per_split.csv
   TableS10, S11, S15  tuned hyperparameters of CMoNet, CGCNN and the separately tuned ablation variants
                     (configs/regression/params_tuned/, configs/regression/gcca_main/params_tuned/);
                     hyperparameter_sources.csv lists the file of every value
-  TableS12, S13     <analysis>/main_comparison/tables/table_s12.csv, table_s13.csv
+  TableS12, S13     <analysis>/main_results/main_comparison/tables/table_s12.csv, table_s13.csv
 """
 import json
 import sys
@@ -22,7 +22,7 @@ import pandas as pd
 AR, OUT = (Path(a).resolve() for a in sys.argv[1:3])
 ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / 'configs/regression'
-TAB = AR / 'main_comparison/tables'
+TAB = AR / 'main_results/main_comparison/tables'
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -34,7 +34,7 @@ def save(name, df):
 
 # ---------------------------------------------------------------- Tables 1 and 2
 N = pd.read_csv(TAB / 'table1_2_numeric.csv').set_index('model')
-rf = pd.read_csv(AR / 'descriptor_rf/per_split.csv')
+rf = pd.read_csv(AR / 'main_results/descriptor_rf/per_split.csv')
 for k in ('Descriptor RF', 'RF + PACMAN', 'RF + EQeq'):
     x = rf[rf.model == k]
     assert len(x) == 5, k

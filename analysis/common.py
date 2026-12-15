@@ -4,7 +4,7 @@ Data: the 2,674 structures (data/labels.csv, data/target.csv) and their duplicat
 Runs: results/runs/regression/<experiment>/<run>/ (a run counts only when results.json and test_predictions.csv exist).
 Score: the predicted log10 K_H (column log10_KH_pred); a structure is classified as hydrophilic when the score >= -3.
 MOF (evaluation unit, "material"): a (group_id, y_true) pair; its score is the mean over its structures.
-Outputs: analysis/<item>/ (or $ANALYSIS_OUT/<item>/ when that variable is set, e.g. to compare with the stored files).
+Outputs: analysis/<topic>/<item>/ (or $ANALYSIS_OUT/<topic>/<item>/ when that variable is set, e.g. to compare with the stored files).
 NB test: corrected resampled t-test over the J split averages, variance factor 1/J + 0.2/0.7, df J - 1.
 """
 import json
@@ -20,7 +20,7 @@ ROOT = Path(os.environ.get('CMONET_ROOT') or next(p for p in Path(__file__).reso
 DATA = ROOT / 'data'
 RUNS = ROOT / 'results/runs/regression'
 OUT = Path(os.environ.get('ANALYSIS_OUT', str(ROOT / 'analysis')))
-PR = OUT / 'predictions'   # long tables of test predictions (predictions/make_predictions.py)
+PR = OUT / 'main_results/predictions'   # long tables of test predictions (main_results/predictions/make_predictions.py)
 THR = -3.0
 SEEDS, FOLDS = (22, 32, 42), tuple(range(5))
 

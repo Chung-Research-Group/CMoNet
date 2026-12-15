@@ -12,11 +12,11 @@ Writes <build>/scripts/ (copy of paper/figure_scripts/) and <build>/data/:
   umap_coordinates.csv          UMAP of the pore descriptors (umap_descriptors.py; cached in <cache>/umap/)
   irmof1_grid.npz               IRMOF-1 and its 0.5 A grid (make_irmof1_grid.py; cached in <cache>)
   grouped_cv_per_run.csv, confusion_counts.csv, pred_hydrophilic_fraction.csv, leakage_material.json
-                                from <analysis>/main_comparison/
+                                from <analysis>/main_results/main_comparison/
   common_set_auc.csv            ROC-AUC of CMoNet (GCCA) and MOFormer on the MOFs that MOFormer can process
   ungrouped_material_runs.csv   metrics of the runs of the ungrouped splits
-  leakage_delta_ci.csv, leakage_lookup.csv   from <analysis>/leakage/
-  test_predictions.csv          test predictions of all runs of the grouped splits (<analysis>/predictions/)
+  leakage_delta_ci.csv, leakage_lookup.csv   from <analysis>/leakage_and_duplicates/leakage/
+  test_predictions.csv          test predictions of all runs of the grouped splits (<analysis>/main_results/predictions/)
 Inputs that are missing are listed in <build>/missing_inputs.txt.
 """
 import hashlib
@@ -34,7 +34,7 @@ DATA = ROOT / 'data'
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
 AR, B, CACHE = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve()
-MC = AR / 'main_comparison'
+MC = AR / 'main_results/main_comparison'
 if B.exists():
     shutil.rmtree(B)
 D = B / 'data'
@@ -113,12 +113,12 @@ if need(MC / 'ungrouped/material_runs.csv'):
     u = pd.read_csv(MC / 'ungrouped/material_runs.csv')
     u[['model', 'fold', 'seed', 'accuracy_material', 'f1_weighted_material', 'roc_auc_material']].to_csv(
         D / 'ungrouped_material_runs.csv', index=False, float_format='%.6f')
-if need(AR / 'leakage/fig4_delta_ci.csv'):
-    shutil.copy(AR / 'leakage/fig4_delta_ci.csv', D / 'leakage_delta_ci.csv')
-if need(AR / 'leakage/lookup_vs_models.csv'):
-    shutil.copy(AR / 'leakage/lookup_vs_models.csv', D / 'leakage_lookup.csv')
-if need(AR / 'predictions/predictions_group_cv.csv'):
-    shutil.copy(AR / 'predictions/predictions_group_cv.csv', D / 'test_predictions.csv')
+if need(AR / 'leakage_and_duplicates/leakage/fig4_delta_ci.csv'):
+    shutil.copy(AR / 'leakage_and_duplicates/leakage/fig4_delta_ci.csv', D / 'leakage_delta_ci.csv')
+if need(AR / 'leakage_and_duplicates/leakage/lookup_vs_models.csv'):
+    shutil.copy(AR / 'leakage_and_duplicates/leakage/lookup_vs_models.csv', D / 'leakage_lookup.csv')
+if need(AR / 'main_results/predictions/predictions_group_cv.csv'):
+    shutil.copy(AR / 'main_results/predictions/predictions_group_cv.csv', D / 'test_predictions.csv')
 
 (B / 'missing_inputs.txt').write_text('\n'.join(missing) + ('\n' if missing else ''))
 print('build folder ->', B, '| missing inputs:', missing or 'none')

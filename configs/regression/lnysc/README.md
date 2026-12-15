@@ -11,4 +11,4 @@ Parameter files for the runs trained, validated and tested without the 281 Ln/Y/
 - Runs: `results/runs/regression/lnysc_removed/{name}_lnysc_f{k}_s{seed}`.
 
 These runs are compared with the grouped-CV runs evaluated with the Ln/Y/Sc structures removed from the test set only
-(identical test sets; Nadeau-Bengio corrected t test on the split-wise seed means). Results: `analysis/oms_lnysc/`.
+(identical test sets; Nadeau-Bengio corrected t test on the split-wise seed means). Results: `analysis/generalization/oms_lnysc/`.

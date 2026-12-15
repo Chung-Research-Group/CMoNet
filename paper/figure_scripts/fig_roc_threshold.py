@@ -4,7 +4,7 @@ distance of the reference log10 K_H from the threshold.
 Run by paper/build.sh in the build folder paper/_build (this script in scripts/, its inputs in data/):
   python3 -I scripts/fig_roc_threshold.py --data data/dataset/fig_data_slim.csv --pred data/test_predictions.csv
 
-data/test_predictions.csv (analysis/predictions/predictions_group_cv.csv): model, split, seed, mof_id, group_id,
+data/test_predictions.csv (analysis/main_results/predictions/predictions_group_cv.csv): model, split, seed, mof_id, group_id,
 y_true, score (predicted log10 K_H). A MOF (evaluation unit) is a (group_id, y_true) pair; the score is averaged over the
 structures of a MOF and then over the three seeds. Hydrophilic when the score >= -3.
 """

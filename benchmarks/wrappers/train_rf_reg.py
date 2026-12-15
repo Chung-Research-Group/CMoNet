@@ -12,7 +12,7 @@ existing run folders are skipped.   Usage: python train_rf_reg.py
 With --charge_stats pacman|eqeq (Table 1, "+ PACMAN / EQeq statistics"; grouped splits only): statistics of the partial
 charges of all atoms of the cell are added to the 60 descriptors (PACMAN: mean, variance, max, min, fraction |q| > 0.5 e,
 from the graphs data/inputs/graphs; EQeq: the same without the mean, from data/inputs/graphs_eqeq_all); runs in
-results/runs/descriptor_rf/rf_<charges>/, statistics in analysis/descriptor_rf/charge_stats_<charges>.csv.
+results/runs/descriptor_rf/rf_<charges>/, statistics in analysis/main_results/descriptor_rf/charge_stats_<charges>.csv.
 """
 import os as _os; from pathlib import Path as _P
 ROOT = _P(_os.environ.get('CMONET_ROOT') or next(p for p in _P(__file__).resolve().parents if (p / '.cmonet_root').exists()))  # repository root
@@ -27,7 +27,7 @@ from regression_common import load_target, group_weights, evaluate_frame   # noq
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--charge_stats', choices=['none', 'pacman', 'eqeq'], default='none')
 ARGS = ap.parse_args()
-D = ROOT / 'data'; OUT = ROOT / 'results/runs/regression'; FEAT = ROOT / 'analysis/descriptor_rf'
+D = ROOT / 'data'; OUT = ROOT / 'results/runs/regression'; FEAT = ROOT / 'analysis/main_results/descriptor_rf'
 ASR = D / 'filtered/dataset/ASR_data_without_error_unlabeled.csv'
 GRP = D / 'groups/groups.csv'
 SEEDS = (22, 32, 42); NJ = 8

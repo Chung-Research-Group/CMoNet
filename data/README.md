@@ -8,8 +8,8 @@ structures) are on the GitHub release (`bash download_data.sh --only inputs`).
 |---|---|
 | `structures.csv` | One row per labeled structure that passed the structure checks (5,132; 2,674 without open metal sites, `in_dataset`): CoRE ID, CIF name, metals, open-metal-site flag, deposition year, K<sub>H</sub> class and label, MOFid, MOFClassifier score, topology (database and CrystalNets), duplicate-group ids |
 | `labels.csv`, `target.csv` | Labels (1 = hydrophilic, log<sub>10</sub> K<sub>H</sub> ≥ −3) and K<sub>H</sub> (mmol g⁻¹ Pa⁻¹) of the 2,674 structures used in the paper |
-| `target_clip6_0.csv` | K<sub>H</sub> with log<sub>10</sub> K<sub>H</sub> clipped to [−6, 0] (Section 3.1, `analysis/clipping/`) |
-| `raw/ASR_water.csv` | Water Henry's constants of the CoRE MOF 2024 ASR structures (input of `scripts/dataset/step2_filter.py`) |
+| `target_clip6_0.csv` | K<sub>H</sub> with log<sub>10</sub> K<sub>H</sub> clipped to [−6, 0] (Section 3.1, `analysis/model_choices/clipping/`) |
+| `raw/ASR_water.csv` | Water Henry's constants of the CoRE MOF 2024 all-solvent-removed (ASR) structures (input of `scripts/dataset/step2_filter.py`) |
 | `filtered/` | Structure checks and labels: tables after each filtering stage, MOFClassifier scores, MOFid strings ([README](filtered/README.md)) |
 | `groups/` | Duplicate groups ([README](groups/README.md)) |
 | `splits/` | Grouped splits of the paper and the splits of the additional experiments ([README](splits/README.md)) |

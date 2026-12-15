@@ -44,22 +44,13 @@ of PyTorch, pymatgen and scikit-learn); Julia 1.11 with CrystalNets 1.2.0 (`envi
 - **Open metal sites**: structures with `Has OMS = Yes` are removed (2,458 of 5,132 labelled structures).
 - **Duplicate groups** and **splits**: docstrings of `step5_groups.py` and `step6_splits.py`.
 
-## Comparison with the stored data
+## Agreement with the stored data
 
-Checked against the stored data (`data/`), with the database files of the CoRE MOF 2024 team:
+Rerun with the database files of the CoRE MOF 2024 team, steps 2 and 5 reproduce `data/` exactly (2,674 structures,
+same groups), and steps 1 and 4 on the 20 example CIFs match the stored scores (to 1e-8) and formulas. Step 3
+(CrystalNets; `topology_sn` in `data/groups/groups.csv`) and steps 0–1 on the full database were not rerun.
 
-| Output | Compared with | Result |
-|---|---|---|
-| step 1 on 20 example CIFs (MOFClassifier 0.1.2, `core` model) | `data/filtered/dataset/mofclassifier_scores.csv` | equal to 1e-8 |
-| step 2 with the stored step 1 scores | `data/filtered/dataset/*.csv`, `data/labels.csv`, `data/target.csv` | identical (2,674 structures) |
-| step 4 on the 20 example CIFs | reduced formulas in `data/groups/groups.csv` | identical |
-| step 5 with the stored topologies and formulas | `data/groups/groups.csv` | identical groups |
-
-Not run here: step 3 (CrystalNets; its result is the `topology_sn` column of `data/groups/groups.csv`), and steps 0 and 1
-on the full database.
-
-The folds of the paper (`data/splits/split_group/cv5_folds/`) were made with the procedure of step 6 before the data
-set reached its final 2,674 structures, and then extended: the structures already present kept their fold, and each
-added structure joined the fold of its duplicate group, or a fold chosen to keep the class balance when its group was
-new. Step 6 on the final data set gives folds with the same rules but a different assignment; to compare with the
-paper, use the stored folds.
+The folds of the paper (`data/splits/split_group/cv5_folds/`) were made with the rules of step 6 before the data set
+reached its final size and then extended: existing structures kept their fold, and each added structure joined the fold
+of its duplicate group (or, for a new group, a fold that kept the class balance). Step 6 on the final data set therefore
+gives a different assignment; use the stored folds to compare with the paper.

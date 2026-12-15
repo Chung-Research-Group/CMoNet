@@ -19,11 +19,7 @@ and `results/runs/regression/time_bench/`.
 
 `benchmarks/wrappers/train_rf_reg.py` (CPU). Features (60 columns): 6 Zeo++ pore descriptors, one-hot of the 25 most common
 metals plus a Ln/Y/Sc flag, 12 element and pattern counts from the MOFid-v1 linker SMILES plus a "no MOFid" flag, and a
-one-hot of the 15 most common topologies (`analysis/descriptor_rf/`).
+one-hot of the 15 most common topologies.
 `RandomForestRegressor(n_estimators=500, min_samples_leaf=2, max_features='sqrt')`, trained on train+val with a sample
 weight of 1/n per (duplicate group, label) unit, seeds 22, 32 and 42.
-
-| split | test ROC-AUC (MOF level) |
-|---|---|
-| grouped 5-fold CV, mean ± SD of 15 runs | 0.785 ± 0.025 |
-| deposition-year split (454 MOFs) | 0.713 ± 0.001 |
+Results: `analysis/main_results/descriptor_rf/`.
