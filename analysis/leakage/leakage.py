@@ -116,10 +116,10 @@ print(R[['model', 'n_a', 'n_b', 'delta_a', 'delta_a_ci_lo', 'delta_a_ci_hi', 'de
 # each MOF counted once (pooled over the ungrouped splits)
 try:
     S = pd.read_csv(RR / 'main_comparison/ungrouped_vs_grouped.csv'); S = S[(S.set == 'material') & (S.metric == 'auc')]
-    r26 = pd.DataFrame(dict(model=S.A.str.split(' | ', regex=False).str[0], n_mof=S.n, n_splits=S.n_splits, auc_ungrouped_split_mean=S.fold_mean_a,
+    once = pd.DataFrame(dict(model=S.A.str.split(' | ', regex=False).str[0], n_mof=S.n, n_splits=S.n_splits, auc_ungrouped_split_mean=S.fold_mean_a,
                             auc_group_split_mean=S.fold_mean_b, diff_split_mean=S.diff_fold, p_nb_split_mean=S.p_t_fold,
                             diff_each_MOF_once=S.diff_pooled, ci_lo=S.ci_lo, ci_hi=S.ci_hi, p_boot=S.p_boot))
-    r26.round(4).to_csv(H / 'each_mof_once.csv', index=False); print(r26.round(3).to_string(index=False))
+    once.round(4).to_csv(H / 'each_mof_once.csv', index=False); print(once.round(3).to_string(index=False))
 except (pd.errors.EmptyDataError, FileNotFoundError):
     print('ungrouped_vs_grouped.csv missing: run main_comparison/compare_models.py first')
 

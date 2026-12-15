@@ -1,58 +1,30 @@
 # Step-by-step guide
 
-This guide runs the whole CMoNet workflow on 20 example structures, on a CPU, in a few minutes. Run every command from
-the repository folder. To use your own MOFs, replace the example files with yours (Step 1) and run the same commands.
-The example target is log<sub>10</sub> K<sub>H</sub> of water with the class boundary of the paper (`--threshold -3`,
-`--target_name log10_KH`); for another property or for class labels see [Other properties](#other-properties).
+The whole CMoNet workflow on 20 example structures, on a CPU, in a few minutes. Run every command from the repository
+folder; for your own MOFs, replace the example files (Step 1). The example target is log<sub>10</sub> K<sub>H</sub> of
+water with the class boundary of the paper (`--threshold -3`); for other properties see [Other properties](#other-properties).
 
-The examples are 20 MOFs from the literature-SI subset of the CoRE MOF 2024 database
-(https://zenodo.org/records/15055758), unmodified; the CIFs contain PACMAN partial charges (`_atom_site_charge`).
-
-| File | Content |
+| File in `examples/` | Content |
 |---|---|
-| `cifs/` | 20 CIFs, 34–132 atoms each |
-| `labels_regression.csv` | `id`, `log_KH` (log<sub>10</sub> of the Henry's constant of water, mmol g⁻¹ Pa⁻¹, from the database); 10 hydrophilic (≥ −3) and 10 hydrophobic |
+| `cifs/` | 20 CIFs from the literature-SI subset of CoRE MOF 2024 (https://zenodo.org/records/15055758), unmodified, with PACMAN charges |
+| `labels_regression.csv` | `id`, `log_KH` (log<sub>10</sub> K<sub>H</sub> of water, mmol g⁻¹ Pa⁻¹); 10 hydrophilic (≥ −3), 10 hydrophobic |
 | `structures.csv` | `id`, `refcode`, `mofid-v1`, `mofid-v2`, `metal_types`, `natoms`, `source` |
 
 ## Step 1. Prepare the input files
 
-CMoNet needs two kinds of files.
+- **CIFs with partial charges**, one per structure, named `<id>.cif`, with a charge for every atom in
+  `_atom_site_charge` (for example from PACMAN, https://github.com/mtap-research/PACMAN-charge, as in the paper).
+  Without it Step 2 stops with an error.
+- **A label CSV** (for training only): an id column (`id`, `mof_id`, `coreid` or `name`, the CIF name without `.cif`)
+  and the target. If your file holds K<sub>H</sub> itself, add `--log10` to `train.py`, `tune.py`, and `predict.py`.
 
-**(a) CIF files with partial charges**, one per structure, named `<id>.cif`. Every atom site needs a charge in
-`_atom_site_charge`. A CIF without it stops Step 2 with an error. Assign charges first, for example with PACMAN
-(https://github.com/mtap-research/PACMAN-charge), which writes `_atom_site_charge`; the paper used PACMAN charges.
-The examples are in `examples/cifs/`:
-
-```
-data_2020[Co][sql]2[ASR]3
-...
-loop_
-  _atom_site_type_symbol
-  _atom_site_label
-  _atom_site_symmetry_multiplicity
-  _atom_site_fract_x
-  _atom_site_fract_y
-  _atom_site_fract_z
-  _atom_site_occupancy
-  _atom_site_charge
+  ```
+  id,log_KH
+  2020[Co][sql]2[ASR]3,-2.5609
   ...
-```
-
-**(b) A label CSV** with an id column (`id`, `mof_id`, `coreid` or `name`, equal to the CIF name without `.cif`) and
-log<sub>10</sub> of the Henry's constant of water, K<sub>H</sub> (mmol g⁻¹ Pa⁻¹). A structure is hydrophilic when log<sub>10</sub> K<sub>H</sub> ≥ −3. A label
-file is needed for training, not for prediction. `examples/labels_regression.csv`:
-
-```
-id,log_KH
-2020[Co][sql]2[ASR]3,-2.5609
-2020[Co][sql]2[ASR]4,-1.9948
-...
-```
-
-If your file holds K<sub>H</sub> itself, add `--log10` to `train.py`, `tune.py`, and `predict.py`.
-
-**(c) Optional: a structure CSV** for grouping duplicate MOFs in Step 3, with MOFid strings and metal types
-(`examples/structures.csv`: `id`, `refcode`, `mofid-v1`, `mofid-v2`, `metal_types`, ...) or with your own group column.
+  ```
+- **Optional: a structure CSV** for grouping duplicate MOFs in Step 3, with MOFid strings and metal types or your own
+  group column.
 
 ## Step 2. Make the graphs and grids
 
@@ -61,29 +33,21 @@ python scripts/generate_graphs.py --cif_dir examples/cifs --output_dir data/grap
 python scripts/generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
 ```
 
-Expected output:
-
-```
-Done. Success: 20, Failed: 0
-...
-[done] ... ok=20 fail=0 wall=2.8s
-```
+Expected: `Done. Success: 20, Failed: 0` and `[done] ... ok=20 fail=0`.
 
 | Output | Content |
 |---|---|
-| `data/graphs/<id>.npz` | Charged crystal graph: `atom_fea` (atoms × 92), `charges` (atoms), `nbr_fea` (atoms × 12 × 41: Gaussian expansion of the distance to the 12 nearest neighbours within 8 Å), `nbr_fea_idx`, `volume` (Å³) |
-| `data/grids/<id>.npz` | Electrostatic grid: `grid` (4 × n1 × n2 × n3: potential and the three field components from Ewald summation, α = 0.25 Å⁻¹, on a 0.5 Å grid; 0 at inaccessible points), `accessible` (points farther than the atomic radius + 1.4 Å from every framework atom), `lattice`, settings |
-| `data/grids_stats.csv` | Grid size, accessible points, and time per structure |
-| `data/grids_failed.csv` | Structures that failed, with the error |
+| `data/graphs/<id>.npz` | Charged crystal graph: `atom_fea` (atoms × 92), `charges`, `nbr_fea` (atoms × 12 × 41, 12 nearest neighbours within 8 Å), `nbr_fea_idx`, `volume` (Å³) |
+| `data/grids/<id>.npz` | `grid` (4 × n1 × n2 × n3: Ewald potential and field, 0.5 Å spacing, 0 at inaccessible points), `accessible` (1.4 Å probe), `lattice` |
+| `data/grids_stats.csv`, `data/grids_failed.csv` | Size and time per structure; failed structures with the error |
 
-The grid values are raw; training standardizes them with the statistics of the training structures. The time per
-structure grows with the cell size, so use more `--workers` for large sets. The files contain no atomic coordinates.
+The grids are raw; training standardizes them with the training structures. Large cells take longer, so use more
+`--workers` for large sets.
 
 ## Step 3. Split the data
 
-Duplicate structures of the same MOF must stay in the same subset; otherwise the test set contains copies of training
-structures. `split_group.py` groups structures with the same metal, linkers, and topology from their MOFid and
-splits by group, stratified by class (here hydrophobic / hydrophilic at `--threshold -3`):
+Duplicate structures of one MOF must stay in the same subset, or the test set contains copies of training structures.
+`split_group.py` groups structures with the same metal, linkers, and topology (from the MOFid) and splits by group:
 
 ```bash
 python scripts/split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
@@ -91,26 +55,11 @@ python scripts/split_group.py --labels examples/labels_regression.csv --structur
     --outdir data/split
 ```
 
-Expected output:
+Expected: 20 structures in 16 groups; 12 / 4 / 4 structures in training / validation / test, half of each per class.
+Output in `data/split/`: `split.json` (ids per subset), `split_assignment.csv` (`id`, `group_id`, `split`; the group
+file of Steps 4–6), `duplicate_groups.csv`, `split_log.txt`.
 
-```
-structures 20   groups 16
-strata of log_KH: < -3, >= -3
-split     structures   groups   structures per stratum
-train             12        9   6/6
-val                4        3   2/2
-test               4        4   2/2
-```
-
-| Output | Content |
-|---|---|
-| `data/split/split.json` | `train`, `val`, `test` ids |
-| `data/split/split_assignment.csv` | `id`, `group_id`, `split` (the group file of Steps 4–6) |
-| `data/split/duplicate_groups.csv` | Groups with more than one structure (here four pairs) |
-| `data/split/split_log.txt` | The printed summary |
-
-`--n_folds 5` gives 3:1:1 (training:validation:test); the default 10 gives 8:1:1. With your own groups, use
-`--group_col <column>` instead of the MOFid options. Without grouping options every structure is its own group;
+`--n_folds 5` gives 3:1:1, the default 10 gives 8:1:1. Use `--group_col <column>` for your own groups;
 `split_random.py --labels <file>` makes a random split.
 
 ## Step 4. Tune the hyperparameters (optional)
@@ -121,10 +70,9 @@ python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 ```
 
-Each trial trains one model and is scored by the validation ROC-AUC; the test set is not used. The paper used 100
-trials of up to 100 epochs (the defaults: drop `--n_trials` and `--max_epochs`). Output: `results/tune/best_params.json`
-(the best hyperparameters, input of Step 5) and `all_trials.csv`. Without this step, Step 5 uses the hyperparameters of
-the final CMoNet of the paper.
+Trials are scored on the validation set (here ROC-AUC); the test set is not used. The paper used the defaults (100
+trials, up to 100 epochs). Output: `results/tune/best_params.json` and `all_trials.csv`. Without this step, Step 5 uses
+the hyperparameters of the final CMoNet.
 
 ## Step 5. Train
 
@@ -134,28 +82,15 @@ python scripts/train.py --run_name example --params_json results/tune/best_param
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 ```
 
-Expected output (one line per epoch, then the test metrics):
-
-```
-epoch 001 | loss ... | val mae ... | val auc ... | 2.6 s
-...
-test mae       material ...   structure ...
-...
-saved to results/train/example
-```
-
 | Output in `results/train/example/` | Content |
 |---|---|
-| `best.pt` | Weights of the epoch with the best validation ROC-AUC |
-| `config.json` | All settings of the run |
-| `task.json` | Task, output name, threshold, classes, epoch selection and target standardization (read by `predict.py`) |
-| `norm_stats.json` | Grid mean and standard deviation over the training structures |
-| `history.json` | Training loss, selection score, validation MAE and ROC-AUC per epoch |
+| `best.pt`, `config.json`, `task.json`, `norm_stats.json` | Weights of the best validation epoch, settings, task (read by `predict.py`), grid statistics |
+| `history.json` | Loss and validation metrics per epoch |
 | `results.json` | Test MAE, RMSE, R², Spearman, ROC-AUC, accuracy, MCC, recall (structure and material level) |
 | `test_predictions.csv` | `id`, `group_id`, `y_true`, `log10_KH_true`, `log10_KH_pred` |
 
-A material is the mean over the duplicate structures of one group. With 20 structures and 10 epochs the metrics are
-not meaningful; the defaults (300 epochs, patience 30) are those of the paper.
+A material is the mean over the duplicate structures of one group. With 20 structures the metrics mean nothing; the
+paper used the defaults (300 epochs, patience 30).
 
 ## Step 6. Evaluate and predict
 
@@ -167,13 +102,11 @@ python scripts/predict.py --model_dir results/train/example --graph_dir data/gra
     --output results/train/example/test_pred.csv
 ```
 
-Predict with the trained CMoNet of the paper (15 models: 5 splits × 3 seeds; no label file needed):
+Predict with the trained CMoNet of the paper (15 models: 5 splits × 3 seeds; no labels needed):
 
 ```bash
 python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
 ```
-
-`results/predictions.csv` (one column per model, then):
 
 ```
 id                    log10_KH_pred_mean  log10_KH_pred_std  class
@@ -182,16 +115,14 @@ id                    log10_KH_pred_mean  log10_KH_pred_std  class
 ...
 ```
 
-`class` is hydrophilic when the mean prediction is −3 or higher; `log10_KH_pred_std` is the spread of the 15 models.
-The example structures belong to the dataset of the paper, so most of the 15 models were trained on them; the values
-above check that the workflow runs, not the accuracy. For each structure, the three models whose test set contained it
-reproduce the stored predictions of the paper to within 1e-3.
+`class` is hydrophilic when the mean is −3 or higher; `_std` is the spread of the 15 models. The examples are part of
+the paper's dataset, so these values check that the workflow runs, not the accuracy.
 
 ## Step 7. Your own MOFs
 
-1. Put your CIFs with partial charges in one folder (Step 1a).
-2. Only prediction: Step 2 with `--cif_dir <your folder>`, then the second command of Step 6.
-3. Training on your data: write a label CSV (Step 1b), then Steps 2–6 with your files in place of the examples.
+1. Put your CIFs with partial charges in one folder.
+2. Prediction only: Step 2 with `--cif_dir <your folder>`, then the second command of Step 6.
+3. Training: write a label CSV, then Steps 2–6 with your files.
 
 ## Other properties
 
@@ -204,42 +135,11 @@ The commands are the same for any property; only the target options change:
 | Class labels (two or more) | `--target_col <column>` | `--target_col <column> --task classification` |
 | Two classes from a numeric property | `--target_col <column> --threshold <t>` | `--target_col <column> --task classification --threshold <t>` |
 
-For regression the loss is SmoothL1 and the reported metrics are MAE, RMSE, R² and Spearman (plus the classification
-metrics when `--threshold` is given). `--standardize_target` trains on the target standardized with the mean and SD of
-the training set and converts every output back to the original unit; `--log10` is the alternative for a positive
-property spanning orders of magnitude. Each run folder keeps its task in `task.json`, which `predict.py` reads.
-
-For classification the classes are the sorted distinct labels, the loss is cross-entropy with the classes weighted
-equally, the epoch is chosen by the material-level validation ROC-AUC (one-vs-rest mean for more than two classes;
-`--select_by f1` for macro F1), and `test_predictions.csv` holds `<name>_true`, `<name>_pred` and one `prob_<class>`
-column per class. `predict.py` averages the class probabilities of the models.
-
-All options of every script are listed at the end of this page and with `--help`.
-
-## All commands of the example
-
-```bash
-python scripts/generate_graphs.py --cif_dir examples/cifs --output_dir data/graphs
-python scripts/generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
-
-python scripts/split_group.py --labels examples/labels_regression.csv --structures examples/structures.csv \
-    --mofid_v1_col mofid-v1 --mofid_v2_col mofid-v2 --metal_col metal_types --n_folds 5 --threshold -3 \
-    --outdir data/split
-
-python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label_file examples/labels_regression.csv \
-    --threshold -3 --target_name log10_KH \
-    --split_file data/split/split.json --group_file data/split/split_assignment.csv
-
-python scripts/train.py --run_name example --params_json results/tune/best_params.json --max_epochs 10 --patience 10 \
-    --label_file examples/labels_regression.csv --threshold -3 --target_name log10_KH \
-    --split_file data/split/split.json --group_file data/split/split_assignment.csv
-
-python scripts/predict.py --model_dir results/train/example --graph_dir data/graphs --grid_dir data/grids \
-    --split_file data/split/split.json --subset test --label_file examples/labels_regression.csv \
-    --output results/train/example/test_pred.csv
-
-python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
-```
+Regression: SmoothL1 loss; MAE, RMSE, R² and Spearman (plus classification metrics with `--threshold`).
+`--standardize_target` trains on the standardized target and reports in the original unit.
+Classification: cross-entropy with equally weighted classes; epoch by validation ROC-AUC (`--select_by f1` for macro
+F1); `test_predictions.csv` holds one `prob_<class>` column per class. Each run keeps its task in `task.json`, which
+`predict.py` reads.
 
 ## Runs of the paper
 
