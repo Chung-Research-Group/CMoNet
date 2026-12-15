@@ -259,6 +259,9 @@ python paper/training/train_paper.py --run_name best_gcca_f0_s22 --seed 22 --fus
 Splits 1–5 are `fold0`–`fold4`; the seeds are 22, 32, and 42. The settings of every stored run, including the
 ablations (`--no_grid`, `--no_graph`, `--no_volume`, `--no_charge`, `--fusion_type gate` or `none`), are in its
 `config.json` in `results/runs/`, and its parameter file is in `configs/regression/` (see `configs/README.md`).
+The mask-grid runs of Table S12 use the parameters of w/o charge (GCCA) with `--grid_mode mask` (and
+`--patch_target full125` for the version with the 125-point patch target); the classifier versions of Table S6 were
+trained with `cmonet/train.py` (settings in `configs/classification_vs_regression/`).
 GPU operations are not deterministic, so a retrained run differs slightly from the stored one.
 
 Hyperparameter search of the paper (Optuna, 100 trials per split):

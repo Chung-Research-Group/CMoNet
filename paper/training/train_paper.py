@@ -10,6 +10,9 @@ This is the script that trained the runs in results/runs/regression/ (5 group sp
 Outputs in --result_dir/<run_name>: best.pt, config.json, history.json, results.json (material- and structure-level
 MAE, RMSE, R2, Spearman, ROC-AUC, accuracy, MCC, recall) and test_predictions.csv.
 The command of each run is given in examples/README.md (section "Runs of the paper").
+Mask-grid variants (Table S12, results/runs/mask_grid*): --grid_mode mask replaces the four grid channels by the
+accessibility mask (1 accessible, 0 not; not standardised); --patch_target full125 makes the auxiliary target of a patch
+the mean over all its 125 points instead of over its accessible points.
 """
 import os as _os
 import sys
@@ -50,8 +53,26 @@ from sklearn.metrics import matthews_corrcoef
 
 from configs.config import Config
 from data.dataset import create_dataloaders
+import data.dataset as _DS
 from models.model import GraphElectrostaticModel, patch_aux_loss
 
+
+
+def _load_grid_mask(self, mof_id):
+    """Mask-grid variant: the accessibility mask as the only grid channel (1 accessible, 0 not), not standardised."""
+    z = np.load(os.path.join(self.grid_dir, f'{mof_id}.npz'), allow_pickle=False)
+    acc = z['accessible'].astype(bool)
+    return acc[None].astype(np.float32), acc
+
+
+_patchify_orig = _DS.patchify
+
+
+def _patchify_full125(grid, acc, patch):
+    """Same tokens and valid patches as patchify; auxiliary target = channel sum over all patch**3 points / patch**3."""
+    tok, _, valid = _patchify_orig(grid, acc, patch)
+    tgt = (tok.reshape(len(valid), tok.shape[1], patch ** 3).sum(axis=2) / float(patch ** 3)).astype(np.float32)
+    return tok, tgt, valid
 
 def set_seed(seed):
     """Seed Python, NumPy and PyTorch."""
@@ -199,6 +220,10 @@ def main():
                              "  none : mean pooling, no conditioning")
     parser.add_argument('--max_epochs', type=int, default=None)
     parser.add_argument('--batch_size', type=int, default=None)
+    parser.add_argument('--grid_mode', choices=['potential', 'mask'], default='potential',
+                        help='mask: the accessibility mask as the only grid channel (mask-grid variant)')
+    parser.add_argument('--patch_target', choices=['accessible_mean', 'full125'], default='accessible_mean',
+                        help='auxiliary target of a grid patch: mean over its accessible points or over all 125 points')
     parser.add_argument('--grad_accum', type=int, default=1, help='gradient accumulation steps (to fit large batches into GPU memory)')
     parser.add_argument('--seed', type=int, default=None,
                         help='training seed; defaults to config.random_seed.\n'
@@ -257,6 +282,12 @@ def main():
     if args.result_dir: config.result_dir = args.result_dir
     run_name = args.run_name
 
+    if args.grid_mode == 'mask':
+        config.in_channels = 1
+        _DS.GraphElectrostaticDataset.load_grid = _load_grid_mask
+    if args.patch_target == 'full125':
+        assert config.patch_size == 5, config.patch_size
+        _DS.patchify = _patchify_full125
     config.n_classes = 1
     _t = pd.read_csv(args.target_file, usecols=['coreid', 'K_H(mmol/g) Pa)'])
     TARGET.update(zip(_t.coreid, np.log10(_t['K_H(mmol/g) Pa)'].astype(float))))
