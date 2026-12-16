@@ -1,6 +1,6 @@
 # Filtered data set (step 2 of `scripts/dataset/`)
 
-Output of `scripts/dataset/step2_filter.py` on the CoRE MOF 2024 ASR structures (Table S1): structure checks, water
+Output of `scripts/dataset/step2_filter.py` on the CoRE MOF 2024 all-solvent-removed (ASR) structures (Table S1): structure checks, water
 labels, removal of the structures with open metal sites.
 
 | Path | Content |

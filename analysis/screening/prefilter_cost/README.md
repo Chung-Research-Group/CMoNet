@@ -10,6 +10,6 @@ Files:
 - `spearman_widom_vs_logKH.csv`: Spearman correlation between this time and log<sub>10</sub> K<sub>H</sub>
 - `prefilter_time_weighted_per_run.csv`: share of the test MOFs discarded and share of their time, per run and target
   hydrophobic recall
-- `prefilter_time_weighted_summary.csv`: mean and SD over the five splits (seed means per split)
+- `prefilter_time_weighted_summary.csv`: mean and standard deviation (SD) over the five splits (seed means per split)
 
 Code: `prefilter_cost.py`.

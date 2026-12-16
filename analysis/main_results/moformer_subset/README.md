@@ -1,6 +1,6 @@
 # moformer_subset
 
-**Paper:** Table 1 (footnote on MOFormer), Table S12 (CMoNet (GCCA) vs MOFormer)
+**Paper:** Table 1 (footnote on MOFormer), Table S12 (CMoNet with graph-conditioned cross-attention, GCCA, vs MOFormer)
 
 MOFormer cannot process structures without a MOFid. CMoNet (GCCA) and MOFormer are compared on the MOFs that MOFormer can
 process, with the predictions of CMoNet averaged over the same structures.

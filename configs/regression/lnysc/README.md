@@ -1,6 +1,6 @@
 # Runs without Ln, Y and Sc structures
 
-Parameter files for the runs trained, validated and tested without the 281 Ln/Y/Sc structures (SI Table S23).
+Parameter files for the runs trained, validated and tested without the 281 Ln/Y/Sc structures (Supporting Information Table S23).
 
 - Models: `best_none` = CMoNet (Mean), `--fusion_type none`, parameters from `params_tuned/tune_T1_none_f{k}.json`;
   `abl_graphonly` = Graph only, `--fusion_type gate --no_grid --no_volume`, parameters from

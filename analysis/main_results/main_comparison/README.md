@@ -6,7 +6,7 @@ All models on the five grouped splits (three seeds each), and the comparison of 
 
 Files:
 - `per_run.csv`: metrics of every run of the grouped splits (per MOF)
-- `summary.csv`: mean and SD over the five split averages
+- `summary.csv`: mean and standard deviation (SD) over the five split averages
 - `paired_tests.csv`: pairwise comparisons per metric: split averages of models A and B, difference, splits in which A
   is higher, corrected t-test (`p_t_fold`, interval `nb_ci_*`), bootstrap intervals (`fc_ci_*`: over splits and MOFs;
   `ci_*`, `p_boot`: pooled predictions), McNemar test on the pooled predictions
@@ -19,7 +19,7 @@ Files:
   (`structure_*`), on all MOFs and on the common set (Figure S8)
 - `ungrouped_vs_grouped.csv`, `ungrouped_vs_grouped_summary_*.csv`: change from the grouped to the ungrouped split
   (Figure 4, Section 3.4)
-- `leakage_material.json`: ROC-AUC of the test MOFs with and without duplicates in training under both splits (Figure 4)
+- `leakage_material.json`: ROC-AUC (area under the receiver operating characteristic curve) of the test MOFs with and without duplicates in training under both splits (Figure 4)
 - `tables/`: Tables 1, 2, S12 and S13 as computed (`table1_2_numeric.csv` = mean and SD of Tables 1 and 2;
   `table_s12_formatted.csv` = Table S12 in the layout of the paper)
 

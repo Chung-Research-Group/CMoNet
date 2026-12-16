@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / 'cmonet'))
 from configs.config import config_from_dict  # noqa: E402
 from data.dataset import create_dataloaders  # noqa: E402
 from models.model import GraphElectrostaticModel  # noqa: E402
-from train import model_inputs  # noqa: E402
+from engine import model_inputs  # noqa: E402
 
 torch.set_num_threads(4)
 OUT = out_dir('screening/prefilter_gas/val_predictions')

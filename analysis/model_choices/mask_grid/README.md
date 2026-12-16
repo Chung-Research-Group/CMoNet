@@ -9,8 +9,8 @@ over its accessible points ("Mask-only grid", always 1), or over all of its 125 
 `results/runs/mask_grid/` and `results/runs/mask_grid_all_points/`.
 
 Files:
-- `per_run.csv`: metrics of every run of the two mask grids, w/o charge (GCCA) and Graph only w/o charge (split 1 to 5)
-- `summary.csv`: mean (SD) over the five split averages (`summary` rows) and the pairwise comparisons (`comparison`
+- `per_run.csv`: metrics of every run of the two mask grids, w/o charge (GCCA, graph-conditioned cross-attention) and Graph only w/o charge (split 1 to 5)
+- `summary.csv`: mean (standard deviation, SD) over the five split averages (`summary` rows) and the pairwise comparisons (`comparison`
   rows: mean difference, splits in which the first model is higher, p-value of the corrected resampled t-test,
   hierarchical bootstrap 95% interval `boot_ci95`, interval of the corrected t-test `nb_ci95`, difference per split)
 - `table_s12_rows.csv`: the comparisons in the layout of Table S12

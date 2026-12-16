@@ -8,7 +8,7 @@ was held out, and the models were trained on the rest and tested on the held-out
 by five-fold cross-validation ("new → new"). Splits: `data/splits/time_split_control/`.
 
 Files:
-- `old_old_vs_old_new.csv`: ROC-AUC on the older and the newer MOFs, difference and bootstrap 95% interval
+- `old_old_vs_old_new.csv`: ROC-AUC (area under the receiver operating characteristic curve) on the older and the newer MOFs, difference and bootstrap 95% interval
 - `old_per_seed.csv`: the same per seed
 - `new_new_graphonly_per_fold.csv`, `new_new_graphonly_summary.json`: Graph only trained on the newer MOFs (ROC-AUC 0.74)
 - `desc_i_near_threshold.csv`: share of structures within 0.5 log units of the threshold among the older and newer MOFs

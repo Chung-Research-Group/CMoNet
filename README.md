@@ -32,10 +32,11 @@ pore space accessible to a 1.4 Å probe, and the unit-cell volume.
   <img src="assets/CMoNet_key_results.png" alt="Test ROC-AUC of CMoNet and baselines" width="75%">
 </p>
 
-Test ROC-AUC (area under the ROC curve) per material (duplicate structures averaged), mean ± standard deviation over 5
+Test ROC-AUC (area under the receiver operating characteristic curve) per material (duplicate structures averaged), mean ± standard deviation over 5
 grouped splits (3 seeds each).
 
-**Scope:** trained on 2,674 CoRE MOF 2024 structures without open metal sites, with PACMAN charges. MOFs with open
+**Scope:** trained on 2,674 structures of the CoRE MOF 2024 database (Computation-Ready, Experimental MOFs) without open metal
+sites, with partial charges from PACMAN (a machine-learning charge model). MOFs with open
 metal sites or other charge schemes are outside the training data.
 
 ## Install
@@ -77,9 +78,9 @@ python scripts/predict.py --model_dir results/train/my_run --graph_dir data/grap
     --output my_predictions.csv
 ```
 
-- Regression is the default (metrics MAE, RMSE, R², Spearman); add `--task classification` for class labels (ROC-AUC,
-  accuracy, F1, MCC). `--standardize_target` or `--log10` helps when the values are far from the order of 1.
-- `split_group.py` keeps duplicate structures of one MOF in the same set (from MOFid, or your own `--group_col`).
+- Regression is the default (metrics: mean absolute error (MAE), root-mean-square error (RMSE), R², Spearman); add `--task classification` for class labels (ROC-AUC,
+  accuracy, F1, Matthews correlation coefficient (MCC)). `--standardize_target` or `--log10` helps when the values are far from the order of 1.
+- `split_group.py` keeps duplicate structures of one MOF in the same set (from the MOFid structure identifier, or your own `--group_col`).
 
 All options, hyperparameter tuning, and a step-by-step guide on 20 example MOFs:
 [`examples/README.md`](examples/README.md#other-properties).
@@ -106,7 +107,7 @@ Large files (model inputs, weights of all runs, tuning studies) are on the GitHu
 
 Structures, partial charges and Henry's constants: CoRE MOF 2024 (G. Zhao et al., *Matter* 2025,
 [paper](https://doi.org/10.1016/j.matt.2025.102140), [data](https://zenodo.org/records/15055758), CC BY 4.0; the CIF
-files are not included). Software used: PACMAN, CGCNN, MOFid, CrystalNets.jl and MOFClassifier (references in the paper).
+files are not included). Software used: PACMAN, CGCNN (crystal graph convolutional neural network), MOFid, CrystalNets.jl and MOFClassifier (references in the paper).
 
 ## License
 

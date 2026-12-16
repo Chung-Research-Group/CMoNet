@@ -12,7 +12,7 @@ streamlit run app/app.py              # from the repository folder; opens http:/
 
 For the CIF the app
 
-1. uses the partial charges in `_atom_site_charge`, or assigns PACMAN DDEC6 charges when there are none (PACMAN
+1. uses the partial charges in `_atom_site_charge`, or assigns PACMAN charges (trained on DDEC6, density derived electrostatic and chemical charges) when there are none (PACMAN
    downloads its model files from GitHub on first use);
 2. builds the charged crystal graph and the electrostatic grid (0.5 Å, Ewald, accessible points for a 1.4 Å probe),
    as `scripts/generate_graphs.py` and `scripts/generate_grids.py`;

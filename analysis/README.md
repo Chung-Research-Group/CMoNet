@@ -19,9 +19,10 @@ steps that need the large files of the GitHub release. `common.py` holds the sha
 Conventions used throughout:
 - **MOF** (evaluation unit, called `material` or `unit` in the files): a (duplicate group, label) pair of test
   structures. The predicted log<sub>10</sub> K<sub>H</sub> is averaged over its structures; the MOF is classified as
-  hydrophilic when this mean is −3 or higher, and the mean is the score for ROC-AUC.
+  hydrophilic when this mean is −3 or higher, and the mean is the score for the ROC-AUC (area under the receiver operating characteristic
+  curve).
 - Metrics are computed per run, averaged over the three seeds (22, 32, 42) of a split ("split average"), and reported as
-  mean (SD) over the five grouped splits.
+  mean (standard deviation, SD) over the five grouped splits.
 - Column abbreviations: `auc` ROC-AUC, `acc` accuracy, `f1w` weighted F1-score, `mcc` Matthews correlation coefficient,
   `rec1` / `rec0` recall of the hydrophilic / hydrophobic class, `fold` = split − 1.
 - Pairwise tests: `nb_*` = corrected resampled t-test over the five split averages (Nadeau and Bengio), `boot_*` /

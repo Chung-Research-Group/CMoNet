@@ -5,7 +5,7 @@
 Computing time per structure on one CPU core for 30 structures of the data set, drawn at random, one from each of 30
 bins of equal size sorted by cell volume (749 to 21,002 Å³, 38 to 624 atoms).
 
-**Widom insertion** (RASPA3 3.0.24): TIP4P/2005 water, UFF Lennard-Jones parameters (`uff_parameters.csv`) with
+**Widom insertion** (RASPA3 3.0.24): TIP4P/2005 water, Universal Force Field (UFF) Lennard-Jones parameters (`uff_parameters.csv`) with
 Lorentz–Berthelot mixing, PACMAN charges from the CIF, rigid framework, 298 K, 12 Å cutoff with a shifted potential
 and no tail correction, Ewald summation with a precision of 10⁻⁶, enough unit cells for each direction to exceed twice
 the cutoff. Input files of one run: `raspa_input_example/`. The relative error is the 95% half-width reported by RASPA
@@ -14,7 +14,7 @@ needed was estimated from it and the run repeated (at most twice). For the 7 str
 100,000 cycles, the time to 10% is extrapolated from the longest run (`widom_to_10pct_basis = extrapolated`).
 
 **CMoNet**: PACMAN charges, the 0.5 Å electrostatic grid with the accessibility mask (`scripts/generate_grids.py`), the
-crystal graph (`scripts/generate_graphs.py`), and inference of one CMoNet (GCCA) model (loading the inputs and the
+crystal graph (`scripts/generate_graphs.py`), and inference of one CMoNet (GCCA, graph-conditioned cross-attention) model (loading the inputs and the
 forward pass; median of 5 repeats after one warm-up).
 
 Files:

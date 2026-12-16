@@ -6,7 +6,8 @@ water with the class boundary of the paper (`--threshold -3`); for other propert
 
 | File in `examples/` | Content |
 |---|---|
-| `cifs/` | 20 CIFs from the literature-SI subset of CoRE MOF 2024 (https://zenodo.org/records/15055758), unmodified, with PACMAN charges |
+| `cifs/` | 20 CIFs (Crystallographic Information Files) from the Supporting-Information subset of the CoRE MOF 2024
+database (Computation-Ready, Experimental MOFs) (https://zenodo.org/records/15055758), unmodified, with PACMAN charges |
 | `labels_regression.csv` | `id`, `log_KH` (log<sub>10</sub> K<sub>H</sub> of water, mmol g⁻¹ Pa⁻¹); 10 hydrophilic (≥ −3), 10 hydrophobic |
 | `structures.csv` | `id`, `refcode`, `mofid-v1`, `mofid-v2`, `metal_types`, `natoms`, `source` |
 
@@ -77,7 +78,7 @@ python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label
 | `all_trials.csv` | One row per trial: score, hyperparameters, time, state |
 | `norm_stats.json` | Grid statistics of the training structures |
 
-Trials are scored on the validation set (here ROC-AUC); the test set is not used. The paper used the defaults (100
+Trials are scored on the validation set (here the ROC-AUC, area under the receiver operating characteristic curve); the test set is not used. The paper used the defaults (100
 trials, up to 100 epochs). Without this step, Step 5 uses the hyperparameters of the final CMoNet.
 
 ## Step 5. Train
@@ -93,7 +94,8 @@ python scripts/train.py --run_name example --params_json results/tune/best_param
 | `best.pt` | Weights of the epoch with the best validation score |
 | `config.json`, `task.json`, `norm_stats.json` | Settings, task (read by `predict.py`), grid statistics |
 | `history.json` | Per epoch: `train_loss`, `val_score`, `lr`, `val_mae_material`, `val_auc_material` |
-| `results.json` | Test MAE, RMSE, R², Spearman, ROC-AUC, accuracy, MCC, F1, recall per class, per material and per structure |
+| `results.json` | Test mean absolute error (MAE), root-mean-square error (RMSE), R², Spearman, ROC-AUC, accuracy,
+Matthews correlation coefficient (MCC), F1, recall per class, per material and per structure |
 | `test_predictions.csv` | `id`, `group_id`, `y_true` (class: 1 if ≥ −3), `log10_KH_true`, `log10_KH_pred` |
 
 A material is the mean over the duplicate structures of one group. With 20 structures the metrics mean nothing; the
@@ -170,9 +172,9 @@ python paper/training/train_paper.py --run_name best_gcca_f0_s22 --seed 22 --fus
 Splits 1–5 are `fold0`–`fold4`; the seeds are 22, 32, and 42. The settings of every stored run, including the
 ablations (`--no_grid`, `--no_graph`, `--no_volume`, `--no_charge`, `--fusion_type gate` or `none`), are in its
 `config.json` in `results/runs/`, and its parameter file is in `configs/regression/` (see `configs/README.md`).
-The mask-grid runs of Table S12 use the parameters of w/o charge (GCCA) with `--grid_mode mask` (and
+The mask-grid runs of Table S12 use the parameters of w/o charge (GCCA, graph-conditioned cross-attention) with `--grid_mode mask` (and
 `--patch_target full125` for the version with the 125-point patch target); the classifier versions of Table S6 were
-trained with `cmonet/train.py` (settings in `configs/classification_vs_regression/`).
+trained with `paper/training/train_classifier.py` (settings in `configs/classification_vs_regression/`).
 GPU operations are not deterministic, so a retrained run differs slightly from the stored one.
 
 Hyperparameter search of the paper (Optuna, 100 trials per split):
@@ -199,8 +201,8 @@ python scripts/train.py --run_name gcca_fold0 --label_file data/target.csv --tar
 ```
 
 Paths are relative to the repository folder, which the scripts find from the marker file `.cmonet_root` (or from the
-environment variable `CMONET_ROOT`). The benchmark models are trained with `benchmarks/wrappers/` (CGCNN, MOFormer,
-PMTransformer, random forest); PMTransformer was run in its own environment (`environment/conda_pmtransformer.yml`).
+environment variable `CMONET_ROOT`). The benchmark models are trained with `benchmarks/wrappers/` (CGCNN, crystal graph convolutional neural network;
+MOFormer; PMTransformer; random forest); PMTransformer was run in its own environment (`environment/conda_pmtransformer.yml`).
 
 ## Options reference
 

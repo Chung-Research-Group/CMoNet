@@ -12,4 +12,4 @@ set. Rule and code: `scripts/dataset/step5_groups.py` (Section 2.1 of the paper)
 Columns: `coreid`, `group_id`, `key_coverage` (keys that linked the structure: `v1`, `v2` = metal and linkers from
 MOFid-v1 or MOFid-v2 with the topology, `formula` = metal, reduced formula and topology, used for structures without a
 MOFid), `metal_types`, `KH_Label_binary`, the three keys, `topology_sn` (CrystalNets 1.2.0 topology in the single-node
-representation: RCSR name or topological genome) and `reduced_formula` (pymatgen).
+representation: RCSR (Reticular Chemistry Structure Resource) name or topological genome) and `reduced_formula` (pymatgen).

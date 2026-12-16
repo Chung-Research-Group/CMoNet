@@ -2,7 +2,7 @@
 
 **Paper:** Table S19 (bottom)
 
-ROC-AUC under the grouped splits of the test MOFs whose metal and linker occur in the training set with another net,
+ROC-AUC (area under the receiver operating characteristic curve) under the grouped splits of the test MOFs whose metal and linker occur in the training set with another net,
 and of the other test MOFs, with the bootstrap 95% interval of the difference.
 
 Files:

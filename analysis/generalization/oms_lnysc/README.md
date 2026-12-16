@@ -6,7 +6,7 @@ Structures containing a lanthanide, Y or Sc (281 of the 2,674) removed (a) from 
 with retraining (`data/splits/split_lnysc/`, runs in `results/runs/regression/lnysc_removed/`).
 
 Files:
-- `lnysc_summary.csv`: mean and SD over the five splits for each model and variant
+- `lnysc_summary.csv`: mean and standard deviation (SD) over the five splits for each model and variant
 - `lnysc_tests.csv`: differences between the variants (corrected t-test, 95% interval)
 - `lnysc_per_run.csv`: metrics of every run
 

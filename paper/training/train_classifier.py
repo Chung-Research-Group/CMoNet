@@ -1,9 +1,14 @@
 """Train and evaluate CMoNet as a binary classifier (hydrophilic / hydrophobic) and save the results.
 
 Used for the classification-versus-regression comparison of the paper (Table S6); the main models are regression
-models (paper/training/train_paper.py), which import model_inputs() from here. The grid enters as variable-length sets of
-valid 5 x 5 x 5 patches (token mask), standardized with the statistics of the training structures of the split, with
-the masked patch auxiliary loss. Data paths are given as arguments."""
+models (train_paper.py in this folder). The grid enters as variable-length sets of valid 5 x 5 x 5 patches (token
+mask), standardized with the statistics of the training structures of the split, with the masked patch auxiliary loss.
+Data paths are given as arguments."""
+import os as _os
+import sys
+from pathlib import Path as _P
+ROOT = _P(_os.environ.get('CMONET_ROOT') or next(p for p in _P(__file__).resolve().parents if (p / '.cmonet_root').exists()))
+sys.path.insert(0, str(ROOT / 'cmonet'))
 import argparse
 import json
 import os
@@ -25,7 +30,6 @@ except Exception:
     pass
 
 import torch.nn as nn
-import torch.nn.functional as F
 from sklearn.metrics import (roc_auc_score, accuracy_score,
                              f1_score, precision_score, recall_score,
                              confusion_matrix,
@@ -69,7 +73,9 @@ def count_parameters(model):
 
 
 def per_class_metrics(y_true, y_pred, prefix=""):
-    """Per-class precision, recall and F1 at threshold 0.5."""
+    """Per-class precision, recall and F1 at threshold 0.5.
+
+    Keys: weak = class 0 (hydrophobic), strong = class 1 (hydrophilic)."""
     out = {}
     for cls, name in ((0, "weak"), (1, "strong")):
         out[f"{prefix}precision_{name}"] = float(
@@ -418,9 +424,9 @@ def main():
     print(f'  n            {test_metrics.get("n_materials", 0):10d} '
           f'{len(test_metrics["labels"]):10d}')
     print()
-    print(f'  per class (material)')
+    print('  per class (material)')
     print(f'    {"":10s} {"precision":>10s} {"recall":>9s} {"F1":>9s} {"n":>6s}')
-    for name, ko in (('weak', 'weak (0)'), ('strong', 'strong (1)')):
+    for name, ko in (('weak', 'hydrophobic (0)'), ('strong', 'hydrophilic (1)')):
         print(f'    {ko:10s} '
               f'{test_metrics.get(f"mat_precision_{name}", float("nan")):10.4f} '
               f'{test_metrics.get(f"mat_recall_{name}", float("nan")):9.4f} '

@@ -6,7 +6,7 @@ its own (`--help`).
 
 | Step | Script | Output |
 |---|---|---|
-| 0 | `step0_collect_cifs.py` | CIF files of the ASR structures, named `<coreid>.cif` |
+| 0 | `step0_collect_cifs.py` | CIF files of the all-solvent-removed (ASR) structures, named `<coreid>.cif` |
 | 1 | `step1_mofclassifier.py` | MOFClassifier score (CLscore) of every CIF |
 | 2 | `step2_filter.py` | structures that pass the checks, have a water label and no open metal site; `labels.csv`, `target.csv` |
 | 3 | `step3_topology.sh`, `step3_topology.jl` | CrystalNets topology (SingleNodes) |
@@ -19,7 +19,7 @@ its own (`--help`).
 
 | File | Content | Source |
 |---|---|---|
-| `ASR_data.csv` | CoRE MOF 2024 table of the all-solvent-removed (ASR) structures: `coreid`, `refcode`, `Metal Types`, `Has OMS`, `mofid-v1`, `mofid-v2`, `KH_Classes`, ... (8,856 rows; the public release holds the Supporting-Information subset) | CoRE MOF 2024 |
+| `ASR_data.csv` | CoRE MOF 2024 table of the ASR structures: `coreid`, `refcode`, `Metal Types`, `Has OMS` (open metal site), `mofid-v1`, `mofid-v2`, `KH_Classes`, ... (8,856 rows; the public release holds the Supporting-Information subset) | CoRE MOF 2024 |
 | `ASR_water.csv` | water Henry's constants (`coreid`, `K_H(mmol/g) Pa)`); a copy is in `data/raw/` | CoRE MOF 2024 |
 | `checkers/<MOSAEC, MOFChecker, Chen-Manz, MOFClassifier>/CoREMOF_v8.csv` | per-structure results of the structure checkers | CoRE MOF 2024 team (not included here) |
 | `CoREMOF2024DB/` | the unpacked database; CIF files with PACMAN charges | CoRE MOF 2024 |
