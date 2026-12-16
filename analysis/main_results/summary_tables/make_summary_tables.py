@@ -184,10 +184,10 @@ for lab, pre in OMS_MODELS.items():
     for (k, s), d in GOT[lab].items():
         rows.append(dict(model=lab, subset=NONOMS, fold=k, seed=s, **mat_metrics(d, thr)))
         rows.append(dict(model=lab, subset=LN_GRP, fold=k, seed=s, **mat_metrics(d[~d.mof_id.isin(LNS)], thr)))
-R3 = pd.DataFrame(rows)
-R3['model_subset'] = R3.model + ' | ' + R3.subset
-R3.to_csv(O / 'oms_lnysc_per_run.csv', index=False)
-f3 = split_values(R3.drop(columns=['model']).rename(columns={'model_subset': 'model'}))
+R_sub = pd.DataFrame(rows)
+R_sub['model_subset'] = R_sub.model + ' | ' + R_sub.subset
+R_sub.to_csv(O / 'oms_lnysc_per_run.csv', index=False)
+f3 = split_values(R_sub.drop(columns=['model']).rename(columns={'model_subset': 'model'}))
 S3 = summarise(f3)
 pd.DataFrame([{'Model | test subset': m, **{h: cell(S3, m, c) for c, h in HEAD}} for m in S3.index]).to_csv(
     O / 'table_s23_oms_lnysc.csv', index=False)

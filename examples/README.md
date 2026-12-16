@@ -33,16 +33,14 @@ python scripts/generate_graphs.py --cif_dir examples/cifs --output_dir data/grap
 python scripts/generate_grids.py  --cif_dir examples/cifs --output_dir data/grids --workers 4
 ```
 
-Expected: `Done. Success: 20, Failed: 0` and `[done] ... ok=20 fail=0`.
-
 | Output | Content |
 |---|---|
-| `data/graphs/<id>.npz` | Charged crystal graph: `atom_fea` (atoms × 92), `charges`, `nbr_fea` (atoms × 12 × 41, 12 nearest neighbours within 8 Å), `nbr_fea_idx`, `volume` (Å³) |
-| `data/grids/<id>.npz` | `grid` (4 × n1 × n2 × n3: Ewald potential and field, 0.5 Å spacing, 0 at inaccessible points), `accessible` (1.4 Å probe), `lattice` |
-| `data/grids_stats.csv`, `data/grids_failed.csv` | Size and time per structure; failed structures with the error |
+| `data/graphs/<id>.npz` | Charged crystal graph: `atom_fea` (atoms × 92), `charges` (atoms), `nbr_fea` (atoms × 12 × 41: distances of the 12 nearest neighbours within 8 Å), `nbr_fea_idx` (atoms × 12), `volume` (Å³) |
+| `data/grids/<id>.npz` | `grid` (4 × n1 × n2 × n3: Ewald potential and field, about 0.5 Å spacing, 0 at inaccessible points), `accessible` (n1 × n2 × n3, 1.4 Å probe), `lattice` (3 × 3, Å), `spacing`, and the settings used |
+| `data/grids_stats.csv` | One row per structure: atoms, grid size, accessible fraction, time |
+| `data/grids_failed.csv` | Structures that failed, with the error (empty here) |
 
-The grids are raw; training standardizes them with the training structures. Large cells take longer, so use more
-`--workers` for large sets.
+The grids are raw; training standardizes them with the training structures.
 
 ## Step 3. Split the data
 
@@ -55,9 +53,12 @@ python scripts/split_group.py --labels examples/labels_regression.csv --structur
     --outdir data/split
 ```
 
-Expected: 20 structures in 16 groups; 12 / 4 / 4 structures in training / validation / test, half of each per class.
-Output in `data/split/`: `split.json` (ids per subset), `split_assignment.csv` (`id`, `group_id`, `split`; the group
-file of Steps 4–6), `duplicate_groups.csv`, `split_log.txt`.
+| Output in `data/split/` | Content |
+|---|---|
+| `split.json` | Ids of the training, validation and test structures (here 12, 4, 4 in 9, 3, 4 groups; half of each per class) |
+| `split_assignment.csv` | `id`, `group_id`, `split`: the group file of Steps 4–6 |
+| `duplicate_groups.csv` | Groups with more than one structure: `group_id`, `n`, `split`, `ids` (here 4 groups) |
+| `split_log.txt` | Settings and the counts above |
 
 `--n_folds 5` gives 3:1:1, the default 10 gives 8:1:1. Use `--group_col <column>` for your own groups;
 `split_random.py --labels <file>` makes a random split.
@@ -70,9 +71,14 @@ python scripts/tune.py --output results/tune --n_trials 3 --max_epochs 3 --label
     --split_file data/split/split.json --group_file data/split/split_assignment.csv
 ```
 
+| Output in `results/tune/` | Content |
+|---|---|
+| `best_params.json` | Best hyperparameters, their validation score, and the task and files used |
+| `all_trials.csv` | One row per trial: score, hyperparameters, time, state |
+| `norm_stats.json` | Grid statistics of the training structures |
+
 Trials are scored on the validation set (here ROC-AUC); the test set is not used. The paper used the defaults (100
-trials, up to 100 epochs). Output: `results/tune/best_params.json` and `all_trials.csv`. Without this step, Step 5 uses
-the hyperparameters of the final CMoNet.
+trials, up to 100 epochs). Without this step, Step 5 uses the hyperparameters of the final CMoNet.
 
 ## Step 5. Train
 
@@ -84,10 +90,11 @@ python scripts/train.py --run_name example --params_json results/tune/best_param
 
 | Output in `results/train/example/` | Content |
 |---|---|
-| `best.pt`, `config.json`, `task.json`, `norm_stats.json` | Weights of the best validation epoch, settings, task (read by `predict.py`), grid statistics |
-| `history.json` | Loss and validation metrics per epoch |
-| `results.json` | Test MAE, RMSE, R², Spearman, ROC-AUC, accuracy, MCC, recall (structure and material level) |
-| `test_predictions.csv` | `id`, `group_id`, `y_true`, `log10_KH_true`, `log10_KH_pred` |
+| `best.pt` | Weights of the epoch with the best validation score |
+| `config.json`, `task.json`, `norm_stats.json` | Settings, task (read by `predict.py`), grid statistics |
+| `history.json` | Per epoch: `train_loss`, `val_score`, `lr`, `val_mae_material`, `val_auc_material` |
+| `results.json` | Test MAE, RMSE, R², Spearman, ROC-AUC, accuracy, MCC, F1, recall per class, per material and per structure |
+| `test_predictions.csv` | `id`, `group_id`, `y_true` (class: 1 if ≥ −3), `log10_KH_true`, `log10_KH_pred` |
 
 A material is the mean over the duplicate structures of one group. With 20 structures the metrics mean nothing; the
 paper used the defaults (300 epochs, patience 30).
@@ -102,21 +109,25 @@ python scripts/predict.py --model_dir results/train/example --graph_dir data/gra
     --output results/train/example/test_pred.csv
 ```
 
+Output: `test_pred.csv` (`id`, the model's prediction, `log10_KH_pred_mean`, `log10_KH_pred_std` (empty for one model),
+`class`: `above` or `below` −3) and `test_pred_metrics.json` (the metrics of `results.json`).
+
 Predict with the trained CMoNet of the paper (15 models: 5 splits × 3 seeds; no labels needed):
 
 ```bash
 python scripts/predict.py --graph_dir data/graphs --grid_dir data/grids --output results/predictions.csv
 ```
 
+Output: `results/predictions.csv`, one row per structure: the prediction of each of the 15 models, their mean and
+standard deviation, and `class` (hydrophilic when the mean is −3 or higher):
+
 ```
-id                    log10_KH_pred_mean  log10_KH_pred_std  class
-2016[Fe][hcb]2[ASR]1              -4.968              0.414  hydrophobic
-2017[Zn][sql]2[ASR]4              -2.503              0.536  hydrophilic
-...
+id                    ...  log10_KH_pred_mean  log10_KH_pred_std  class
+2016[Fe][hcb]2[ASR]1  ...              -4.968              0.414  hydrophobic
+2017[Zn][sql]2[ASR]4  ...              -2.503              0.536  hydrophilic
 ```
 
-`class` is hydrophilic when the mean is −3 or higher; `_std` is the spread of the 15 models. The examples are part of
-the paper's dataset, so these values check that the workflow runs, not the accuracy.
+The examples are part of the paper's data set, so these values check that the workflow runs, not the accuracy.
 
 ## Step 7. Your own MOFs
 

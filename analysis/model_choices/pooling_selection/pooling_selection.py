@@ -28,17 +28,17 @@ for lab, (pre, st) in M.items():
         rows.append(dict(model=lab, split=k + 1, seed=s, val_auc=v[be], best_epoch=be + 1, n_epochs=len(v), test_auc=t,
                          tune_val_auc=json.loads((ROOT / 'configs/regression/params_tuned' / f'{st}_f{k}.json').read_text())['best_val_auc']))
 R = pd.DataFrame(rows).sort_values(['model', 'split', 'seed']); R.to_csv(O / 'per_run.csv', index=False)
-main = ['CMoNet (Mean)', 'Gate', 'GCCA']; R3 = R[R.model.isin(main)].copy()
+main = ['CMoNet (Mean)', 'Gate', 'GCCA']; R_main = R[R.model.isin(main)].copy()
 # ranks among the 3 models (1 = highest), per (split, seed) and per split (seed means)
 for c in ('val_auc', 'test_auc'):
-    R3[f'rank_{c}'] = R3.groupby(['split', 'seed'])[c].rank(ascending=False, method='min').astype(int)
-P = R3.groupby(['model', 'split'])[['val_auc', 'test_auc', 'tune_val_auc']].mean().reset_index()
+    R_main[f'rank_{c}'] = R_main.groupby(['split', 'seed'])[c].rank(ascending=False, method='min').astype(int)
+P = R_main.groupby(['model', 'split'])[['val_auc', 'test_auc', 'tune_val_auc']].mean().reset_index()
 for c in ('val_auc', 'test_auc', 'tune_val_auc'):
     P[f'rank_{c}'] = P.groupby('split')[c].rank(ascending=False, method='min').astype(int)
-P.to_csv(O / 'per_split.csv', index=False); R3.to_csv(O / 'per_run_ranked.csv', index=False)
+P.to_csv(O / 'per_split.csv', index=False); R_main.to_csv(O / 'per_run_ranked.csv', index=False)
 S = []
 for m in main:
-    r, p = R3[R3.model == m], P[P.model == m]
+    r, p = R_main[R_main.model == m], P[P.model == m]
     S.append(dict(model=m, val_mean_splits=p.val_auc.mean(), val_sd_splits=p.val_auc.std(ddof=1), val_sd_runs=r.val_auc.std(ddof=1),
                   test_mean_splits=p.test_auc.mean(), test_sd_splits=p.test_auc.std(ddof=1), test_sd_runs=r.test_auc.std(ddof=1),
                   tune_val_mean=p.tune_val_auc.mean(), tune_val_sd=p.tune_val_auc.std(ddof=1),
